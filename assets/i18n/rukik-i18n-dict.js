@@ -755,6 +755,7 @@ window.RUKIK_I18N_DICT = {
 "图片暂不支持自动识别：已记录文件名，请把要点填入资料框后保存。": "Images cannot be recognized automatically yet. The file name has been recorded — please paste the key points into the material box and save.",
 "图片来源待核验": "Photo source pending verification",
 "图片：{}": "Image: {}",
+"在 App Store 下载": "Download on the App Store",
 "在 Rukik App 中打开": "Open in the Rukik App",
 "在 Rukik App 内选择场次并确认参加；加入的是您的参加计划，官方购票 / 预约请以主办方为准。": "Choose a session and confirm in the Rukik App. This adds the event to your plans — for official ticketing or reservations, please follow the organizer.",
 "在 Rukik 中打开": "Open in Rukik",
