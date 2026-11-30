@@ -46,10 +46,6 @@
   .eyebrow { color: #76E5AD; font-size: 12px; font-weight: 600; letter-spacing: .34em; margin: 0 0 18px; }
   .hero h1 { margin: 0 0 14px; font-size: 43px; line-height: 1.3; font-weight: 800; }
   .hero h1 .gold { color: #DCC47A; }
-  /* [HEROFIX 2026-11-16] 主口号整段单节点化（原「让」被 .gold span 切成孤节点、词典命不中，英文模式残留中文）：h1 本体金色承载「让专属AI球童」整段文本节点（词典整段条目），尾段 .wht 复白；中文模式下 ::first-letter 使首字「让」保持白色（html lang 由 i18n 引擎按当前语言设置，英文模式自动不生效）。 */
-  .hero h1.h1mix { color: #DCC47A; }
-  .hero h1.h1mix .wht { color: #F2FFF7; }
-  html[lang="zh-CN"] .hero h1.h1mix::first-letter { color: #F2FFF7; }
   .eng { color: #DCC47A; opacity: .82; font-size: 12.5px; font-weight: 500; letter-spacing: .22em; margin: 0 0 12px; }
   .sub { color: #B9D6C2; font-size: 16.5px; line-height: 1.6; margin: 0 0 28px; }
   .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -112,20 +108,12 @@
     .sub { font-size: 15px; margin-bottom: 22px; }
     .hero-img img { max-height: 190px; }
     .grid3 { grid-template-columns: 1fr; }
-    /* [完善批次 2026-11-12] 顶栏防挤压：整行可换行、品牌/导航链接/登录条不折行，「退出」不再被切出屏外
-       [fix2 2026-11-12] 两段式透气重构：导航整行落第二行（见下），行距/间距/热区加大；退出改第一行右侧（见 fix2 规则） */
-    .topbar-in { flex-wrap: wrap; row-gap: 10px; }
+    /* [完善批次 2026-11-12] 顶栏防挤压：整行可换行、品牌/导航链接/登录条不折行，「退出」不再被切出屏外 */
+    .topbar-in { flex-wrap: wrap; row-gap: 6px; }
     .brand { white-space: nowrap; }
-    .topnav { flex-wrap: nowrap; width: 100%; gap: 20px; }
-    .topnav a { white-space: nowrap; padding: 8px 2px; }
-    #authBar { margin-left: auto; gap: 10px; }
-    /* [fix2 2026-11-12] 身份区只显姓名 chip：auth.js 输出 label/name 两段，本页在有姓名时隐藏
-       「已登录：」label，姓名作 chip 与改名同组；无姓名时维持「已登录」原样。改名加大内距。 */
-    #authBar .rk-who.rk-has-name .rk-who-label { display: none; }
-    #authBar .rk-who.rk-has-name .rk-who-name { border: 1px solid rgba(160,220,185,.35); background: rgba(255,255,255,.04); border-radius: 999px; padding: 5px 12px; }
-    #authBar .rk-rename { padding: 6px 12px; }
-    /* [fix2 2026-11-12] 退出落第一行右侧（绝对定位锚定 .topbar；DOM 仍在 authBar 内，auth.js 接线与桌面形态不变） */
-    #authBar .rk-logout { position: absolute; top: 10px; right: 16px; padding: 8px 2px 8px 12px; font-size: 13px; }
+    .topnav { flex-wrap: nowrap; }
+    .topnav a { white-space: nowrap; }
+    #authBar { margin-left: auto; }
     /* [完善批次 2026-11-12] 英文口号手机单行（文案逐字不变） */
     .eng { font-size: 10.5px; letter-spacing: .05em; white-space: nowrap; }
   }
@@ -144,7 +132,7 @@
 <header class="topbar"><div class="topbar-in">
   <div class="brand">RUKIK <b>GOLF</b></div>
   <nav class="topnav">
-    <a href="https://rukik.com/event/?f=golf">赛事</a>
+    <a href="https://rukik.com/event/">赛事</a>
     <a href="play.html">球局</a>
     <div id="authBar"></div>
   </nav>
@@ -153,7 +141,7 @@
   <section class="hero">
     <div class="hero-tx">
       <p class="eyebrow">RUKIK GOLF · YOUR AI CADDIE</p>
-      <h1 class="h1mix">让专属AI球童<span class="wht">，陪你打好每一杆。</span></h1>
+      <h1>让<span class="gold">专属AI球童</span>，陪你打好每一杆。</h1>
       <p class="eng">Your Personal AI Caddie, With You Every Swing.</p>
       <p class="sub">懂球场、懂策略、懂你的每一次挥杆。</p>
       <div class="hero-cta">
@@ -185,7 +173,7 @@
       <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#76E5AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4.5a5 5 0 0 1-10 0V4z"/><path d="M7 5.5H4.2a2.8 2.8 0 0 0 2.9 3.9"/><path d="M17 5.5h2.8a2.8 2.8 0 0 1-2.9 3.9"/><path d="M12 13.5V17"/><path d="M8.5 20.5h7"/><path d="M9.8 17h4.4l.8 3.5H9z"/></svg>
       <h2>高尔夫赛事</h2>
       <p class="one">报名 · 排行榜 · 精彩活动</p>
-      <a class="csr" href="https://rukik.com/event/?f=golf"><b>浏览活动与赛事</b><small>查找活动 · 报名 · 查看赛事</small></a>
+      <a class="csr" href="https://rukik.com/event/"><b>浏览活动与赛事</b><small>查找活动 · 报名 · 查看赛事</small></a>
       <a class="cta primary cev" href="console/">发起赛事</a>
       <a class="csr" href="event.html?e=11564c2e-9c4f-40de-a54a-9803a0ae024c"><b>BD Max · 首届美国菁英高尔夫邀请赛</b><small>2026年11月23日 · Friendly Hills Country Club · 进入赛事页</small></a>
     </section>
@@ -195,14 +183,14 @@
       <h2>我的高尔夫</h2>
       <p class="one">成绩 · 球局 · 成长记录</p>
       <a class="csr" href="#myRoundsCard"><b>进行中的球局</b><small>见下方「我的球局」，点开直接继续记分</small></a>
-      <a class="csr" href="https://rukik.com/event/?f=golf"><b>已报名赛事</b><small>查看我报名参加的赛事活动</small></a>
+      <a class="csr" href="https://rukik.com/event/"><b>已报名赛事</b><small>查看我报名参加的赛事活动</small></a>
       <a class="csr" href="memory/"><b>历史成绩 · 高光时刻</b><small>成绩 · 球场 · 球友 · 精彩瞬间</small></a>
     </section>
   </div>
 
   <section class="panel" id="myRoundsCard">
     <h2>我的球局</h2>
-    <div id="myRounds" data-i18n-skip><div class="skel">正在确认登录状态…</div></div>
+    <div id="myRounds"><div class="skel">正在确认登录状态…</div></div>
   </section>
 
   <a class="askbar" href="caddie.html">
@@ -215,7 +203,7 @@
 </main>
 
 <script type="module">
-import { initAuth, mountLogin, renderAuthBar, getAccessToken } from './auth.js?v=20261113a';
+import { initAuth, mountLogin, renderAuthBar, getAccessToken } from './auth.js?v=20261112c';
 
 var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3pndHJxcm1hcmZqZnRnYnd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTkzNjksImV4cCI6MjEwNzg3NTM2OX0.SORkmMkYrorMPHdDBwgyG8bRIJRi7hhhLHKe5mvQCnc';
 var API = 'https://yzgzgtrqrmarfjftgbwt.supabase.co/functions/v1/golf-api';
@@ -311,6 +299,5 @@ initAuth(function (s) {
   loadMyRounds();
 });
 </script>
-<script src="/assets/i18n/rukik-i18n.js?v=20261115b"></script>
 </body>
 </html>
