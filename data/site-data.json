@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T17:20:56Z",
+ "generated_at": "2026-11-30T17:33:23Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -19,11 +19,11 @@
    "profession_name_en": "Lawyer",
    "city": null,
    "city_en": null,
-   "regions": [
-    "CN"
-   ],
+   "regions": [],
    "languages": [
-    "中文"
+    "中文",
+    "英文",
+    "粤语"
    ],
    "specialties": [],
    "tagline": "",
