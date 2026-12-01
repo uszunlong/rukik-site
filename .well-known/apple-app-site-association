@@ -37,6 +37,10 @@
           {
             "/": "/e/*",
             "comment": "Expert pages (rukik.com/e/...) open in the Rukik app when installed."
+          },
+          {
+            "/": "/recap/*",
+            "comment": "Life Recap share-card landing pages (rukik.com/recap/<report_id>) open in the Rukik app when installed; the page itself shows title/period only, the private report stays in-app."
           }
         ]
       }
