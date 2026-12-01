@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:09:46Z",
+ "generated_at": "2026-12-01T17:42:44Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 22
+   "article_count": 23
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -230,6 +230,25 @@
   }
  ],
  "articles": [
+  {
+   "id": "8ec66c05-3152-4a55-ada1-a35b4dc3169f",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "申遗之后：中餐出海美国的加盟合规实操分析",
+   "summary": "中餐列入联合国教科文组织人类非物质文化遗产代表作名录之后，本文从美国加盟法律出发，拆解中餐与新茶饮品牌出海美国的合规实操：联邦FTC披露规则、州注册法与州关系法三层结构，喜茶、茉莉奶白两个真实诉讼案例，FDD最容易写错的七个条目，中餐特有的供应链、秘方、广告与共同雇主四类风险，以及开放加盟前12个月的合规路线图。",
+   "topics": [],
+   "date": "2026-12-01",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee/8ec66c05-3152-4a55-ada1-a35b4dc3169f/hero-author-1796144368614.jpg",
+   "published_at": "2026-12-01 17:37:57.817166+00",
+   "url": "https://rukik.com/a/8ec66c05-3152-4a55-ada1-a35b4dc3169f",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "f3689ce3-6a0f-43ff-86e8-3bd21eebd095",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
