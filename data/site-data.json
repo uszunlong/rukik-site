@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T07:51:27Z",
+ "generated_at": "2026-12-01T13:02:35Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -226,7 +226,7 @@
    ],
    "specialties": [],
    "tagline": "教育升学二十年",
-   "article_count": 2
+   "article_count": 1
   }
  ],
  "articles": [
@@ -780,31 +780,6 @@
    "cover": null,
    "published_at": "2026-11-20 21:23:31.36267+00",
    "url": "https://rukik.com/a/622a19fd-cc09-48e0-953e-228ec0088294",
-   "author": {
-    "id": "d9cdff06-1e8b-4188-96cc-c29d96c25335",
-    "name": "wendy weng",
-    "title": "教育顾问",
-    "avatar": "",
-    "slug": "wendy-weng"
-   }
-  },
-  {
-   "id": "cbdba43a-749d-4450-921a-754cf2f12103",
-   "expert_id": "d9cdff06-1e8b-4188-96cc-c29d96c25335",
-   "expert_name": "wendy weng",
-   "title": "学姐学长陪跑论坛第一期：宾大沃顿Una的申请与专攻选择",
-   "summary": "新力国际教育集团「学姐学长陪跑论坛」第一期邀请宾大沃顿商学院在读生Una Liu，分享如何把社团、竞赛经历整理成有说服力的申请故事。",
-   "topics": [
-    "留学申请",
-    "名校申请策略",
-    "沃顿商学院",
-    "课外活动规划",
-    "申请文书"
-   ],
-   "date": "2026-11-20",
-   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/d9cdff06-1e8b-4188-96cc-c29d96c25335/cbdba43a-749d-4450-921a-754cf2f12103/hero-0301f7fb.jpg",
-   "published_at": "2026-11-20 20:22:50.095737+00",
-   "url": "https://rukik.com/a/cbdba43a-749d-4450-921a-754cf2f12103",
    "author": {
     "id": "d9cdff06-1e8b-4188-96cc-c29d96c25335",
     "name": "wendy weng",
