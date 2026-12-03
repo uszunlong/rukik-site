@@ -173,7 +173,10 @@ export function createVizUI(opts) {
       followDebTimer = null;
       const target = followPendingId; followPendingId = null;
       if (!target || store.mode !== 'live' || !store.autoFollow || store.followHold) return;
-      centerOnNode(target, 'keep');
+      // [PANEL-FOLLOW-FIX 2026-12-03] 原 'keep' 只平移不调缩放：一旦视口被 fitView 拉到全图总览
+      // （重进已生长的会议/切语言重入 load），跟随永远停在小缩放、节点小到看不清。改走 'resume'
+      // 口径（与恢复跟随一致）：缩放收敛到 ≥0.85 的可读带，用户已放大时保持其缩放。
+      centerOnNode(target, 'resume');
     }, 700);
   }
   function noteUserHoldStart() { // 用户开始拖动/缩放：临时让行（取消待恢复计时与待跟随移动）
@@ -284,9 +287,16 @@ export function createVizUI(opts) {
       savePositions();
     }
     for (const n of graph.nodes) if (!store.positions.has(n.id)) placeNode(n, { nodes: graph.nodes.filter((x) => x.id !== n.id), edges: graph.edges }, graph.edges);
+    // [PANEL-FOLLOW-FIX 2026-12-03] fitView 全图只在首次 load；重入 load（切语言/重开刷新经
+    // loadVizAndForesight 再入）不再把相机重置回全图总览，跟随开启且未让行时改为跟随最新节点。
+    const wasBooted = store.booted;
     store.booted = true;
     emit(); renderDetail();
-    setTimeout(() => { if (store.rfApi) progMove(() => store.rfApi.fitView({ duration: 400, padding: 0.15 })); }, 80);
+    if (!wasBooted) {
+      setTimeout(() => { if (store.rfApi) progMove(() => store.rfApi.fitView({ duration: 400, padding: 0.15 })); }, 80);
+    } else if (store.mode === 'live' && store.autoFollow && !store.followHold) {
+      setTimeout(() => followLatest(), 80);
+    }
   }
 
   // 拉取新补丁并逐条动画应用（生长过程可见）；返回新增条数

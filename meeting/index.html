@@ -2164,6 +2164,23 @@ async function editSegment(segId) {
 let followHold = false; // [WB-REDESIGN 2026-11-14] 用户上翻字幕时暂停自动跟随，回到接近底部自动恢复
 $('col-transcript').addEventListener('scroll', (e) => { const p = e.target; followHold = (p.scrollHeight - p.scrollTop - p.clientHeight) > 60; });
 
+// [PANEL-FOLLOW-FIX 2026-12-03] 面板跟随通用辅助（字幕/纪要/预见共用）：
+// 根因——≤900px 窄屏布局下 .col 与 #fs-scroll 被 CSS 置 overflow:visible，面板自身不再是
+// 滚动容器（整页滚动），原有 panel.scrollTop 赋值恒为空操作，跟随失效、视图永远停在顶部。
+// 口径：宽屏滚面板自身（原逻辑不变）；窄屏改走整页跟随——用户主动上滚且页面下方仍有内容时
+// 进入 pageHold（读历史不被拽回），回到页面底部附近自动解除；跟随动作只向下滚、不触发 hold。
+let pageHold = false, lastPageY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const distBottom = document.documentElement.scrollHeight - y - window.innerHeight;
+  if (y < lastPageY - 4 && distBottom > 60) pageHold = true;
+  if (distBottom <= 60) pageHold = false;
+  lastPageY = y;
+}, { passive: true });
+function panelScrollable(el) { return !!el && (el.scrollHeight - el.clientHeight) > 2; }
+function elOutOfView(el) { const r = el.getBoundingClientRect(); return r.bottom > window.innerHeight + 4 || r.top < 0; }
+function pageFollowTo(el, block) { if (el && !pageHold && elOutOfView(el)) el.scrollIntoView({ block, behavior: 'smooth' }); }
+
 // ================= [PARTICIPANTS-V1 2026-11-17] 与会人员与发言人绑定 =================
 // 数据面：meeting-api v17（participants_list/people_search/participant_*/speaker_*
 // /segment_speaker_set）＋迁移 0803。人物本体在统一人物库（people），本页只读写
@@ -2474,7 +2491,10 @@ function renderSegments() {
   // [WB-REDESIGN 2026-11-14] 最新一段以薄荷细线突出；自动跟随开启且用户未上翻时才滚动
   const kids = box.children; if (kids.length) kids[kids.length - 1].classList.add('latest');
   const panel = $('col-transcript');
-  if ($('follow').checked && !followHold) { box.scrollTop = box.scrollHeight; panel.scrollTop = panel.scrollHeight; }
+  if ($('follow').checked && !followHold) {
+    box.scrollTop = box.scrollHeight; panel.scrollTop = panel.scrollHeight;
+    if (!panelScrollable(panel)) pageFollowTo(box.lastElementChild, 'end'); // [PANEL-FOLLOW-FIX 2026-12-03] 窄屏整页跟随（见 followHold 处口径）
+  }
 }
 
 function locateSegment(id) {
@@ -2616,6 +2636,8 @@ function fsBodyParts(f, bodyText) {
   }
   return splitFsBody(bodyText);
 }
+let fsHold = false; // [PANEL-FOLLOW-FIX 2026-12-03] 预见按时间倒序、最新在顶部：用户下翻离开顶部 >60px 时暂停跟随，回到顶部自动恢复（无显式开关，默认跟随最新）
+$('fs-scroll').addEventListener('scroll', (e) => { fsHold = e.target.scrollTop > 60; });
 async function loadForesight() {
   const box = $('foresight-list');
   try {
@@ -2669,6 +2691,12 @@ async function loadForesight() {
       const dis = div.querySelector('[data-fact="dis"]'); if (dis) dis.onclick = async () => { try { await client.foresightSetStatus(cur.meeting.id, f.id, 'dismissed'); await loadForesight(); } catch (e) { $('ws-err').textContent = e.message; } };
       const rst = div.querySelector('[data-fact="restore"]'); if (rst) rst.onclick = async () => { try { await client.foresightSetStatus(cur.meeting.id, f.id, 'open'); await loadForesight(); } catch (e) { $('ws-err').textContent = e.message; } };
       box.appendChild(div);
+    }
+    // [PANEL-FOLLOW-FIX 2026-12-03] 跟随最新预见（最新在顶部）：未让行时回到顶部；窄屏面板不可滚时走整页跟随
+    const fsp = $('fs-scroll');
+    if (!fsHold) {
+      if (panelScrollable(fsp)) fsp.scrollTop = 0;
+      else pageFollowTo(box.firstElementChild, 'start');
     }
   } catch (e) { $('fs-stat').textContent = ''; box.innerHTML = '<span class="err">预见加载失败：' + esc(e.message) + '</span>'; } // [TOKEN-REFRESH] 失败时同步清掉旧计数，避免「共 N 条」与加载失败并存的矛盾呈现
 }
@@ -2746,6 +2774,8 @@ $('btn-fs-scan').onclick = () => { $('ws-err').textContent = ''; runFsScan(false
 const KIND_LABEL = { decision: '决策', action: '行动项', question: '待确认', risk: '风险' };
 const STATUS_LABEL = { confirmed: '已确认', discussing: '讨论中', proposed: '建议', disputed: '存在争议', withdrawn: '已撤回', done: '已完成' }; // [ACTION-REMINDER 2026-11-15] 新增 done 完成态
 
+let minutesHold = false; // [PANEL-FOLLOW-FIX 2026-12-03] 纪要无显式开关、默认跟随最新：用户上翻离开底部 >60px 时暂停跟随，回到接近底部自动恢复（与字幕 followHold 同口径）
+$('col-minutes').addEventListener('scroll', (e) => { const p = e.target; minutesHold = (p.scrollHeight - p.scrollTop - p.clientHeight) > 60; });
 function renderMinutes() {
   const { doc, items } = cur.minutes;
   // [TRANSLATE-P1] 摘要随展示语言切换（i18n 版本存 sections.i18n，缺译回落原文摘要）
@@ -2795,6 +2825,12 @@ function renderMinutes() {
       }
     }
     box.appendChild(div);
+  }
+  // [PANEL-FOLLOW-FIX 2026-12-03] 跟随最新条目（纪要按时间正序、最新在底部）：未让行时滚到底；窄屏面板不可滚时走整页跟随
+  const mp = $('col-minutes');
+  if (!minutesHold) {
+    if (panelScrollable(mp)) mp.scrollTop = mp.scrollHeight;
+    else pageFollowTo(box.lastElementChild, 'end');
   }
 }
 
