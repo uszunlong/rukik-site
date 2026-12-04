@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:14:40Z",
+ "generated_at": "2026-12-04T04:32:28Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -81,7 +81,7 @@
    ],
    "specialties": [],
    "tagline": "最專業用心的美國地產經紀",
-   "article_count": 1
+   "article_count": 2
   },
   {
    "id": "e952d7f8-4ead-42f9-929a-44b81ec73709",
@@ -742,6 +742,25 @@
     "title": "中国非遗出海专家",
     "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/e7053eee-756b-41b8-be81-7f23c33f8715/d409f8ac-cf92-4ca2-b272-cb93f94f35c9.jpg",
     "slug": "ziqi-zhang"
+   }
+  },
+  {
+   "id": "517c56b9-b606-4281-877e-f140ae57ac3c",
+   "expert_id": "55987361-96af-43d8-95d2-58a2b58c00cb",
+   "expert_name": "Ophelia 奧菲",
+   "title": "从房地产行业经营与合规视角，分析门店加盟模式的价值、风险与落地判断框架。",
+   "summary": null,
+   "topics": [],
+   "date": "2026-12-04",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/55987361-96af-43d8-95d2-58a2b58c00cb/517c56b9-b606-4281-877e-f140ae57ac3c/hero-author-1796358481118.jpg",
+   "published_at": "2026-12-04 04:29:48.460934+00",
+   "url": "https://rukik.com/a/517c56b9-b606-4281-877e-f140ae57ac3c",
+   "author": {
+    "id": "55987361-96af-43d8-95d2-58a2b58c00cb",
+    "name": "Ophelia 奧菲",
+    "title": "房产经纪",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/pro/55987361-96af-43d8-95d2-58a2b58c00cb.jpg?v=20261103015506",
+    "slug": "ophelia"
    }
   },
   {
