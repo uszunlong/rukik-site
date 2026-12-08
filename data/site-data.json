@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T19:44:27Z",
+ "generated_at": "2026-12-08T21:15:19Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -227,6 +227,34 @@
    "specialties": [],
    "tagline": "教育升学二十年",
    "article_count": 1
+  },
+  {
+   "id": "312c7cc6-c03d-4e80-b133-89f209407ae9",
+   "name": "Rita Xiao",
+   "title": "专业人士",
+   "title_en": "Professional",
+   "avatar": "",
+   "slug": "rita-xiao",
+   "follow_count": 0,
+   "pro_chat": true,
+   "public_contact": null,
+   "profession": "other",
+   "profession_name": "专业人士",
+   "profession_name_en": "Professional",
+   "city": null,
+   "city_en": null,
+   "regions": [
+    "US-CA-IRV",
+    "US-CA-SD",
+    "US-CA-SF",
+    "US-CA-SJ"
+   ],
+   "languages": [
+    "中文"
+   ],
+   "specialties": [],
+   "tagline": "专注：运动⛳️美食文化🎨艺术交流📷摄影",
+   "article_count": 0
   }
  ],
  "articles": [
