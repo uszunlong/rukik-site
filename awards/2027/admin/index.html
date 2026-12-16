@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027全球创新奖｜申报管理后台</title>
+<style>
+:root{--navy:#101e35;--gold:#b9934e;--line:#d8dfe7;--muted:#647185}
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:var(--navy);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{background:var(--navy);color:#fff;padding:16px 4%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+header .brand{display:flex;align-items:center;gap:18px}header .brand strong{font:34px Georgia}header .brand span{font-size:13px;line-height:1.3;border-left:1px solid #adb5c3;padding-left:16px;letter-spacing:1px}
+header button{background:none;border:1px solid #e3c68e;color:#e3c68e;padding:7px 16px;border-radius:6px}
+main{max-width:1320px;margin:24px auto 48px;padding:0 20px}
+.card{background:#fff;border:1px solid #e1e6ee;border-radius:8px;padding:26px 30px;margin-bottom:20px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:20px;margin:0 0 12px;border-left:4px solid var(--gold);padding-left:14px}
+.sub{color:var(--muted);margin:0 0 18px}.hidden{display:none!important}
+.field{display:block;margin-bottom:14px}.field>span{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;max-width:420px;border:1px solid #bac5d3;border-radius:6px;padding:10px 12px;background:#fff;color:var(--navy)}
+.btn{border:1px solid var(--gold);background:#fff;color:#86632b;padding:9px 22px;border-radius:6px;font-weight:600}
+.btn.primary{background:var(--gold);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row .spacer{flex:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.toolbar select,.toolbar input[type=search]{border:1px solid #bac5d3;border-radius:6px;padding:9px 12px;background:#fff;color:var(--navy)}
+.toolbar input[type=search]{min-width:240px}
+#status{color:#80612e;font-size:14px;margin:10px 0;white-space:pre-wrap}#status.error{color:#a33}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:900px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#f3f6fa;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:#fcfaf5}
+.badge{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;border:1px solid var(--gold);color:#86632b;background:#fcfaf5;white-space:nowrap}
+.badge.test{border-color:#a33;color:#a33;background:#fdf3f3}
+.detail table{min-width:0}.detail td:first-child{color:var(--muted);width:190px;white-space:nowrap}
+.detail td{white-space:pre-wrap;overflow-wrap:anywhere}
+.attach{margin:6px 0}.attach button{margin-left:10px}
+.note{background:#fff8e9;color:#6c5427;border-left:3px solid var(--gold);padding:12px 18px;font-size:14px;margin-bottom:20px}
+footer{padding:20px;background:var(--navy);text-align:center;color:#d0d8e4;font-size:13px}
+@media(max-width:760px){main{padding:0 12px}.card{padding:20px 16px}header .brand strong{font-size:26px}.toolbar input[type=search]{min-width:0;flex:1}.detail td:first-child{width:118px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>GIA</strong><span>2027 全球创新奖<br>申报管理后台</span></div>
+<div class="row"><span id="whoami" style="color:#c5cedd;font-size:14px"></span><button type="button" id="signOut" class="hidden">退出登录</button></div>
+</header>
+<main>
+<div class="note">评委评分：下一阶段（本页当前提供申报查看、状态管理与导出，评分功能尚未上线）。</div>
+
+<section class="card" id="loginCard">
+<h1>管理员登录</h1>
+<p class="sub">使用平台管理员邮箱登录（验证码或密码），登录后将校验管理员权限。</p>
+<label class="field"><span>邮箱</span><input id="email" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+<div class="row" style="margin-bottom:16px">
+<button type="button" class="btn" id="sendOtp">发送邮箱验证码</button>
+</div>
+<label class="field"><span>邮箱验证码</span><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位验证码"></label>
+<div class="row" style="margin-bottom:20px"><button type="button" class="btn primary" id="verifyOtp">验证码登录</button></div>
+<label class="field"><span>或使用密码登录</span><input id="password" type="password" autocomplete="current-password" placeholder="密码"></label>
+<div class="row"><button type="button" class="btn primary" id="passwordLogin">密码登录</button></div>
+</section>
+
+<section class="card hidden" id="noAccessCard">
+<h1>无权限</h1>
+<p class="sub">当前账号不是平台管理员，无法查看申报数据。如需开通权限，请联系平台管理员。</p>
+</section>
+
+<section class="card hidden" id="listCard">
+<h2>申报列表</h2>
+<div class="toolbar">
+<select id="statusFilter" aria-label="状态筛选">
+<option value="">全部状态</option>
+<option value="submitted">已提交</option>
+<option value="under_review">评审中</option>
+<option value="approved">已通过</option>
+<option value="rejected">未通过</option>
+</select>
+<input type="search" id="search" placeholder="搜索编号 / 企业 / 联系人 / 邮箱">
+<button type="button" class="btn" id="searchBtn">搜索</button>
+<button type="button" class="btn" id="refreshBtn">刷新</button>
+<span class="spacer"></span>
+<span id="count" class="sub" style="margin:0"></span>
+<button type="button" class="btn primary" id="exportBtn">导出 CSV（当前筛选）</button>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th>申报编号</th><th>企业</th><th>联系人</th><th>邮箱</th><th>申报奖项</th><th>状态</th><th>提交时间</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<p class="sub" style="margin-top:12px">点击任意一行查看完整申报详情与附件。</p>
+</section>
+
+<section class="card hidden detail" id="detailCard">
+<div class="row"><h2 id="detailTitle" style="margin:0">申报详情</h2><span class="spacer"></span><button type="button" class="btn" id="closeDetail">关闭详情</button></div>
+<div class="toolbar" style="margin-top:16px">
+<label>申报状态
+<select id="detailStatus">
+<option value="submitted">已提交</option>
+<option value="under_review">评审中</option>
+<option value="approved">已通过</option>
+<option value="rejected">未通过</option>
+</select></label>
+<button type="button" class="btn primary" id="saveStatus">保存状态</button>
+<span class="sub" style="margin:0">评委评分：下一阶段</span>
+</div>
+<div id="detailBody"></div>
+<h2 style="margin-top:24px">附件</h2>
+<div id="detailAttachments"></div>
+</section>
+
+<div role="status" id="status"></div>
+</main>
+<footer>本奖项为独立评选，非CES/CTA官方奖项。联系邮箱：hello@rukik.com</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://yzgzgtrqrmarfjftgbwt.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3pndHJxcm1hcmZqZnRnYnd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTkzNjksImV4cCI6MjEwNzg3NTM2OX0.SORkmMkYrorMPHdDBwgyG8bRIJRi7hhhLHKe5mvQCnc';
+const EF_URL=SUPABASE_URL+'/functions/v1/gia2027-apply';
+const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS_LABEL={submitted:'已提交',under_review:'评审中',approved:'已通过',rejected:'未通过'};
+const FIELD_LABEL={companyZh:'企业中文名称',companyEn:'企业英文名称',country:'注册国家及地区',founded:'成立时间',website:'企业官方网站',ceo:'创始人或CEO姓名',contact:'申报联系人及职务',phone:'联系电话',email:'电子邮箱',social:'微信或WhatsApp',exhibitor:'是否为CES 2027参展商',booth:'CES展位号',projectZh:'产品或项目中文名称',projectEn:'产品或项目英文名称',bio:'企业简介',description:'产品或项目简介',technology:'核心技术及创新亮点',market:'商业价值及市场前景',stage:'产品发展阶段',global:'全球化发展情况',ip:'知识产权及荣誉',video:'产品演示视频链接',signature:'申报人签字',date:'申报日期'};
+const SLOT_LABEL={logo:'企业Logo',photos:'产品图片',deck:'介绍PPT',proof:'专利/认证材料'};
+let rows=[],currentRow=null;
+
+function setStatus(msg,isError){const s=$('status');s.textContent=msg||'';s.className=isError?'error':''}
+function fmtTime(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?String(v):d.toLocaleString('zh-CN',{hour12:false})}
+function fmtSize(n){if(n==null||n==='')return '';const v=Number(n);if(isNaN(v))return '';return v>=1048576?(v/1048576).toFixed(1)+' MB':Math.max(1,Math.round(v/1024))+' KB'}
+
+async function enterApp(session){
+$('whoami').textContent=session&&session.user?session.user.email||'':'';
+$('signOut').classList.toggle('hidden',!session);
+if(!session){$('loginCard').classList.remove('hidden');$('listCard').classList.add('hidden');$('noAccessCard').classList.add('hidden');$('detailCard').classList.add('hidden');return}
+const {data:isAdmin,error}=await sb.rpc('is_admin');
+if(error){setStatus('管理员权限校验失败：'+error.message,true);return}
+$('loginCard').classList.add('hidden');
+if(!isAdmin){$('noAccessCard').classList.remove('hidden');$('listCard').classList.add('hidden');return}
+$('noAccessCard').classList.add('hidden');
+$('listCard').classList.remove('hidden');
+await loadList();
+}
+
+async function loadList(){
+setStatus('正在加载申报列表…');
+const status=$('statusFilter').value||null;
+const search=$('search').value.trim();
+const {data,error}=await sb.rpc('admin_gia2027_list',{p_status:status,p_search:search});
+if(error){setStatus('加载失败：'+error.message,true);rows=[];renderRows();return}
+rows=Array.isArray(data)?data:[];
+setStatus('');
+renderRows();
+}
+
+function renderRows(){
+$('count').textContent='共 '+rows.length+' 条';
+if(!rows.length){$('tbody').innerHTML='<tr><td colspan="7" style="color:#647185">暂无符合条件的申报记录。</td></tr>';return}
+$('tbody').innerHTML=rows.map((r,i)=>'<tr data-idx="'+i+'">'
++'<td>'+esc(r.application_no)+(r.is_test?' <span class="badge test">测试</span>':'')+'</td>'
++'<td>'+esc(r.company_zh||'')+(r.company_en?'<br><span style="color:#647185">'+esc(r.company_en)+'</span>':'')+'</td>'
++'<td>'+esc(r.contact||'—')+'</td>'
++'<td>'+esc(r.email||'—')+'</td>'
++'<td>'+esc((r.awards||[]).join('、')||'—')+'</td>'
++'<td><span class="badge">'+esc(STATUS_LABEL[r.status]||r.status||'—')+'</span></td>'
++'<td>'+esc(fmtTime(r.created_at))+'</td></tr>').join('');
+}
+
+function payloadFields(r){
+const p=(r&&r.payload&&typeof r.payload==='object')?r.payload:{};
+const f=(p.fields&&typeof p.fields==='object')?p.fields:p;
+return f;
+}
+
+function openDetail(r){
+currentRow=r;
+$('detailCard').classList.remove('hidden');
+$('detailTitle').textContent='申报详情 · '+(r.application_no||'');
+$('detailStatus').value=r.status||'submitted';
+const f=payloadFields(r);
+const p=(r.payload&&typeof r.payload==='object')?r.payload:{};
+let html='<table>';
+html+='<tr><td>申报编号</td><td>'+esc(r.application_no)+'</td></tr>';
+html+='<tr><td>状态</td><td>'+esc(STATUS_LABEL[r.status]||r.status||'—')+(r.is_test?'（测试记录）':'')+'</td></tr>';
+html+='<tr><td>提交时间</td><td>'+esc(fmtTime(r.created_at))+'</td></tr>';
+html+='<tr><td>申报奖项</td><td>'+esc((r.awards||p.awards||[]).join('、')||'—')+'</td></tr>';
+html+='<tr><td>参与意向</td><td>'+esc((r.activities||p.activities||[]).join('、')||'—')+'</td></tr>';
+if(p.lang)html+='<tr><td>填报语言</td><td>'+esc(p.lang)+'</td></tr>';
+for(const k of Object.keys(FIELD_LABEL)){
+const v=f[k];
+html+='<tr><td>'+esc(FIELD_LABEL[k])+'</td><td>'+esc(v==null||v===''?'—':v)+'</td></tr>';
+}
+const extraKeys=Object.keys(f).filter(k=>!(k in FIELD_LABEL));
+for(const k of extraKeys){
+const v=f[k];
+html+='<tr><td>'+esc(k)+'</td><td>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</td></tr>';
+}
+html+='</table>';
+$('detailBody').innerHTML=html;
+const atts=Array.isArray(r.attachments)?r.attachments:[];
+if(!atts.length){$('detailAttachments').innerHTML='<p class="sub">无附件。</p>'}
+else{
+$('detailAttachments').innerHTML=atts.map((a,i)=>'<div class="attach"><span class="badge">'+esc(SLOT_LABEL[a.slot]||a.slot||'附件')+'</span> '
++esc(a.name||a.path||'')+(a.size?' <span style="color:#647185">('+esc(fmtSize(a.size))+')</span>':'')
++'<button type="button" class="btn" data-att="'+i+'">下载 / 打开</button></div>').join('');
+$('detailAttachments').querySelectorAll('[data-att]').forEach(btn=>{
+btn.onclick=()=>downloadAttachment(atts[Number(btn.dataset.att)],btn);
+});
+}
+$('detailCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function downloadAttachment(att,btn){
+if(!att||!att.path){setStatus('附件缺少路径，无法下载。',true);return}
+btn.disabled=true;setStatus('正在获取附件下载链接…');
+try{
+const {data:{session}}=await sb.auth.getSession();
+if(!session)throw new Error('登录已过期，请重新登录。');
+const res=await fetch(EF_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'admin_signed_urls',paths:[att.path]})});
+let json=null;try{json=await res.json()}catch(e){}
+if(!json||!json.ok)throw new Error((json&&json.error)||('获取下载链接失败（HTTP '+res.status+'）'));
+const url=json.urls&&json.urls[att.path];
+if(!url)throw new Error('服务器未返回该附件的下载链接。');
+window.open(url,'_blank','noopener');
+setStatus('');
+}catch(err){setStatus(err.message||'附件下载失败。',true)}
+finally{btn.disabled=false}
+}
+
+function csvCell(v){
+let s=v==null?'':Array.isArray(v)?v.join('、'):typeof v==='object'?JSON.stringify(v):String(v);
+return '"'+s.replace(/"/g,'""')+'"';
+}
+function exportCsv(){
+if(!rows.length){setStatus('当前筛选结果为空，无可导出数据。',true);return}
+const fieldKeys=Object.keys(FIELD_LABEL);
+const header=['申报编号','状态','测试记录','提交时间','申报奖项','参与意向',...fieldKeys.map(k=>FIELD_LABEL[k]),'附件'];
+const lines=[header.map(csvCell).join(',')];
+for(const r of rows){
+const f=payloadFields(r);
+const atts=Array.isArray(r.attachments)?r.attachments.map(a=>(SLOT_LABEL[a.slot]||a.slot||'')+':'+(a.name||a.path||'')).join('；'):'';
+lines.push([r.application_no,STATUS_LABEL[r.status]||r.status||'',r.is_test?'是':'否',fmtTime(r.created_at),(r.awards||[]).join('、'),(r.activities||[]).join('、'),...fieldKeys.map(k=>f[k]==null?'':f[k]),atts].map(csvCell).join(','));
+}
+const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='GIA2027-applications-'+new Date().toISOString().slice(0,10)+'.csv';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+setStatus('已导出当前筛选结果 '+rows.length+' 条。');
+}
+
+$('sendOtp').onclick=async()=>{
+const email=$('email').value.trim();
+if(!email){setStatus('请填写邮箱。',true);return}
+$('sendOtp').disabled=true;setStatus('正在发送验证码…');
+const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+$('sendOtp').disabled=false;
+if(error){setStatus('发送失败：'+error.message,true);return}
+setStatus('验证码已发送至 '+email+'，请查收后填写。');
+};
+$('verifyOtp').onclick=async()=>{
+const email=$('email').value.trim(),token=$('otp').value.trim();
+if(!email||!token){setStatus('请填写邮箱与验证码。',true);return}
+$('verifyOtp').disabled=true;setStatus('正在登录…');
+const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});
+$('verifyOtp').disabled=false;
+if(error){setStatus('登录失败：'+error.message,true);return}
+setStatus('');
+await enterApp(data.session);
+};
+$('passwordLogin').onclick=async()=>{
+const email=$('email').value.trim(),password=$('password').value;
+if(!email||!password){setStatus('请填写邮箱与密码。',true);return}
+$('passwordLogin').disabled=true;setStatus('正在登录…');
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+$('passwordLogin').disabled=false;
+if(error){setStatus('登录失败：'+error.message,true);return}
+setStatus('');
+await enterApp(data.session);
+};
+$('signOut').onclick=async()=>{await sb.auth.signOut();rows=[];currentRow=null;await enterApp(null);setStatus('已退出登录。')};
+$('statusFilter').onchange=loadList;
+$('searchBtn').onclick=loadList;
+$('refreshBtn').onclick=loadList;
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadList()}});
+$('exportBtn').onclick=exportCsv;
+$('tbody').onclick=e=>{const tr=e.target.closest('tr[data-idx]');if(tr)openDetail(rows[Number(tr.dataset.idx)])};
+$('closeDetail').onclick=()=>{$('detailCard').classList.add('hidden');currentRow=null};
+$('saveStatus').onclick=async()=>{
+if(!currentRow)return;
+const p_status=$('detailStatus').value;
+$('saveStatus').disabled=true;setStatus('正在保存状态…');
+const {error}=await sb.rpc('admin_gia2027_set_status',{p_id:currentRow.id,p_status});
+$('saveStatus').disabled=false;
+if(error){setStatus('状态保存失败：'+error.message,true);return}
+currentRow.status=p_status;
+setStatus('状态已更新为「'+(STATUS_LABEL[p_status]||p_status)+'」。');
+await loadList();
+};
+
+const {data:{session}}=await sb.auth.getSession();
+await enterApp(session);
+sb.auth.onAuthStateChange((_event,s)=>{if(!s)enterApp(null)});
+</script>
+</body>
+</html>
