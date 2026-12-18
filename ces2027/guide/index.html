@@ -26,7 +26,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 14px 40px}h2{font-size:21px;mar
 .item{background:#fff;border-radius:12px;padding:13px 15px;margin:10px 0;box-shadow:0 1px 6px rgba(8,26,58,.07)}
 .item h3{margin:0 0 4px;font-size:16px}.meta{font-size:13px;color:#5a6577}.desc{font-size:13.5px;color:#3c4658;margin:7px 0 0;line-height:1.55}
 .tag{display:inline-block;background:#eef2fa;color:#12306b;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:5px}
-.tag.ev{background:#fdf3d8;color:#8a6d1a}.more{display:block;margin:16px auto;background:#12306b;color:#fff;border:0;border-radius:999px;padding:11px 30px;font-size:15px;cursor:pointer}
+.tag.ev{background:#fdf3d8;color:#8a6d1a}.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.posters img{width:100%;display:block;border-radius:10px;cursor:zoom-in}@media(max-width:560px){.posters{gap:6px}}.more{display:block;margin:16px auto;background:#12306b;color:#fff;border:0;border-radius:999px;padding:11px 30px;font-size:15px;cursor:pointer}
 footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-height:1.7;text-align:center}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9;overflow:auto;text-align:center}
 #lb img{max-width:100%;margin:10px auto}
@@ -82,10 +82,10 @@ let EV=[],XF=[],ef=[],xf=[],es=0,xs=0;const PAGE=30;
 fetch('events.json').then(r=>r.json()).then(d=>{EV=d;
 [...new Set(d.map(e=>e.date).filter(Boolean))].sort().forEach(v=>edate.add(new Option(v,v)));filterE();});
 function filterE(){const q=eq.value.toLowerCase(),t=etype.value,dt=edate.value;
-ef=EV.filter(e=>(!t||e.type==t)&&(!dt||e.date==dt)&&(!q||(e.name+e.cn+e.host+e.cat+e.track).toLowerCase().includes(q)));
+ef=EV.filter(e=>(!t||e.type==t)&&(!dt||e.date==dt)&&(!q||(e.name+e.cn+e.host+e.cat+e.track+(e.desc||'')).toLowerCase().includes(q)));
 es=0;elist.innerHTML='';ecount.textContent='共 '+ef.length+' 场活动';moreE();}
 function moreE(){const s=ef.slice(es,es+PAGE);es+=s.length;
-elist.insertAdjacentHTML('beforeend',s.map(e=>'<div class="item"><h3>'+esc(e.name)+(e.cn?' <span style="color:#8a6d1a;font-size:14px">'+esc(e.cn)+'</span>':'')+'</h3><div class="meta"><span class="tag ev">'+(e.type=='evening'?'晚间':'白天')+'</span>'+esc(e.date)+' '+esc(e.start)+(e.end?'–'+esc(e.end):'')+' PT · '+esc(e.host)+'</div><div class="meta">'+[e.cat,e.track,e.entry,e.price].filter(Boolean).map(esc).join(' · ')+link(e.link,'报名/RSVP →')+'</div>'+(e.desc?'<p class="desc">'+esc(e.desc)+'</p>':'')+(e.note?'<p class="desc">提示：'+esc(e.note)+'</p>':'')+'</div>').join(''));
+elist.insertAdjacentHTML('beforeend',s.map(e=>'<div class="item"><h3>'+esc(e.name)+(e.cn?' <span style="color:#8a6d1a;font-size:14px">'+esc(e.cn)+'</span>':'')+'</h3><div class="meta"><span class="tag ev">'+(e.type=='evening'?'晚间':'白天')+'</span>'+esc(e.date)+' '+esc(e.start)+(e.end?'–'+esc(e.end):'')+' PT · '+esc(e.host)+'</div><div class="meta">'+[e.cat,e.track,e.entry,e.price].filter(Boolean).map(esc).join(' · ')+link(e.link,'报名/RSVP →')+'</div>'+(e.desc?'<p class="desc">'+esc(e.desc)+'</p>':'')+(e.note?'<p class="desc">提示：'+esc(e.note)+'</p>':'')+((e.posters&&e.posters.length)?'<div class="posters">'+e.posters.map(u=>'<img src="'+esc(u)+'" alt="'+esc(e.name)+' 海报" loading="lazy" onclick="lbi.src=this.src;lb.style.display=\'block\'">').join('')+'</div>':'')+'</div>').join(''));
 emore.style.display=es<ef.length?'block':'none';}
 ['eq','etype','edate'].forEach(id=>document.getElementById(id).addEventListener('input',filterE));
 emore.onclick=moreE;
