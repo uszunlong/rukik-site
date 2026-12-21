@@ -73,7 +73,7 @@
     if (dictLoading) return;
     dictLoading = true;
     var sc = document.createElement('script');
-    sc.src = selfBase() + 'rukik-i18n-dict.js?v=20261115b';
+    sc.src = selfBase() + 'rukik-i18n-dict.js?v=20261221';
     sc.onload = function () {
       dict = window.RUKIK_I18N_DICT || {};
       patterns = compilePatterns(dict);
