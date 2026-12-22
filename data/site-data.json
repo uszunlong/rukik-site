@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:31:54Z",
+ "generated_at": "2026-12-22T14:25:52Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 29
+   "article_count": 30
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -258,6 +258,25 @@
   }
  ],
  "articles": [
+  {
+   "id": "b0d3f0e7-de33-4dde-bce6-d648871d5a0b",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "石头接棒，京东救场：追觅背后的三方商业博弈",
+   "summary": "2024年618专利大战中，追觅曾让石头两款主销扫地机器人面临禁售，石头发起的另一场专利纠纷里，追觅与京东又同为被请求人。两年后，石头接过追觅的CES中央展馆24108号展位，京东则宣布注资追觅。本文沿2014至2026年的时间线，拆解三方从生态链、渠道合作、专利交锋到库存采购、注资与欧洲市场争夺的商业博弈。",
+   "topics": [],
+   "date": "2026-12-22",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee/b0d3f0e7-de33-4dde-bce6-d648871d5a0b/hero-author-1797949355470.jpg",
+   "published_at": "2026-12-22 14:22:47.147031+00",
+   "url": "https://rukik.com/a/b0d3f0e7-de33-4dde-bce6-d648871d5a0b",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "0d09effa-643f-4145-bacd-8549b94a45ad",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
