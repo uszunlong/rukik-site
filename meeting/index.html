@@ -2988,8 +2988,10 @@ function sendCtl(obj) { try { if (ws && ws.readyState === 1) ws.send(JSON.string
 // 8 次尝试（累计等待约 75s）；单次尝试 15s 内未收到 ready 视为失败（看门狗关连接再重试）。
 // 语义性关闭码不重试：4404 归属不符、4409 会议不可录制。其余（含网络断/4401/4502）走退避，
 // 每次尝试前 refreshSession 取新 token，仍走首帧鉴权、token 绝不进 URL。
-const RC_DELAYS_MS = [1000, 2000, 4000, 8000, 15000];
-const RC_MAX_ATTEMPTS = 8;
+// [ASR-DROP-ROOTFIX 2026-12-21] 重连不设次数上限：服务端故障可持续数十分钟，
+// 旧上限 8 次约 3 分钟耗尽后永久放弃（当晚整场 19 分钟零字幕）。退避封顶 30 秒
+// 持续重试到恢复或会议结束/用户主动停止；语义终停码（4404/4409/登录失效）不变。
+const RC_DELAYS_MS = [1000, 2000, 4000, 8000, 15000, 30000];
 const RC_READY_TIMEOUT_MS = 15000;
 let rcAttempts = 0;        // 自上次 ready 成功以来连续失败的尝试数
 let rcTimer = null;        // 待执行的下一次重连定时器
@@ -3004,8 +3006,8 @@ function rcGapText(fromMs, toMs) { return '⚠ ' + rcClock(fromMs) + '–' + rcC
 
 // [NET-BUFFER 2026-11-15] 断网音频缓冲（用户直播会议亲测缺口根治）：录音音频一律先入
 // 单一 FIFO 队列再由泵发送——在线时泵即时排空（与原直发等价、顺序不变）；连接中断或
-// 未 ready 时队列自动成为页面内存环形缓冲（上限 NB_MAX_SEC=120 秒，16kHz PCM16 约
-// 3.84MB），只存内存、不落盘、不进任何存储，stopCapture/结束会议即整表清空（nbClear），
+// 未 ready 时队列自动成为页面内存环形缓冲（上限 NB_MAX_SEC=600 秒，16kHz PCM16 约
+// 19.2MB；2026-12-21 由 120 秒扩至 600 秒，覆盖服务端数分钟级故障窗口），只存内存、不落盘、不进任何存储，stopCapture/结束会议即整表清空（nbClear），
 // 录音默认不留存口径不变。重连 ready 后泵按原顺序先补发缓冲、再接实时流；超限丢最旧块
 // 并按墙钟记录丢失范围，缺口提示如实呈现。补发段归属：服务端按连接会话计 start_sec
 // （每连接从 0 起、与本端 nbSessSamples 同源），落库 seq 按 append 顺序递增——final 到达
@@ -3013,7 +3015,7 @@ function rcGapText(fromMs, toMs) { return '⚠ ' + rcClock(fromMs) + '–' + rcC
 // （页面会话内有效，与既有缺口提示同为会话级呈现）。暂停期间 onaudioprocess 既有 live
 // 门拦截、不入队不计入；泵同样只在 live 时放行。
 const NB_SR = 16000;
-const NB_MAX_SEC = 120;
+const NB_MAX_SEC = 600;
 const NB_MAX_SAMPLES = NB_SR * NB_MAX_SEC;
 let nbQueue = [];            // FIFO: {buf:ArrayBuffer, samples:int, at:epochMs}
 let nbQueuedSamples = 0;     // 队列内未发样本数
@@ -3120,14 +3122,8 @@ function rcCancel() {
 
 function rcScheduleNext() {
   if (!captureWanted || !cur || !cur.meeting) return;
-  if (rcAttempts >= RC_MAX_ATTEMPTS) {
-    $('ws-err').textContent = '多次重试失败，已停止自动重连，请刷新页面。'; setConn('err', '转写连接失败');
-    // [NET-BUFFER] 重连耗尽＝补发失败：按实情留「未被记录」缺口提示（缓冲随刷新/结束清空，不假装已补）
-    if (rcDownWasLive && rcDownAt != null && !nbNoticeDone) { nbNoticeDone = true; rcAddGapNotice(rcDownAt, Date.now()); }
-    return;
-  }
   const n = rcAttempts + 1;
-  $('ws-err').textContent = '连接中断，正在重连（第 ' + n + ' 次）…'; setConn('wait', '转写重连中');
+  $('ws-err').textContent = '连接中断，正在自动重连（第 ' + n + ' 次）…声音已在本机缓冲（约 ' + Math.round(nbQueuedSamples / NB_SR) + ' 秒），恢复后自动补发转写，请勿刷新页面。'; setConn('wait', '转写重连中');
   if (rcTimer) clearTimeout(rcTimer);
   rcTimer = setTimeout(() => { rcTimer = null; rcTryConnect(); }, rcDelayFor(rcAttempts));
 }
