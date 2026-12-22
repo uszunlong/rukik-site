@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T01:55:49Z",
+ "generated_at": "2026-12-22T13:26:44Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 28
+   "article_count": 29
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -258,6 +258,25 @@
   }
  ],
  "articles": [
+  {
+   "id": "0d09effa-643f-4145-bacd-8549b94a45ad",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "京东出手救追觅：一场关乎资本、信用与企业命运的商业博弈",
+   "summary": "CES 2027开幕前夕，追觅退出、石头接过中央展馆24108号展位；三天后京东宣布注资追觅。本文从京东六点声明出发，分析追觅的资金承压、海外渠道价值、注资结构与资金流向、救企业与救股东的区别，以及俞浩与追觅必须完成的治理改革；未公开的投资条款、控制权及治理变动均作推演分析。",
+   "topics": [],
+   "date": "2026-12-22",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee/0d09effa-643f-4145-bacd-8549b94a45ad/hero-author-1797945953298.jpg",
+   "published_at": "2026-12-22 13:26:09.690988+00",
+   "url": "https://rukik.com/a/0d09effa-643f-4145-bacd-8549b94a45ad",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "bc37a21c-01f5-4342-b745-641f57748f57",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
