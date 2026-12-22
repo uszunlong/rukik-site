@@ -3406,5 +3406,45 @@
   "audience": "",
   "desc": "Las Vegas（官方详情内）；零售商理事会Networking早餐",
   "note": ""
+ },
+ {
+  "type": "daytime",
+  "name": "Bagel Up with Xcotton!",
+  "cn": "Xcotton贝果补给站",
+  "host": "Xcotton",
+  "cat": "CES 2027 Side Event / 品牌午间补给",
+  "track": "DTC品牌 · 售后服务 · 品牌交流",
+  "start": "12:00:00",
+  "end": "14:00:00",
+  "entry": "面向CES 2027参展商及全球DTC品牌团队（报名方式以主办方信息为准）",
+  "price": "免费（Xcotton请客）",
+  "link": "",
+  "audience": "CES 2027参展商及全球DTC品牌团队",
+  "desc": "地点：拉斯维加斯会展中心（LVCC）西馆旁 Siegel's Bagelmania。From lunches to parcels, From CES to everyday shipping——从展会午餐到日常售后服务，Xcotton始终为品牌提供安心保障。01 网红贝果补给：Xcotton请客，为忙碌的展会午间补充能量；02 限量能量礼包：装下逛展所需的全部能量，现场限定、先到先得；03 馆外品牌触点：一处特别的歇脚点，让品牌可能在馆外继续发生。联合品牌含Unitree、Roborock、Creality、Elegoo、Xreal、Minisforum、Huion、GOTRAX、Longer、极壳、DREO、WYBOT、YARBO、ATK GEAR、XTEINK等；合作媒体ShineGlobal、PRWeb。活动共两日（1月6日–7日12:00–14:00）。",
+  "note": "海报未公布报名方式/链接，以主办方信息为准；限量礼包先到先得",
+  "posters": [
+   "posters/xcotton-bagel.jpg"
+  ],
+  "date": "2027-01-06"
+ },
+ {
+  "type": "daytime",
+  "name": "Bagel Up with Xcotton!",
+  "cn": "Xcotton贝果补给站",
+  "host": "Xcotton",
+  "cat": "CES 2027 Side Event / 品牌午间补给",
+  "track": "DTC品牌 · 售后服务 · 品牌交流",
+  "start": "12:00:00",
+  "end": "14:00:00",
+  "entry": "面向CES 2027参展商及全球DTC品牌团队（报名方式以主办方信息为准）",
+  "price": "免费（Xcotton请客）",
+  "link": "",
+  "audience": "CES 2027参展商及全球DTC品牌团队",
+  "desc": "地点：拉斯维加斯会展中心（LVCC）西馆旁 Siegel's Bagelmania。From lunches to parcels, From CES to everyday shipping——从展会午餐到日常售后服务，Xcotton始终为品牌提供安心保障。01 网红贝果补给：Xcotton请客，为忙碌的展会午间补充能量；02 限量能量礼包：装下逛展所需的全部能量，现场限定、先到先得；03 馆外品牌触点：一处特别的歇脚点，让品牌可能在馆外继续发生。联合品牌含Unitree、Roborock、Creality、Elegoo、Xreal、Minisforum、Huion、GOTRAX、Longer、极壳、DREO、WYBOT、YARBO、ATK GEAR、XTEINK等；合作媒体ShineGlobal、PRWeb。活动共两日（1月6日–7日12:00–14:00）。",
+  "note": "海报未公布报名方式/链接，以主办方信息为准；限量礼包先到先得",
+  "posters": [
+   "posters/xcotton-bagel.jpg"
+  ],
+  "date": "2027-01-07"
  }
 ]
