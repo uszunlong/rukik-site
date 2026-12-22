@@ -3466,5 +3466,39 @@
    "posters/xcotton-bagel.jpg"
   ],
   "date": "2027-01-07"
+ },
+ {
+  "type": "daytime",
+  "name": "CES Breakfast Meetup",
+  "cn": "CES早餐交流会（Josie / Ulight Society）",
+  "host": "Josie（Griting AI & Ulight Society Founder）",
+  "cat": "CES 2027 Side Event / 小规模早餐交流",
+  "track": "技术创新 · 商业合作 · 跨界交流",
+  "date": "2027-01-08",
+  "start": "上午",
+  "end": "",
+  "entry": "申请参加，仅限15人（具体地点与确切时间以主办方通知为准）",
+  "price": "以主办方信息为准",
+  "link": "https://www.ulight.ai/#participation",
+  "audience": "技术创新与商业合作相关人士（限15人）",
+  "desc": "地点：拉斯维加斯（文案未公布具体地点与确切时间）。小规模、高质量线下交流，轻松交流，探索技术创新与商业合作机会，仅限15人。组织者 Josie（Griting AI & Ulight Society Founder，硅谷）；Griting AI 做企业人才招聘与培养、AI 智能化转型、算力部署与技术开发，Ulight Society 做独立媒体、品牌广告、高质量商业社群与跨界交流。",
+  "note": "参与申请：https://www.ulight.ai/#participation ；也可发邮件 josie@ulight.ai，附 intro 及 proposal 或参加目的"
+ },
+ {
+  "type": "daytime",
+  "name": "Ulight Society Private Salon",
+  "cn": "Ulight Society 酒庄闭门沙龙",
+  "host": "Josie（Griting AI & Ulight Society Founder）",
+  "cat": "闭门沙龙 / 投资与跨界交流",
+  "track": "投资人 · LP · Founder · 教授学者",
+  "date": "2027-01-16",
+  "start": "时间未公布",
+  "end": "",
+  "entry": "申请参加，仅限30人（酒庄名、城市与时间以主办方通知为准）",
+  "price": "以主办方信息为准",
+  "link": "https://www.ulight.ai/#participation",
+  "audience": "投资人、LP、初创企业 Founder、投行及私募人士、教授学者（限30人）",
+  "desc": "地点：一家美丽且历史悠久的酒庄（文案未公布酒庄名、城市与时间）。闭门沙龙，仅限30人。已确认嘉宾包括：头部 CVC 投资人（曾领投 Anthropic，投资金额达1亿）、上市公司董事长（已投资数十家硅谷企业）、Family Office 合伙人、多位 LP、高潜力初创企业 Founder、投行及私募投资人士、Stanford 与 UC Berkeley 教授等，嘉宾名单持续更新。组织者 Josie（Griting AI & Ulight Society Founder，硅谷）；Griting AI 做企业人才招聘与培养、AI 智能化转型、算力部署与技术开发，Ulight Society 做独立媒体、品牌广告、高质量商业社群与跨界交流。",
+  "note": "参与申请：https://www.ulight.ai/#participation ；也可发邮件 josie@ulight.ai，附 intro 及 proposal 或参加目的"
  }
 ]
