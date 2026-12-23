@@ -3500,5 +3500,25 @@
   "audience": "投资人、LP、初创企业 Founder、投行及私募人士、教授学者（限30人）",
   "desc": "地点：一家美丽且历史悠久的酒庄（文案未公布酒庄名、城市与时间）。闭门沙龙，仅限30人。已确认嘉宾包括：头部 CVC 投资人（曾领投 Anthropic，投资金额达1亿）、上市公司董事长（已投资数十家硅谷企业）、Family Office 合伙人、多位 LP、高潜力初创企业 Founder、投行及私募投资人士、Stanford 与 UC Berkeley 教授等，嘉宾名单持续更新。组织者 Josie（Griting AI & Ulight Society Founder，硅谷）；Griting AI 做企业人才招聘与培养、AI 智能化转型、算力部署与技术开发，Ulight Society 做独立媒体、品牌广告、高质量商业社群与跨界交流。",
   "note": "参与申请：https://www.ulight.ai/#participation ；也可发邮件 josie@ulight.ai，附 intro 及 proposal 或参加目的"
+ },
+ {
+  "type": "evening",
+  "name": "SV VIP Club 2027 CES AI Leaders Reception",
+  "cn": "CES AI 领袖招待会（The Next Wave of AI）",
+  "host": "Silicon Valley VIP Club（合作：TetraMem）",
+  "cat": "CES 2027 Side Event / AI 领袖招待会",
+  "track": "AI 产业领袖 · 创业者 · 科技高管 · 风投",
+  "date": "2027-01-07",
+  "start": "20:00",
+  "end": "22:00",
+  "entry": "购票参加，$120/人（含一杯酒水和小吃）",
+  "price": "$120/人",
+  "link": "https://luma.com/ihtj3gap",
+  "audience": "AI 产业领袖、创业者、科技高管、风险投资人",
+  "desc": "地点：LVCC 附近（具体场地 TBA；Luma 页标注 Las Vegas Convention Center, 3150 Paradise Rd, Las Vegas, NV 89109，正文写 Near Las Vegas Convention Center (TBA)，以主办方最终通知为准）。主题 The Next Wave of AI：两场 panel 讨论 + 鸡尾酒招待 + VIP networking。嘉宾：Frances Sun（Host, President, Silicon Valley VIP Club）、Joe Chen（President & Chairman, TetraMem）、Miao Hong（Founding Partner, Silicon Valley Future Capital）、Glenn Ge（Co-founder & CEO, TetraMem）、Mark Zhang（CEO North America, TCL）、Henry Xue（Founder & Managing Partner, VXP Fund）、Robert Parker（Co-founder, Berkeley Summit House）、Leo Ma（Founder & CEO, RoboForce）、David Sun（CEO North America, BTC Digital）；特别嘉宾 Pengfei Gao（Science & Technology Counselor, Chinese Consulate General in San Francisco）。",
+  "note": "门票 $120/人，含一杯酒水和小吃；报名 https://luma.com/ihtj3gap ；具体场地 TBA，出发前确认",
+  "posters": [
+   "posters/sv-vip-ai-leaders-2027.jpg"
+  ]
  }
 ]
