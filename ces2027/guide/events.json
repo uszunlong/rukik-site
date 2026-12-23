@@ -3520,5 +3520,25 @@
   "posters": [
    "posters/sv-vip-ai-leaders-2027.jpg"
   ]
+ },
+ {
+  "type": "daytime",
+  "name": "Silicogent 2027 — The Super Intelligence Summit",
+  "cn": "超级智能峰会",
+  "host": "Finch、亿欧 EqualOcean（联合主办：AI2030、Snaplii、Omninal；Premium Partner：POSX）",
+  "cat": "CES 2027 Side Event / AI 峰会",
+  "track": "具身智能 · AI Agent · 跨境创新 · 数据基础设施",
+  "date": "2027-01-05",
+  "start": "13:30",
+  "end": "18:30",
+  "entry": "Luma 免费报名（General Admission $0）",
+  "price": "免费",
+  "link": "https://luma.com/finch-ces27",
+  "audience": "AI 创业者、投资人、研究者、企业与生态团队",
+  "desc": "地点：Las Vegas Strip（具体场地报名后可见，TBA）。CES 2027 Side Event：汇聚 AI 创业者、投资人、研究者与企业团队，主题演讲、圆桌、现场演示、展台与 networking；议题含具身智能、AI Agent、跨境创新、数据基础设施。议程时段待公布。已公布嘉宾：Jai Singh Arun（Global Head of Strategy, IBM）、Nadia Hansen（Global AI Strategist, Salesforce；Former CIO of Clark County, Nevada）、Gary Yang（Co-Founder, Finch）、Loring Li（Founder, Bester Telecom）、Dr. Yushan（Chairman, GoodVision AI）、Robert Parker（Co-Founder, RealHand）、Jessica Young（CEO, ME Group）、Spencer Xu（Founder & CEO, Snaplii），更多嘉宾待公布。主办 Finch、亿欧 EqualOcean；联合主办 AI2030、Snaplii、Omninal；Premium Partner POSX；媒体伙伴亿欧 EqualOcean、ME Group、AI TAO、FFT Future Frontier。",
+  "note": "免费报名 https://luma.com/finch-ces27 ；官网 https://www.finchtech.ai/zh-Hans/events/silicogent27 ；具体场地报名后可见，出发前确认",
+  "posters": [
+   "posters/silicogent-2027.jpg"
+  ]
  }
 ]
