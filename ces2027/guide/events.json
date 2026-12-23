@@ -3296,20 +3296,20 @@
  },
  {
   "type": "daytime",
-  "name": "CES 2027 北美创新创业交流会",
+  "name": "CES 2027 North America Innovation & Entrepreneurship Exchange（北美创新创业交流会）",
   "cn": "北美创新创业交流会早餐会",
-  "host": "北美创新创业论坛（协办：北美清华汽车校友会（美西））",
+  "host": "North America Innovation & Entrepreneurship Forum (NAIEF)（协办：NATAAI (West) 北美清华汽车校友会（美西）；赞助：VGAGE）",
   "cat": "CES 2027 Side Event / 创新创业交流早餐会",
   "track": "参展商 · 渠道商 · 投资人 · 项目方 · 青年人才 · 自由对接",
   "date": "2027-01-07",
-  "start": "07:45",
-  "end": "10:00",
-  "entry": "报名方式以主办方信息为准（联系 junecui2012@gmail.com / 微信 junecui2012）",
-  "price": "以主办方信息为准",
+  "start": "08:00",
+  "end": "11:00",
+  "entry": "Eventbrite 报名（票价 $0–$13.56）；联系 junecui2012@gmail.com / 微信 junecui2012",
+  "price": "$0–$13.56（Eventbrite）",
   "link": "",
   "audience": "参展商、渠道商、投资人、项目方、青年人才",
-  "desc": "地点：Milange St, North Las Vegas, NV 89031（海报未公布门牌号），距CES会场约20分钟车程。主办：北美创新创业论坛；协办：北美清华汽车校友会（美西）；赞助商：VGAGE。汇聚全球创新力量，共创北美创业机遇，面向参展商、渠道商、投资人、项目方与青年人才自由对接。海报底部标识含NAIEF、NATAAI (West)、VGAGE、BMD、TorchLink。",
-  "note": "海报未公布报名链接与票价，以主办方信息为准；联系 junecui2012@gmail.com，微信 junecui2012",
+  "desc": "地点：Milange St, North Las Vegas, NV 89031（海报未公布门牌号），距CES场馆约15–20分钟车程。主办：North America Innovation & Entrepreneurship Forum (NAIEF)；协办：NATAAI (West) 北美清华汽车校友会（美西）；赞助：VGAGE，海报标识另含 BMD、TorchLink。早餐交流会，汇聚全球创新力量，共创北美创业机遇，面向参展商、渠道商、投资人、项目方与青年人才自由对接。时间已按最新海报更新为 8:00–11:00 AM（原 07:45–10:00 口径作废）。",
+  "note": "Eventbrite 已上线售票 $0–$13.56；联系 junecui2012@gmail.com，微信 junecui2012",
   "posters": [
    "posters/naief-breakfast-2027.jpg"
   ]
