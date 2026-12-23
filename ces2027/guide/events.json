@@ -1503,19 +1503,22 @@
  {
   "type": "evening",
   "name": "CAST Connect（美科之夜）",
-  "cn": "美科之夜·中美投资商业与创新论坛",
-  "host": "Chinese Association for Science & Technology NC Chapter (CAST-NC，中国旅美科技协会北卡分会)",
+  "cn": "美科之夜·2027 CES 中美投资、商业与创新论坛",
+  "host": "旅美科技协会 CAST-USA、亚美企业家协会 AAEA、全球可持续发展联盟 GELA（联合主办）",
   "cat": "论坛+晚宴社交",
-  "track": "中美投资/出海",
+  "track": "中美投资/出海 · 美国市场拓展 · 法规合规 · AI创业",
   "date": "2027-01-07",
-  "start": "17:00:00",
-  "end": "22:00:00",
-  "entry": "购票入场（Zeffy售票）",
-  "price": "Early Bird $79（1月3日前）/ General Admission $99",
+  "start": "16:00",
+  "end": "22:00",
+  "entry": "购票入场（海报扫码报名；Zeffy售票页）",
+  "price": "早鸟票 $79（1月3日截止）/ 普通票 $99",
   "link": "https://www.zeffy.com/en-US/ticketing/cast-connect",
-  "audience": "中美投资人、企业家、出海创业者、科技从业者",
-  "desc": "地点：Las Vegas Chinatown（Spring Mountain Rd，确切场馆待公布），Spring Mountain Rd, Las Vegas, NV 89102（确切地址待公布）（中国城（Strip西侧））；CES 2027中美投资、商业与创新论坛：美国市场进入、法律与合规、投资与创业实务工作坊+社交；含中式自助餐 备注：2026-12-12子峰提供链接新增收录；主办方称场馆近LVCC、确切地址稍后公布，页面标注Spring Mountain Rd, Las Vegas, NV 89102",
-  "note": "Early Bird $79售至1月3日，之后$99"
+  "audience": "企业人士、创业者、投资人、科技人才；中美企业、投资机构与专业服务商",
+  "desc": "地点：主海报写 Plaza Vegas Business Park（距会展中心 West Hall 7分钟车程、距 Venetian Expo 6分钟车程，注册可见具体地址）；赞助合作邀请函写 Cowork Lounge, 3355 Spring Mountain Rd., Las Vegas, NV 89102，场地容纳300人——两处地点口径以主办方最终通知为准。2027 CES 中美投资、商业与创新论坛（China–U.S. Investment, Business & Innovation Forum）「美科之夜 CAST Connect」：分享·连接·合作；主题美国市场拓展、法规合规与人工智能创业（U.S. Market Entry, Regulatory Compliance & AI Entrepreneurship）。三大板块：中美投资与商业拓展（赴美投资机会与路径、市场进入与商业拓展、公司设立与股权架构、知识产权与数据隐私）；美国市场营销法规与合规实务工作坊（广告营销法规与消费者保护、社媒与网红营销合规、常见合规风险与案例）；人工智能与创业圆桌会议（AI重塑产业与商业模式、AI创业与商业化路径、中美AI创新生态与合作、融资/人才与市场拓展）。企业人士、创业者、投资人与科技人才交流晚宴，中式自助餐酒会，资源对接与合作。赞助合作：冠名合作伙伴 $5,000（限1家）、白金赞助商 $2,000（最多3家）、黄金赞助商 $1,000（不限名额）、支持伙伴 $500（不限名额），另有实物/服务赞助；咨询：CAST-USA 微信 fyanwm / 848-459-7824 / castusaevents@gmail.com；AAEA Sharon 929-995-3588；GELA 微信 Bigmiddle_7 / dazhong.wu@gela-ngo.org。",
+  "note": "早鸟票 $79（1月3日截止）、普通票 $99；海报扫码报名；地点两处口径（Plaza Vegas Business Park／Cowork Lounge 3355 Spring Mountain Rd.）以主办方最终通知为准，出发前确认",
+  "posters": [
+   "posters/cast-connect-2027.jpg"
+  ]
  },
  {
   "type": "evening",
