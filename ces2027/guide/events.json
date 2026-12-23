@@ -1658,6 +1658,26 @@
  },
  {
   "type": "evening",
+  "name": "PHYSICAL AI MEETS AMERICA'S TOP CHAINS",
+  "cn": "物理AI对接美国头部连锁品牌（第二届）",
+  "host": "MIE Group × UNLV",
+  "cat": "评委演示+机器人Demo",
+  "track": "物理AI/机器人 · 连锁餐饮酒店零售",
+  "date": "2027-01-07",
+  "start": "18:00",
+  "end": "22:00",
+  "entry": "扫码报名（海报二维码）",
+  "price": "海报未写",
+  "link": "",
+  "audience": "物理AI/机器人创业者、连锁品牌与行业评委",
+  "desc": "地点：UNLV Strip View Pavilion, Las Vegas。PHYSICAL AI MEETS AMERICA'S TOP CHAINS（The 2nd Edition, Las Vegas 2027），MIE Group × UNLV 主办：Judges & Robotics Demos，物理AI/机器人项目面向美国头部连锁品牌评委演示与对接。评委（海报）：Anthony Firmani（SVP & Gaming Chief Operating Officer, Light & Wonder）、Andrew Cherng（Co-Founder, Panda Express）、Wei Manfredi（SVP, AI & Architecture, IHG Hotels & Resorts）、Dr. Cervantes Lee（Hospitality Business Faculty, UNLV Lee Business School）、Yiwei Joe Zhou（Co-Host · Representative, MIE USA）、Moon Xia（Co-Host · STEM Program Senior Advisor, UNLV）、Roy Ying（Chairman, American Lanzhou Ramen Group）、Aoi Minamoto（Manufacturing Innovation Advanced Technology Engineer, Toyota Motor North America）、Andy Yang（Founding Chairman, American Restaurant Development Association）、Robert Rippee, Ph.D.（Interim Chief Marketing Officer, VIP Play, Inc.）、Melanie Sheldon（Senior Director of Business Development, Nevada GOED）、Jason Little（VP, Operations & Strategic Growth, Next-Level Consulting Group）、Joe Green（Business Development Executive, Vegas Chamber）、Yoohwan Kim, Ph.D.（Professor, Computer Science, UNLV）、Pearl C. Kim, Ph.D.（Assistant Professor-in-Residence, UNLV Healthcare Administration & Policy）、Dr. Donald R. Barnwell（Executive Director, IT, University Medical Center of Southern Nevada）、Mark Arnett（Territory Account Manager, ABB Robotics）、Elizabeth Truong（Founder, BurgerBots）、Gene Ferrera（Automation Advisor, Tennant Company），及更多行业与学术评委。海报扫码报名（SCAN TO REGISTER），票价海报未写。",
+  "note": "海报扫码报名；票价海报未写，报名时确认",
+  "posters": [
+   "posters/physical-ai-top-chains-2027.jpg"
+  ]
+ },
+ {
+  "type": "evening",
   "name": "CES After Dark | Profound",
   "cn": "Profound营销领袖私密酒会",
   "host": "Profound（联合：—（合作伙伴联邀））",
