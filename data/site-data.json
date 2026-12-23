@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T23:27:06Z",
+ "generated_at": "2026-12-23T07:12:54Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 31
+   "article_count": 32
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -258,6 +258,31 @@
   }
  ],
  "articles": [
+  {
+   "id": "9a3a3096-6cbb-4bb3-9487-a7157df4a724",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "Plaud的10亿美元生意：卖的是硬件，赌的是AI，考验的是法律!",
+   "summary": "以Plaud披露的融资与订阅转型为切口，解析AI硬件公司从个人用户走向企业服务、走向IPO过程中必须处理的实体、用工、税务、产品、知产、数据与争议问题。",
+   "topics": [
+    "AI硬件",
+    "软件订阅",
+    "企业服务",
+    "数据合规",
+    "IPO准备"
+   ],
+   "date": "2026-12-23",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee/9a3a3096-6cbb-4bb3-9487-a7157df4a724/hero-author-1798009850629.jpg",
+   "published_at": "2026-12-23 07:12:38.115129+00",
+   "url": "https://rukik.com/a/9a3a3096-6cbb-4bb3-9487-a7157df4a724",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "b4bcd7af-9b7b-4742-b688-04654672758a",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
