@@ -3559,7 +3559,7 @@
   "link": "https://luma.com/finch-ces27",
   "audience": "AI 创业者、投资人、研究者、企业与生态团队",
   "desc": "地点：Las Vegas Strip（具体场地报名后可见，TBA）。CES 2027 Side Event：汇聚 AI 创业者、投资人、研究者与企业团队，主题演讲、圆桌、现场演示、展台与 networking；议题含具身智能、AI Agent、跨境创新、数据基础设施。议程时段待公布。已公布嘉宾：Jai Singh Arun（Global Head of Strategy, IBM）、Nadia Hansen（Global AI Strategist, Salesforce；Former CIO of Clark County, Nevada）、Gary Yang（Co-Founder, Finch）、Loring Li（Founder, Bester Telecom）、Dr. Yushan（Chairman, GoodVision AI）、Robert Parker（Co-Founder, RealHand）、Jessica Young（CEO, ME Group）、Spencer Xu（Founder & CEO, Snaplii），更多嘉宾待公布。主办 Finch、亿欧 EqualOcean；联合主办 AI2030、Snaplii、Omninal；Premium Partner POSX；媒体伙伴亿欧 EqualOcean、ME Group、AI TAO、FFT Future Frontier。",
-  "note": "免费报名 https://luma.com/finch-ces27 ；官网 https://www.finchtech.ai/zh-Hans/events/silicogent27 ；具体场地报名后可见，出发前确认",
+  "note": "免费报名 https://luma.com/finch-ces27 ；官网 https://www.finchtech.ai/events/silicogent27 ；具体场地报名后可见，出发前确认；名额有限 Limited Spots",
   "posters": [
    "posters/silicogent-2027.jpg"
   ]
@@ -3620,5 +3620,39 @@
   "audience": "单身且认真的科技/创投/艺术圈朋友（创始人、VC、AI/科技从业者、设计师、作家、制片人等）",
   "desc": "地点：Las Vegas（具体场地 TBA）。CES 期间约会主题限定小局，拒绝推销、名单保密。主办方做轻松破冰互动和定向引荐，一个人来也自在；结束后支持私密双向匹配，互相有好感才牵线。已确认神秘嘉宾包括上过纽约时代广场的艺术家、作家、去过南极的纪录片制片人、环球旅居独立媒体人、走过 100+ 国家的连续创业者等。",
   "note": "具体时段与场地 TBA，出发前以 Luma 报名页/主办方通知为准；审核通过后再确认餐饮与付款"
+ },
+ {
+  "type": "evening",
+  "name": "VVIP Dinner with Finch",
+  "cn": "Finch VVIP 晚宴",
+  "host": "Finch",
+  "cat": "私人晚宴 / 邀请制",
+  "track": "AI 创业者 · 投资人 · 产业领袖",
+  "date": "2027-01-07",
+  "start": "18:30",
+  "end": "20:30",
+  "entry": "邀请制 By Invitation Only",
+  "price": "邀请制（海报未写票价）",
+  "link": "https://finchtech.ai",
+  "audience": "AI 创始人、投资人、产业领袖",
+  "desc": "地点：Las Vegas Private Room（具体场地未公布）。Finch CES 2027 系列活动之一：高端私人晚宴，与 AI 创始人、投资人及产业领袖深度交流；名额有限，仅限受邀嘉宾。",
+  "note": "邀请制，无公开报名链接；以 Finch 邀请为准"
+ },
+ {
+  "type": "evening",
+  "name": "The New Agent Eden — CES Pool Party",
+  "cn": "新 Agent 伊甸园 · CES 泳池派对",
+  "host": "Finch × XENIA HOUSE",
+  "cat": "Pool Party / Agent 社交",
+  "track": "AI Agent · 现场演示 · 泳池社交",
+  "date": "2027-01-08",
+  "start": "19:00",
+  "end": "22:00",
+  "entry": "Luma 报名，审核通过后确认",
+  "price": "报名页确认",
+  "link": "https://luma.com/finch-ces27pl",
+  "audience": "Agent 开发者、AI 创业者、投资人",
+  "desc": "地点：Private Luxury Mansion, Las Vegas（具体地址审核通过后通知）。Finch × XENIA HOUSE：现场演示、networking 与泳池之夜，与 Agent 开发者共度；名额有限，报名需审核。",
+  "note": "报名 https://luma.com/finch-ces27pl ；具体地址审核通过后通知"
  }
 ]
