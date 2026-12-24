@@ -78,7 +78,7 @@ document.documentElement.lang=lang?'en':'zh-CN';
 $('language').textContent=lang?'中文':'English';
 $('title').innerHTML=t('<span>2027 全球创新奖</span> <em>企业申报表</em>','<span>2027 Global Innovation Awards</span> <em>Company Application</em>');
 $('slogan').textContent=t('致敬CES 60周年 · 见证全球科技创新','Honoring 60 years of CES · Celebrating global technology innovation');
-$('event').textContent=t('申报截止：2026年12月31日　｜　颁奖日期：2027年1月5日　｜　美国拉斯维加斯豪华酒店（待定）','Application deadline: December 31, 2026 · Awards: January 5, 2027 · Luxury hotel in Las Vegas, USA (TBD)');
+$('event').textContent=t('申报截止：2026年12月31日　｜　颁奖日期：2027年1月5日　｜　美国拉斯维加斯 Rio 酒店（Rio Las Vegas）','Application deadline: December 31, 2026 · Awards: January 5, 2027 · Rio Las Vegas, USA');
 $('notice').textContent=t('企业在线申报正式开放，免登录填写。文字草稿仅保存在本机浏览器，附件需在提交前重新选择；正式提交以成功回执中的申报编号为准。','Online applications are now open — no login required. Text drafts are saved only in this browser and files must be reselected before submitting; your submission is complete only when you receive an application number.');
 $('nav').innerHTML=steps.map((s,i)=>'<button type="button" data-step="'+i+'" class="'+(i===current?'active':'')+'" '+(i===current?'aria-current="step"':'')+'><i>'+(i+1)+'</i>'+s[lang]+'</button>').join('');
 $('step').textContent=t('填写进度','Step')+' '+(current+1)+' / 6';
