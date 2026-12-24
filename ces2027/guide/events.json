@@ -1215,18 +1215,21 @@
   "type": "evening",
   "name": "Global Hardware Festival in Las Vegas 2027",
   "cn": "全球硬件节",
-  "host": "Global Hardware Meetup / Hardware Meetup",
+  "host": "Hardware Meetup / informal / Worldwide Studios",
   "cat": "硬件节（演示+演讲+派对）",
   "track": "硬件",
   "date": "2027-01-07",
   "start": "13:00:00",
   "end": "22:00:00",
-  "entry": "购票+申请（Luma申请，审核后告知场地）",
-  "price": "$100（informal博客口径，以Luma票种为准）",
-  "link": "https://cespartylist.com/event/global-hardware-festival-las-vegas-2027/",
+  "entry": "购票（需审核）",
+  "price": "US$100（US$50早鸟已停售）",
+  "link": "https://luma.com/hardware-festival",
   "audience": "硬件创始人、工程师、投资人",
-  "desc": "地点：StarBase Las Vegas（off-Strip，距LVCC数分钟），Las Vegas, NV（StarBase，确切地址以Luma确认邮件为准）（LVCC近郊）；硬件社区CES周旗舰节：13:30起主舞台演讲（Autodesk智能体硬件开发、Bootloop、Vizcom AI+CAD、Terraform Industries等）+展商演示（Formlabs、RayNeo等20+家）+晚间Hardware Pitch Night（6支团队×3位投资人）+社区Open Mic；已注册1,250+人 嘉宾/演示：演讲：Autodesk、Bootloop、Vizcom、Terraform Industries等；Pitch Night：6支硬件团队与3位投资人（以主办方为准） 备注：与Founders+Friends同日连轴，体力消耗大，注意节奏；2026-12-11核实：场地StarBase、票价$100、20:00班车（informal博客12月9日）",
-  "note": "Luma购票申请；大展位已售罄、标准展位仅剩2个（$1,000）；20:00有班车前往Founders+Friends"
+  "desc": "地点：Las Vegas，准确地址注册后显示。硬件社区CES周旗舰节：主舞台演讲（Autodesk、Bootloop、Vizcom、Cosmon、Terraform Industries等）+展商演示（Formlabs、RayNeo、Ascentiz等）+Hardware Pitch Night+Global Open Mic。Ascentiz为参展方（模块化外骨骼演示），非主办方。",
+  "note": "普通票US$100需审核，US$50早鸟已停售；准确地址注册后显示，以Luma页面为准",
+  "posters": [
+   "posters/global-hardware-festival-2027.jpg"
+  ]
  },
  {
   "type": "evening",
@@ -3734,6 +3737,26 @@
   "note": "扫海报二维码报名；票价海报未写，以主办方报名页为准",
   "posters": [
    "posters/ces-asia-night-networking-2027.jpg"
+  ]
+ },
+ {
+  "type": "daytime",
+  "name": "Ascentiz & Friends at CES 2027 — Exoskeleton Demos & Creator Networking",
+  "cn": "Ascentiz外骨骼演示与创作者交流",
+  "host": "Ascentiz Community Events",
+  "cat": "展位专场 / 产品演示+创作者交流",
+  "track": "外骨骼 / 可穿戴机器人 / 创作者经济",
+  "date": "2027-01-06",
+  "start": "15:00",
+  "end": "16:00",
+  "entry": "免费RSVP（主办方审核；入场需有效CES证件）",
+  "price": "免费",
+  "link": "https://luma.com/yu7ctp47",
+  "audience": "创作者、媒体、BodyOS开发者、生态伙伴",
+  "desc": "地点：The Venetian Expo, 201 Sands Ave, Halls A–D, Booth 56023, Las Vegas。主会场1月6日15:00–16:00（Las Vegas当地时间）：主题分享、Ascentiz外骨骼现场演示、与Marketing/PR/Sales/Ecosystem团队交流，并介绍Chief Experience Officer Program。展位1月6–7日开放drop-in参观交流（非两场独立活动）。",
+  "note": "免费RSVP需主办方审核；入场需有效CES证件，Luma RSVP不含CES门票",
+  "posters": [
+   "posters/ascentiz-ces2027.jpg"
   ]
  }
 ]
