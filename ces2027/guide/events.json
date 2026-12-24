@@ -3654,5 +3654,66 @@
   "audience": "Agent 开发者、AI 创业者、投资人",
   "desc": "地点：Private Luxury Mansion, Las Vegas（具体地址审核通过后通知）。Finch × XENIA HOUSE：现场演示、networking 与泳池之夜，与 Agent 开发者共度；名额有限，报名需审核。",
   "note": "报名 https://luma.com/finch-ces27pl ；具体地址审核通过后通知"
+ },
+ {
+  "type": "evening",
+  "name": "NOT JUST CES 2027 — NEXT AFTER DARK",
+  "cn": "抵达前夜派对 · 寻找100位 Who's Next",
+  "host": "NJA NotJustAgency × 霞光社 ShineGlobal（联合主办）",
+  "cat": "品牌派对 / 审核制",
+  "track": "品牌 · Creator · 渠道 · 资本 · 增长伙伴",
+  "date": "2027-01-05",
+  "start": "19:00",
+  "end": "23:00",
+  "entry": "扫码报名，审核制 RSVP & Approval Required",
+  "price": "海报未写票价",
+  "link": "",
+  "audience": "Founders、Brands、Creators、VCs、Tech Geeks",
+  "desc": "地点：Las Vegas 拉斯维加斯（具体场地海报未写，TBA）。白天在 CES 看见 What's Next，夜晚寻找 Who's Next——寻找下一个全球品牌、定义下一代消费趋势，成为新一代 Creator／渠道／资本／增长伙伴。首席战略合作伙伴 Meetsocial 飞书深诺，深度合作伙伴 Trooly，支持伙伴 XCOTTON、17TRACK。四环节：01 NEXT SIGNALS（重磅嘉宾超精炼分享）、02 NEXT COLLISIONS（Brands & Creators、Media & Retailers、VCs & Tech Geeks、Surprise Celebrity Guests）、03 NEXT PLAYGROUND（Bring your tech. Let the crowd play，现场 Demo 与 First-hand Feedback）、04 NEXT AFTER DARK（DJ／Live Set／Cocktails／Free Flow）。流程：19:00–19:30 Arrival／Check-in／NEXT Playground，19:30–19:45 Opening，19:45–20:15 NEXT TALK，20:15–20:25 NEXT SIGNALS 开放麦，20:25–23:00 NEXT AFTER DARK 派对。惊喜嘉宾 Natasha Henstridge、Tracie May-Wagner（NotJustAgency US Head of PR & Event）；海报称特别品牌与媒体含 Microsoft、Apple 及国内外知名头部媒体等（海报口径）。",
+  "note": "仅限100席、需审核，扫海报二维码报名；具体场地以主办方通知为准",
+  "posters": [
+   "posters/not-just-ces-2027.jpg",
+   "posters/shineglobal-ces2027-overview.jpg"
+  ]
+ },
+ {
+  "type": "daytime",
+  "name": "ShineGlobal EYES ON CES — 霞光社探展报道",
+  "cn": "直击现场 · 扫码进群/出镜",
+  "host": "霞光社 ShineGlobal",
+  "cat": "CES 2027 Side Event / 探展报道",
+  "track": "媒体报道 · 品牌出镜 · 探展",
+  "date": "2027-01-06",
+  "start": "",
+  "end": "",
+  "entry": "报名制，扫码进群/出镜",
+  "price": "海报未写票价",
+  "link": "",
+  "audience": "参展品牌、科技企业、媒体",
+  "desc": "地点：Las Vegas 拉斯维加斯，CES 展期 2027-01-06 至 01-09（本地时间）。霞光社全程在 CES 现场跟踪报道有特色的话题和品牌；有突出品牌或展会报道需求可联系主办方，有机会出现在霞光社媒体矩阵及欧美、中东权威媒体上（海报口径）。参与霞光行 CES 2027，一起出镜。",
+  "note": "活动为1月6日–9日展期全程，条目按起始日1月6日列示；扫海报二维码进群/报名",
+  "posters": [
+   "posters/shineglobal-ces2027-overview.jpg"
+  ]
+ },
+ {
+  "type": "evening",
+  "name": "AI in Action — AFTER CES 2027 硅谷 AI 增长沙龙",
+  "cn": "AI 上场，增长见真章",
+  "host": "霞光社 ShineGlobal × walnut ai",
+  "cat": "AI 沙龙 / 开放沙龙",
+  "track": "AI 硬件 · PERSONAL AI AGENT · AI 安全",
+  "date": "2027-01-11",
+  "start": "18:00",
+  "end": "21:30",
+  "entry": "开放沙龙，扫码报名",
+  "price": "海报未写票价",
+  "link": "",
+  "audience": "AI 硬件与 Agent 从业者、创业者、投资人",
+  "desc": "地点：美国·硅谷（具体地址海报未写，TBA），2027-01-11 周一 18:00–21:30 PST。Into the Heart of Business：AI 硬件、PERSONAL AI AGENT、AI 安全；一场 PANEL + AI Demo Live + 自由社交。CES 之后，硅谷 AI 增长沙龙。",
+  "note": "扫海报二维码报名；具体地址以主办方通知为准",
+  "posters": [
+   "posters/shineglobal-ces2027-overview.jpg"
+  ]
  }
 ]
