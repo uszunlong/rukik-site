@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T07:57:55Z",
+ "generated_at": "2026-12-24T09:50:25Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 33
+   "article_count": 34
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -258,6 +258,25 @@
   }
  ],
  "articles": [
+  {
+   "id": "8130bf5e-2318-4e7d-801f-9427a992fe75",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "追觅CES回马枪：展台可以让，全球市场不能丢",
+   "summary": "五天前确认撤展，两天前京东宣布注资，如今追觅以商务会议形式重返CES 2027。从2453平方米超级展台到一间会议室，这次回归折射出的，是全球化战略、品牌信用与经营逻辑的转身。",
+   "topics": [],
+   "date": "2026-12-24",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee/8130bf5e-2318-4e7d-801f-9427a992fe75/hero-author-1798105803035.jpg",
+   "published_at": "2026-12-24 09:49:48.913816+00",
+   "url": "https://rukik.com/a/8130bf5e-2318-4e7d-801f-9427a992fe75",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "c8b03851-e863-4771-8f3c-36cae8750d0e",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
