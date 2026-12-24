@@ -85,23 +85,23 @@ document.querySelectorAll('.card img').forEach(i=>i.onclick=()=>{lbi.src=i.src;l
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mailify=s=>esc(s).replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,'<a href="mailto:$1">$1</a>');
 const link=(u,t)=>u&&/^https?:\/\//.test(u)?' <a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';
-let EV=[],XF=[],ef=[],xf=[],es=0,xs=0;const PAGE=30;
-fetch('events.json').then(r=>r.json()).then(d=>{EV=d;
+let EV=[],XF=[],ef=[],xf=[],es=0,xs=0;const PAGE=30;const _q=new URLSearchParams(location.search).get('q');if(_q)document.getElementById('eq').value=_q;
+fetch('events.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{EV=d;
 [...new Set(d.map(e=>e.date).filter(Boolean))].sort().forEach(v=>edate.add(new Option(v,v)));filterE();});
-function filterE(){const q=eq.value.toLowerCase(),t=etype.value,dt=edate.value;
-ef=EV.filter(e=>(!t||e.type==t)&&(!dt||e.date==dt)&&(!q||(e.name+e.cn+e.host+e.cat+e.track+(e.desc||'')).toLowerCase().includes(q)));
+function filterE(){const qs=eq.value.toLowerCase().trim().split(/\s+/).filter(Boolean),t=etype.value,dt=edate.value;
+ef=EV.filter(e=>{const hay=[e.name,e.cn,e.host,e.cat,e.track,e.desc,e.note,e.entry,e.price,e.date].filter(Boolean).join(' ').toLowerCase();return(!t||e.type==t)&&(!dt||e.date==dt)&&qs.every(w=>hay.includes(w));});
 es=0;elist.innerHTML='';ecount.textContent='共 '+ef.length+' 场活动';moreE();}
 function moreE(){const s=ef.slice(es,es+PAGE);es+=s.length;
 elist.insertAdjacentHTML('beforeend',s.map(e=>'<div class="item"><h3>'+esc(e.name)+(e.cn?' <span style="color:#8a6d1a;font-size:14px">'+esc(e.cn)+'</span>':'')+'</h3><div class="meta"><span class="tag ev">'+(e.type=='evening'?'晚间':'白天')+'</span>'+esc(e.date)+' '+esc(e.start)+(e.end?'–'+esc(e.end):'')+' PT · '+esc(e.host)+'</div><div class="meta">'+[e.cat,e.track,e.entry,e.price].filter(Boolean).map(esc).join(' · ')+link(e.link,'报名/RSVP →')+'</div>'+(e.desc?'<p class="desc">'+mailify(e.desc)+'</p>':'')+(e.note?'<p class="desc">提示：'+mailify(e.note)+'</p>':'')+((e.posters&&e.posters.length)?'<div class="posters">'+e.posters.map(u=>'<img src="'+esc(u)+'" alt="'+esc(e.name)+' 海报" loading="lazy" onclick="lbi.src=this.src;lb.style.display=\'block\'">').join('')+'</div>':'')+'</div>').join(''));
 emore.style.display=es<ef.length?'block':'none';}
 ['eq','etype','edate'].forEach(id=>document.getElementById(id).addEventListener('input',filterE));
 emore.onclick=moreE;
-fetch('exhibitors.json').then(r=>r.json()).then(d=>{XF=d;
+fetch('exhibitors.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{XF=d;
 const fill=(id,key)=>{const m={};d.forEach(x=>{if(x[key])m[x[key]]=(m[x[key]]||0)+1});
 Object.keys(m).sort((a,b)=>m[b]-m[a]).forEach(v=>document.getElementById(id).add(new Option(v+' ('+m[v]+')',v)));};
 fill('xcountry','country');fill('xpav','pavilion');filterX();});
-function filterX(){const q=xq.value.toLowerCase(),c=xcountry.value,p=xpav.value;
-xf=XF.filter(x=>(!c||x.country==c)&&(!p||x.pavilion==p)&&(!q||x.name.toLowerCase().includes(q)));
+function filterX(){const qs=xq.value.toLowerCase().trim().split(/\s+/).filter(Boolean),c=xcountry.value,p=xpav.value;
+xf=XF.filter(x=>{const hay=[x.name,x.country,x.city,x.pavilion,x.venue,x.hall,x.booth,x.desc].filter(Boolean).join(' ').toLowerCase();return(!c||x.country==c)&&(!p||x.pavilion==p)&&qs.every(w=>hay.includes(w));});
 xs=0;xlist.innerHTML='';xcount.textContent='共 '+xf.length+' 家展商';moreX();}
 function moreX(){const s=xf.slice(xs,xs+PAGE);xs+=s.length;
 xlist.insertAdjacentHTML('beforeend',s.map(x=>'<div class="item"><h3>'+esc(x.name)+'</h3><div class="meta">'+[x.country,x.city,x.pavilion,x.venue,x.hall,x.booth?'展位 '+x.booth:''].filter(Boolean).map(esc).join(' · ')+link(x.web,'官网 →')+link(x.detail,'详情页 →')+'</div>'+(x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div>').join(''));
