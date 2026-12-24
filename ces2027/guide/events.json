@@ -2119,7 +2119,7 @@
   "link": "https://www.eventbrite.com/e/ces-asia-night-2027-business-forum-innovation-gala-tickets-2004110922719?aff=ebdssbdestsearch",
   "audience": "创始人、投资人、品牌代表、国际商务人士",
   "desc": "地点：Renaissance Las Vegas Hotel, Ballroom A，3400 Paradise Road, Las Vegas, NV 89169（LVCC旁）；下午商务论坛（美国市场进入、战略伙伴、分销与品牌增长；融资/消费科技/无人机/供应链/IP授权议题）+晚间创新晚会Networking；可退票至活动前7天 嘉宾/演示：嘉宾议程以主办方公布为准（媒体证需提前审核） 备注：与Afterparty Demo Day下午重叠：可Demo Day 15:00-17:30后转场晚会（同在LVCC一带，车程短）",
-  "note": "Eventbrite购票，全天票含晚会性价比高；赞助咨询见主办方页"
+  "note": "Eventbrite购票，全天票含晚会性价比高；赞助咨询见主办方页；13:30–14:30 Networking 商务交流会专场（NOACC×UCEA×风雷集团 ThunderEx 联合主办，扫海报码报名）见白天条目"
  },
  {
   "type": "evening",
@@ -3714,6 +3714,26 @@
   "note": "扫海报二维码报名；具体地址以主办方通知为准",
   "posters": [
    "posters/shineglobal-ces2027-overview.jpg"
+  ]
+ },
+ {
+  "type": "daytime",
+  "name": "CES ASIA NIGHT 2027 Networking 商务交流会",
+  "cn": "商务交流会 · 北美市场拓展与供应链合作",
+  "host": "NOACC（Network of America–China Commerce）× UCEA（US-China Entrepreneurs Association）× 风雷集团 ThunderEx（联合主办）",
+  "cat": "商务交流会 / Networking",
+  "track": "北美市场拓展 · 跨境物流 · 本地化供应链",
+  "date": "2027-01-08",
+  "start": "13:30",
+  "end": "14:30",
+  "entry": "扫码报名（海报二维码）",
+  "price": "海报未写票价",
+  "link": "",
+  "audience": "科技企业、品牌商、供应链合作伙伴",
+  "desc": "地点：Renaissance Las Vegas Hotel，2027-01-08 周五 13:30–14:30 PST。诚邀科技企业、品牌商及供应链合作伙伴，共同探讨北美市场拓展、跨境物流与本地化供应链合作机遇。Join technology companies, brands and supply chain partners to explore opportunities in North American market expansion, cross-border logistics and local supply chain partnerships. 本场为同日 CES Asia Night 2027 论坛与创新晚会（13:30–22:00，同场馆）的 Networking 交流会专场，全天议程与票价见晚间条目。",
+  "note": "扫海报二维码报名；票价海报未写，以主办方报名页为准",
+  "posters": [
+   "posters/ces-asia-night-networking-2027.jpg"
   ]
  }
 ]
