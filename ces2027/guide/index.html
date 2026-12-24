@@ -15,7 +15,7 @@ h1{margin:12px 0 4px;font-size:26px}.gold{color:#d9b45c}.slogan{opacity:.92;marg
 main{max-width:1080px;margin:0 auto;padding:18px 14px 40px}h2{font-size:21px;margin:30px 0 6px;border-left:5px solid #d9b45c;padding-left:10px}
 .sub{color:#5a6577;font-size:14px;margin:0 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:start}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(8,26,58,.10)}
-.card img{width:100%;height:auto;display:block;cursor:zoom-in}
+.card img{width:100%;height:auto;max-height:70vh;object-fit:contain;display:block;cursor:zoom-in}
 .card.slsv img{aspect-ratio:1080/1919;object-fit:cover;object-position:top}.card a.apply{display:inline-block;margin-top:8px;background:#12306b;color:#fff!important;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}.card .b{padding:12px 14px}.card h3{margin:0 0 6px;font-size:16px}.card p{margin:3px 0;font-size:13.5px;color:#3c4658}
 .price{color:#b8860b;font-weight:700;font-size:17px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .btn{background:#12306b;color:#fff!important;text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px}
@@ -26,7 +26,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 14px 40px}h2{font-size:21px;mar
 .item{background:#fff;border-radius:12px;padding:13px 15px;margin:10px 0;box-shadow:0 1px 6px rgba(8,26,58,.07)}
 .item h3{margin:0 0 4px;font-size:16px}.meta{font-size:13px;color:#5a6577}.desc{font-size:13.5px;color:#3c4658;margin:7px 0 0;line-height:1.55}
 .tag{display:inline-block;background:#eef2fa;color:#12306b;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:5px}
-.tag.ev{background:#fdf3d8;color:#8a6d1a}.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.posters img{width:100%;display:block;border-radius:10px;cursor:zoom-in}@media(max-width:560px){.posters{gap:6px}}.more{display:block;margin:16px auto;background:#12306b;color:#fff;border:0;border-radius:999px;padding:11px 30px;font-size:15px;cursor:pointer}
+.tag.ev{background:#fdf3d8;color:#8a6d1a}.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.posters img{width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto;border-radius:10px;cursor:zoom-in}@media(max-width:560px){.posters{gap:6px}}.more{display:block;margin:16px auto;background:#12306b;color:#fff;border:0;border-radius:999px;padding:11px 30px;font-size:15px;cursor:pointer}
 footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-height:1.7;text-align:center}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9;overflow:auto;text-align:center}
 #lb img{max-width:100%;margin:10px auto}
@@ -39,7 +39,7 @@ footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-he
 <main>
 <h2>★ RUKIK 自有活动 · 2027年1月5日全球科技企业家系列活动</h2>
 <p class="sub">致敬 CES 60 周年 · 见证全球科技创新。报名需审核资质，审核后付款；联系 hello@rukik.com。</p>
-<div style="text-align:center;margin:14px 0"><img src="posters/golf-main-cn.jpg" alt="全球科技企业家高尔夫邀请赛主海报" style="width:100%;max-width:520px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 2px 10px rgba(8,26,58,.12);cursor:zoom-in" onclick="lbi.src=this.src;lb.style.display='block'"></div>
+<div style="text-align:center;margin:14px 0"><img src="posters/golf-main-cn.jpg" alt="全球科技企业家高尔夫邀请赛主海报" style="width:100%;max-width:520px;max-height:70vh;object-fit:contain;display:block;margin:0 auto;border-radius:14px;box-shadow:0 2px 10px rgba(8,26,58,.12);cursor:zoom-in" onclick="lbi.src=this.src;lb.style.display='block'"></div>
 <div class="lang"><button id="lcn" class="on" onclick="setLang('cn')">中文海报</button> <button id="len" onclick="setLang('en')">English Posters</button></div>
 <div class="cards">
 <div class="card golf"><img data-p="golf" src="posters/golf-cn-sponsor.jpg" alt="高尔夫邀请赛海报"><div class="b"><h3>全球科技企业家高尔夫邀请赛</h3><p>2027-01-05 上午 10:00 开球 · Boulder Creek Golf Club</p><p><span class="price">$260/人</span> · 限额 60 人 · 赛事指定记分软件 BirdiLens</p></div></div>
@@ -55,7 +55,7 @@ footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-he
 
 <h2>合作活动 · 网易新闻 × 易见视界 TECH MEETS CAPITAL After Party</h2>
 <p class="sub">2027-01-08 17:00–22:30 PST（议程自由链接至 23:00）· Las Vegas（具体场地见主办方通知）· 17:00–18:00 中西自助简餐。主办 网易新闻 NetEase、易见视界 TipSee Global；联合主办 Marbella、Voyager Venture、InFound；支持单位含 Rukik。主题「资本远见 × 创业力量」，定向邀请与审核，扫码购票/添加微信备注 CES2027 见海报。点击海报看大图。</p>
-<div style="text-align:center"><img src="posters/tipsee-we-are-here-long-2027.jpg" alt="网易新闻 × 易见视界 TECH MEETS CAPITAL After Party 海报" loading="lazy" style="width:100%;max-width:560px;border-radius:14px;box-shadow:0 2px 10px rgba(8,26,58,.12);cursor:zoom-in" onclick="lbi.src=this.src;lb.style.display='block'"></div>
+<div style="text-align:center"><img src="posters/tipsee-we-are-here-2027.jpg" alt="网易新闻 × 易见视界 TECH MEETS CAPITAL After Party 海报" loading="lazy" style="width:72%;max-width:420px;max-height:70vh;object-fit:contain;display:block;margin:0 auto;border-radius:14px;box-shadow:0 2px 10px rgba(8,26,58,.12);cursor:zoom-in" onclick="lbi.src='posters/tipsee-we-are-here-long-2027.jpg';lb.style.display='block'"><p style="font-size:13px;color:#5a6577;margin:8px 0 0">点击海报查看完整长图（嘉宾 · 议程 · 报名二维码）</p></div>
 
 <h2>CES 2027 活动指南</h2>
 <p class="sub">晚间 After Party 143 场 + 白天活动 73 场（2027-01-04 至 01-09，另含2027-01-11、01-16各一场，时间为 PT）。可按日期、类型筛选或关键词搜索，报名链接直达主办方页面。</p>
