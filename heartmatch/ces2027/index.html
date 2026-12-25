@@ -145,6 +145,15 @@ footer a{color:var(--muted)}
     <button class="cta ghost" id="buddiesBtn" type="button" data-i18n="myBuddies">我的心动搭子</button>
     <button class="cta ghost" id="inviteBtn" type="button" data-i18n="invite">邀请好友</button>
   </div>
+  <div class="panel" id="appPromo">
+    <h2 data-i18n="appTitle">在 RUKIK App 里不错过缘分</h2>
+    <p class="muted" data-i18n="appSub">App 与网页是同一账号、同一活动：名片、确认状态和搭子记录互通。在 App 里可及时收到匹配通知；不下载也没关系，在这里就能完成全部流程。</p>
+    <div class="row2">
+      <button class="cta ghost" id="openAppBtn" type="button" data-i18n="openApp">打开 RUKIK App</button>
+      <a class="cta ghost" id="downloadAppBtn" href="https://apps.apple.com/us/app/rukik/id6824554988" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-i18n="downloadApp">下载 App</a>
+    </div>
+    <p class="muted" style="margin:10px 0 0" data-i18n="appWechatHint">微信内可能无法直接唤起 App，唤起失败时继续在此页面参与即可，不受影响。</p>
+  </div>
   <div class="panel">
     <h2 data-i18n="rulesTitle">玩法很简单</h2>
     <ul class="rules" id="rulesList"></ul>
@@ -211,6 +220,7 @@ footer a{color:var(--muted)}
 <section id="view-buddies" class="hidden">
   <div class="panel">
     <h2 data-i18n="myBuddies">我的心动搭子</h2>
+    <p class="muted hidden" id="buddiesNotifyNote" data-i18n="notifyNote">提醒：关闭网页后无法保证及时收到匹配通知。建议保持本页面打开，或使用 RUKIK App 接收通知。</p>
     <div id="buddiesList"><p class="muted" data-i18n="loading">加载中…</p></div>
   </div>
   <div class="panel">
@@ -248,6 +258,8 @@ footer a{color:var(--muted)}
         <div class="face"><div class="bigheart">♥</div><p class="muted" data-i18n="revealing">心动揭晓中…</p></div>
         <div class="face back" id="partnerFace"></div>
       </div></div>
+      <div id="resultSlotPicker"></div>
+      <div id="conflictBox" class="banner hidden" style="text-align:left"></div>
       <div class="act-row">
         <button class="heart-btn" id="heartBtn" type="button" data-i18n="heart">♥ 心动</button>
         <button class="pass-btn" id="passBtn" type="button" data-i18n="pass">再遇一次</button>
@@ -261,7 +273,8 @@ footer a{color:var(--muted)}
     <div id="ovWaiting" class="hidden">
       <div class="gift-stage" id="waitGiftStage"></div>
       <h2 style="margin:4px 0" data-i18n="waitingTitle">缘分正在路上，暂时还没有合适的心动搭子。</h2>
-      <p class="muted" data-i18n="waitingSub">你可以继续等待——有合适的人出现时，我们会第一时间让你知道；也可以先去逛展，稍后再回来看看。</p>
+      <p class="muted" data-i18n="waitingSub">你可以继续等待，也可以先去逛展，稍后再回来看看。</p>
+      <p class="muted" data-i18n="notifyNote">提醒：关闭网页后无法保证及时收到匹配通知。建议保持本页面打开，或使用 RUKIK App 接收通知。</p>
       <button class="cta" id="keepWaitingBtn" type="button" data-i18n="keepWaiting">继续等待</button>
       <button class="cta plain" id="cancelWaitingBtn" type="button" data-i18n="cancelWaiting">取消等待</button>
     </div>
@@ -308,15 +321,15 @@ adult:'我已年满 18 周岁，并同意将上述名片信息展示给与我配
 loading:'加载中…',settings:'我的参与设置',editCard:'编辑活动名片',withdraw:'退出活动',deleteCard:'删除我的活动资料',signOut:'退出登录',
 opening:'缘分正在开启…',openingSub:'正在为你寻找一位真实的心动搭子',resultTitle:'恭喜！你遇到了今天的心动搭子。',revealing:'心动揭晓中…',
 heart:'♥ 心动',pass:'再遇一次',report:'举报',block:'拉黑',later:'稍后再决定',
-waitingTitle:'缘分正在路上，暂时还没有合适的心动搭子。',waitingSub:'你可以继续等待——有合适的人出现时，我们会第一时间让你知道；也可以先去逛展，稍后再回来看看。',
+waitingTitle:'缘分正在路上，暂时还没有合适的心动搭子。',waitingSub:'你可以继续等待，也可以先去逛展，稍后再回来看看。',notifyNote:'提醒：关闭网页后无法保证及时收到匹配通知。建议保持本页面打开，或使用 RUKIK App 接收通知。',
 keepWaiting:'继续等待',cancelWaiting:'取消等待',successTitle:'缘分已开启，接下来的故事由你们书写。',
 successSub:'你们都点了「心动」。去「我的心动搭子」里约定见面时间，并自愿交换联系方式吧。',goBuddies:'查看我的心动搭子',close:'关闭',
 foot1:'RUKIK 心动盲盒 · 仅限 18 岁以上参与者',foot2:'请在公共场所见面，保护好个人隐私。',privacy:'隐私政策',
 needLogin:'登录后即可参与（与 RUKIK App 同一账号）',loginOk:'登录成功',
 errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errSlots:'请至少选择一个可观展时间',errAdult:'请确认已年满 18 周岁',
 errSave:'保存失败，请检查网络后重试',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
-waitingBanner:'你正在等待缘分中——有合适的心动搭子出现时会出现在这里。',waitingCancelled:'已取消等待',
-heartSent:'已心动，等待对方确认',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
+waitingBanner:'你正在等待缘分中。关闭网页后无法保证及时收到匹配通知，建议保持页面打开或用 RUKIK App 接收通知。',waitingCancelled:'已取消等待',
+heartSent:'已心动，等待对方确认。关闭网页后无法保证及时收到通知，建议保持页面打开或用 App 接收。',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
 reportPrompt:'请简单说明举报原因：',blockConfirm:'拉黑后你们不会再相互匹配，确定吗？',
 pause:'暂停匹配',resume:'恢复匹配',paused:'已暂停匹配，你不会再被抽中',resumed:'已恢复匹配',
 cardActive:'你的名片正在参与匹配。',cardPaused:'你的名片已暂停匹配。',cardWithdrawn:'你已退出本活动。',cardNone:'你还没有活动名片。',
@@ -330,7 +343,7 @@ cWechat:'微信号',cPhone:'手机号',cEmail:'邮箱',cSave:'保存我的联系
 cConsent:'我同意与 TA 交换联系方式',cWaitPartner:'已同意，等待对方同意后互相可见',cPartnerReady:'对方已同意，你同意后即可互相看到',
 shareText:'去 CES，不只是看科技，更是遇见对的人。来开 RUKIK 心动盲盒：',photoTooBig:'照片太大了，请选 8MB 以内的图片',photoFail:'照片上传失败，可先不传照片保存名片',
 gFemale:'女生',gMale:'男生',gOther:'其他',gSecret:'保密',wAny:'都可以',sSingle:'单身',sNotSingle:'非单身',sSecret:'保密',
-zoneAny:'不限区域'},
+zoneAny:'不限区域',appTitle:'在 RUKIK App 里不错过缘分',appSub:'App 与网页是同一账号、同一活动：名片、确认状态和搭子记录互通。在 App 里可及时收到匹配通知；不下载也没关系，在这里就能完成全部流程。',openApp:'打开 RUKIK App',downloadApp:'下载 App',appWechatHint:'微信内可能无法直接唤起 App，唤起失败时继续在此页面参与即可，不受影响。',pickSlots:'选择约定观展时间（可改选，至少一个）',agreedTime:'约定观展',errPickSlot:'请至少选择一个约定时间',conflictSelf:'时间冲突：你已在该时段有已确认的约会。',conflictOther:'时间冲突：该时段与已有约会重叠，暂时无法确认。',conflictPath:'解决办法：在上方改选不重叠的时间段后重新点「心动」，或去「我的心动搭子」取消原约定后再确认。',goBuddiesCancel:'去我的搭子处理'},
 en:{kicker:'CES 2027 · LAS VEGAS',title:'HeartMatch',slogan:'Technology holds infinite possibilities. So does fate.',heroSub:'Who will you explore CES with?',
 closed:'This event is not open yet. Stay tuned.',openBtn:'Open My HeartMatch Box',myBuddies:'My HeartMatches',invite:'Invite Friends',rulesTitle:'How it works',
 rules:['Create an event card — only what you choose is shown.','Open the box to meet a real participant who matches your preferences.','You become HeartMatches only when both of you tap “Heart”.','Contact details are exchanged only with mutual consent.','18+ only. Always meet in a public place.'],
@@ -343,15 +356,15 @@ adult:'I am 18 or older and agree to show this card to participants matched with
 loading:'Loading…',settings:'My participation',editCard:'Edit event card',withdraw:'Leave event',deleteCard:'Delete my event data',signOut:'Sign out',
 opening:'Opening your fate…',openingSub:'Finding a real HeartMatch for you',resultTitle:'Congratulations! You met today’s HeartMatch.',revealing:'Revealing…',
 heart:'♥ Heart',pass:'Meet Another',report:'Report',block:'Block',later:'Decide later',
-waitingTitle:'Fate is on its way — no suitable HeartMatch yet.',waitingSub:'Keep waiting and we will surface your match here as soon as someone suitable appears, or go explore and check back later.',
+waitingTitle:'Fate is on its way — no suitable HeartMatch yet.',waitingSub:'Keep waiting, or go explore and check back later.',notifyNote:'Note: after closing this page we cannot guarantee timely match notifications. Keep this page open, or use the RUKIK app for notifications.',
 keepWaiting:'Keep Waiting',cancelWaiting:'Cancel Waiting',successTitle:'Fate is open — the rest of the story is yours to write.',
 successSub:'You both tapped “Heart”. Visit “My HeartMatches” to plan your meetup and exchange contacts if you wish.',goBuddies:'View My HeartMatches',close:'Close',
 foot1:'RUKIK HeartMatch · Participants must be 18+',foot2:'Meet in public places and protect your privacy.',privacy:'Privacy Policy',
 needLogin:'Sign in to join (same account as the RUKIK app)',loginOk:'Signed in',
 errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',
 errSave:'Save failed. Check your connection and retry.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
-waitingBanner:'You are waiting for fate — your HeartMatch will appear here.',waitingCancelled:'Waiting cancelled',
-heartSent:'Heart sent — waiting for their confirmation',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
+waitingBanner:'You are waiting for fate. After closing this page we cannot guarantee timely notifications — keep it open or use the RUKIK app.',waitingCancelled:'Waiting cancelled',
+heartSent:'Heart sent — waiting for their confirmation. After closing this page notifications may be delayed; keep it open or use the app.',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
 reportPrompt:'Briefly describe the reason:',blockConfirm:'After blocking, you will never be matched again. Continue?',
 pause:'Pause matching',resume:'Resume matching',paused:'Paused — you will not be drawn',resumed:'Matching resumed',
 cardActive:'Your card is in the matching pool.',cardPaused:'Your card is paused.',cardWithdrawn:'You have left this event.',cardNone:'You do not have an event card yet.',
@@ -365,7 +378,7 @@ cWechat:'WeChat ID',cPhone:'Phone',cEmail:'Email',cSave:'Save my contacts',cSave
 cConsent:'I agree to exchange contacts',cWaitPartner:'Agreed — visible once they also agree',cPartnerReady:'They agreed — agree to reveal each other’s contacts',
 shareText:'CES is not just about technology — it is about meeting the right person. Open a RUKIK HeartMatch box: ',photoTooBig:'Photo too large (max 8MB)',photoFail:'Photo upload failed. You can save without a photo.',
 gFemale:'Female',gMale:'Male',gOther:'Other',gSecret:'Prefer not to say',wAny:'Anyone',sSingle:'Single',sNotSingle:'Not single',sSecret:'Prefer not to say',
-zoneAny:'Any area'}};
+zoneAny:'Any area',appTitle:'Never miss fate in the RUKIK app',appSub:'The app and this page share one account and one event: your card, confirmations and matches stay in sync. Get timely match notifications in the app — or simply finish everything right here, no download required.',openApp:'Open RUKIK App',downloadApp:'Download App',appWechatHint:'WeChat may block opening the app; if it does, just keep participating on this page.',pickSlots:'Pick your meetup time (you can adjust; pick at least one)',agreedTime:'Agreed time',errPickSlot:'Please pick at least one time',conflictSelf:'Time conflict: you already have a confirmed meetup in that time slot.',conflictOther:'Time conflict: that slot overlaps an existing meetup, so this cannot be confirmed yet.',conflictPath:'To fix it: pick a non-overlapping time above and tap “Heart” again, or cancel the earlier meetup in “My HeartMatches” first.',goBuddiesCancel:'Manage in My HeartMatches'}};
 let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hm-lang')||(/zh/i.test(navigator.language||'')?'zh':'en');
 if(lang!=='zh'&&lang!=='en')lang='zh';
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.zh[k]||k;
@@ -407,17 +420,19 @@ const normEvent=d=>{const e=(d&&(d.event||d.config))||d||{};return e;};
 const normCard=d=>{if(!d)return null;return d.card!==undefined?d.card:(d.nickname?d:null);};
 const normMatch=d=>{if(!d)return null;const m=d.match||d;if(!m||!(m.id||m.match_id))return null;
   const cc=m.contact_consent||{};
-  return {id:m.id||m.match_id,status:m.status||'',partner:m.other||m.partner||m.partner_card||{},common_slots:m.common_slots||m.shared_slots||[],
+  return {id:m.id||m.match_id,status:m.status||'',partner:m.other||m.partner||m.partner_card||{},common_slots:m.common_slots||m.shared_slots||[],agreed_slots:m.agreed_slots||m.common_slots||[],
   expires_at:m.expires_at||null,created_at:m.created_at||null,my_decision:m.my_decision||null,
   partner_decision:m.other_decision||m.partner_decision||null,contact:m.contact||null,
   my_consent:!!(cc.mine||m.my_consent),partner_consent:!!(cc.other||m.partner_consent)};};
 const isWaiting=d=>!!d&&(d.outcome==='waiting'||d.status==='waiting');
+/* 双开关（0830）：H5 只认 h5_entry_visible，fail-closed；旧 entry_visible 不作开启依据 */
+const h5Closed=()=>!state.config||state.config.h5_entry_visible!==true;
 const isMatched=d=>!!d&&d.outcome==='matched'&&!!normMatch(d);
 
 /* 本地 mock（仅 localhost 视觉自检） */
 function mockApi(mode,p){
   const partner={user_id:'mock-partner',nickname:lang==='zh'?'小满':'Mia',age:29,city:lang==='zh'?'洛杉矶':'Los Angeles',occupation:lang==='zh'?'产品经理 · AI 硬件':'PM · AI Hardware',interests:['ai','photo','travel'],intro:lang==='zh'?'第一次来 CES，想找个搭子一起逛智能穿戴和机器人展区。':'First CES! Looking for a buddy for wearables and robotics halls.',photo_url:null};
-  const cfg={ok:true,event:{slug:EVENT_SLUG,entry_visible:MOCK!=='closed',title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',time_slots:DEFAULT_SLOTS,zones:DEFAULT_ZONES}};
+  const cfg={ok:true,event:{slug:EVENT_SLUG,h5_entry_visible:MOCK!=='closed',native_entry_visible:false,entry_visible:false,title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',time_slots:DEFAULT_SLOTS,zones:DEFAULT_ZONES}};
   const card={nickname:lang==='zh'?'阿哲':'Alex',age:31,gender:'male',single_status:'single',city:lang==='zh'?'尔湾':'Irvine',occupation:lang==='zh'?'创业者':'Founder',interests:['ai','startup'],intro:lang==='zh'?'来看 AI 硬件，顺便遇见有趣的人。':'Here for AI hardware and interesting people.',want_gender:'any',age_min:24,age_max:38,slots:['2027-01-06-am','2027-01-07-pm'],zones:['lvcc-central','any'],status:'active',photo_url:null};
   return new Promise(res=>setTimeout(()=>{
     if(mode==='config')return res(cfg);
@@ -428,7 +443,8 @@ function mockApi(mode,p){
       if(MOCK==='waiting')return res({ok:true,outcome:'waiting'});
       return res({ok:true,outcome:'matched',match:{id:'mock-match-1',status:'pending',other:partner,common_slots:['2027-01-06-am','2027-01-07-pm']}});
     }
-    if(mode==='act')return res({ok:true,match:{id:p.match_id,status:p.action==='confirm'?'both_confirmed':'rejected',other:partner,common_slots:['2027-01-06-am']}});
+    if(mode==='act'&&MOCK==='conflict'&&p.action==='confirm'&&!(p.selected_slots&&p.selected_slots.length===1&&p.selected_slots[0]==='2027-01-07-pm'))return res({ok:false,error:'time_conflict',conflict_scope:'self',conflict_slots:['2027-01-06-am']});
+    if(mode==='act')return res({ok:true,match:{id:p.match_id,status:p.action==='confirm'?'both_confirmed':'rejected',other:partner,common_slots:['2027-01-06-am','2027-01-07-pm'],agreed_slots:p.selected_slots||['2027-01-06-am']}});
     if(mode==='my_matches')return res({ok:true,matches:[
       {id:'m1',status:'both_confirmed',other:partner,common_slots:['2027-01-06-am'],contact_consent:{mine:true,other:true},contact:{wechat:'mia_ces2027',email:'mia@example.com'}},
       {id:'m2',status:'pending',other:Object.assign({},partner,{nickname:lang==='zh'?'Leo':'Leo',age:34,city:lang==='zh'?'旧金山':'San Francisco',interests:['ev','gaming']}),common_slots:['2027-01-07-pm'],other_decision:'confirmed'},
@@ -556,9 +572,52 @@ function ovHide(){$('overlay').classList.add('hidden');}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+/* ===== 约定时间改选 + 时间冲突解决路径（追加规则 2026-12-25） =====
+ * 多个共同时间时可改选子集；服务端在 both_confirmed 成立前校验双方已有
+ * 约会重叠，冲突返回 time_conflict（本人 scope=self 可指出时段，对方
+ * scope=other 只给通用提示）。解决路径：改选不重叠时段重试，或去
+ * 「我的心动搭子」取消原约定后再确认。 */
+function renderSlotPicker(container,m){
+  const common=m.common_slots||[];
+  container.innerHTML='';
+  if(common.length<2)return ()=>common.slice();
+  const agreed=(m.agreed_slots&&m.agreed_slots.length)?m.agreed_slots:common;
+  const sel=new Set(agreed.filter(x=>common.includes(x)));
+  if(!sel.size)common.forEach(x=>sel.add(x));
+  const label=document.createElement('p');label.className='muted';label.style.margin='14px 0 8px';label.textContent=t('pickSlots');
+  const chips=document.createElement('div');chips.className='chips';chips.style.justifyContent='center';
+  common.forEach(v=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=slotLabel(v);
+    b.classList.toggle('on',sel.has(v));
+    b.onclick=()=>{sel.has(v)?sel.delete(v):sel.add(v);b.classList.toggle('on',sel.has(v));};
+    chips.appendChild(b);
+  });
+  container.appendChild(label);container.appendChild(chips);
+  return ()=>[...sel];
+}
+function conflictInfo(r){
+  const d=(r&&r.data)||r||{};
+  if(!r||(r.error!=='time_conflict'&&d.error!=='time_conflict'))return null;
+  return {scope:d.conflict_scope||r.conflict_scope||'other',slots:d.conflict_slots||r.conflict_slots||[]};
+}
+function conflictText(info){
+  const head=info.scope==='self'
+    ?t('conflictSelf')+(info.slots.length?'（'+info.slots.map(slotLabel).join('、')+'）':'')
+    :t('conflictOther');
+  return head+' '+t('conflictPath');
+}
+let resultSlotGetter=null;
+function showResultMatch(m){
+  state.currentMatch=m;
+  $('partnerFace').innerHTML=partnerHTML(m.partner,m.common_slots);
+  resultSlotGetter=renderSlotPicker($('resultSlotPicker'),m);
+  $('conflictBox').classList.add('hidden');$('conflictBox').innerHTML='';
+}
+
 async function startOpening(){
   if(state.opening)return;
-  if(state.config&&state.config.entry_visible===false){toast(t('closed'));return;}
+  if(h5Closed()){toast(t('closed'));return;}
   state.opening=true;$('openBtn').disabled=true;
   renderGift($('ovGiftStage'),'ov');
   ovShow('ovOpening');
@@ -576,7 +635,7 @@ async function startOpening(){
     const m=normMatch(r);state.currentMatch=m;
     if(wrap){wrap.classList.remove('opening');wrap.classList.add('opened');}
     await sleep(reduced?100:750);
-    $('partnerFace').innerHTML=partnerHTML(m.partner,m.common_slots);
+    showResultMatch(m);
     $('flip').classList.remove('revealed');
     ovShow('ovResult');
     setTimeout(()=>$('flip').classList.add('revealed'),80);
@@ -590,10 +649,22 @@ async function startOpening(){
 }
 $('heartBtn').onclick=async()=>{
   const m=state.currentMatch;if(!m)return;
+  const selected=resultSlotGetter?resultSlotGetter():(m.common_slots||[]);
+  if((m.common_slots||[]).length&&!selected.length){toast(t('errPickSlot'));return;}
   $('heartBtn').disabled=true;
-  const r=await api('act',{match_id:m.id,action:'confirm'});
+  const r=await api('act',{match_id:m.id,action:'confirm',selected_slots:selected.length?selected:undefined});
   $('heartBtn').disabled=false;
-  if(!r.ok){toast(t('errGeneric'));return;}
+  if(!r.ok){
+    const ci=conflictInfo(r);
+    if(ci){
+      const box=$('conflictBox');
+      box.innerHTML=esc(conflictText(ci))+' <button type="button" id="conflictGoBuddies" style="background:none;border:0;color:#fde68a;text-decoration:underline;cursor:pointer;font:inherit">'+esc(t('goBuddiesCancel'))+'</button>';
+      box.classList.remove('hidden');
+      $('conflictGoBuddies').onclick=()=>{ovHide();show('buddies');loadBuddies();};
+      return;
+    }
+    toast(r.error==='no_common_agreed_slot'||r.error==='bad_selected_slots'?t('errPickSlot'):t('errGeneric'));return;
+  }
   const nm=normMatch(r);
   if(nm&&nm.status==='both_confirmed'){ovShow('ovSuccess');}
   else{ovHide();toast(t('heartSent'));show('buddies');loadBuddies();}
@@ -638,9 +709,9 @@ function startPolling(){
     if(!r.ok)return;
     const list=(r.matches||[]).map(x=>normMatch({match:x})).filter(Boolean);
     const fresh=list.find(m=>['pending','a_confirmed','b_confirmed'].includes(m.status)&&m.my_decision!=='confirmed');
-    if(fresh){stopPolling();state.currentMatch=fresh;
+    if(fresh){stopPolling();
       if(state.card)state.card.waiting_since=null;updateWaitingBanner();
-      $('partnerFace').innerHTML=partnerHTML(fresh.partner,fresh.common_slots);
+      showResultMatch(fresh);
       $('flip').classList.add('revealed');ovShow('ovResult');}
   },10000);
 }
@@ -664,6 +735,8 @@ async function loadBuddies(){
   const r=await api('my_matches',{});
   if(!r.ok){box.innerHTML='<p class="muted">'+esc(t('errGeneric'))+'</p>';return;}
   const list=(r.matches||[]).map(x=>normMatch({match:x})).filter(Boolean);
+  $('buddiesNotifyNote').classList.toggle('hidden',
+    !list.some(m=>['pending','a_confirmed','b_confirmed'].includes(m.status)));
   if(!list.length){box.innerHTML='<p class="muted">'+esc(t('noBuddies'))+'</p>';return;}
   box.innerHTML='';
   list.forEach(m=>{
@@ -675,14 +748,25 @@ async function loadBuddies(){
       +'<span class="status '+sc+'">'+esc(sl)+'</span></div>'
       +((p.interests&&p.interests.length)?'<div class="tags" style="justify-content:flex-start">'+p.interests.map(i=>'<span class="tag">'+esc(interestLabel(i))+'</span>').join('')+'</div>':'')
       +(p.intro?'<p class="intro">'+esc(p.intro)+'</p>':'')
-      +((m.common_slots&&m.common_slots.length)?'<div class="common">'+esc(t('commonTime'))+'：'+m.common_slots.map(slotLabel).map(esc).join('、')+'</div>':'')
+      +((m.status==='both_confirmed'&&(m.agreed_slots||[]).length)?'<div class="common">'+esc(t('agreedTime'))+'：'+m.agreed_slots.map(slotLabel).map(esc).join('、')+'</div>'
+        :((m.common_slots&&m.common_slots.length)?'<div class="common">'+esc(t('commonTime'))+'：'+m.common_slots.map(slotLabel).map(esc).join('、')+'</div>':''))
+      +'<div class="slot-picker"></div><div class="conflict-slot"></div>'
       +'<div class="buddy-actions"></div><div class="contact-slot"></div>'
       +'<div class="mini-actions" style="justify-content:flex-start"></div>';
     const actions=div.querySelector('.buddy-actions');
     const mini=div.querySelector('.mini-actions');
     if(['pending','a_confirmed','b_confirmed'].includes(m.status)&&m.my_decision!=='confirmed'){
+      const getSel=renderSlotPicker(div.querySelector('.slot-picker'),m);
       actions.innerHTML='<div class="act-row"><button class="heart-btn" type="button">'+esc(t('heart'))+'</button><button class="pass-btn" type="button">'+esc(t('pass'))+'</button></div>';
-      actions.querySelector('.heart-btn').onclick=async()=>{const rr=await api('act',{match_id:m.id,action:'confirm'});toast(rr.ok?t('heartSent'):t('errGeneric'));loadBuddies();};
+      actions.querySelector('.heart-btn').onclick=async()=>{
+        const selected=getSel();
+        if((m.common_slots||[]).length&&!selected.length){toast(t('errPickSlot'));return;}
+        const rr=await api('act',{match_id:m.id,action:'confirm',selected_slots:selected.length?selected:undefined});
+        if(rr.ok){toast(t('heartSent'));loadBuddies();return;}
+        const ci=conflictInfo(rr);
+        if(ci){const cs=div.querySelector('.conflict-slot');cs.innerHTML='<div class="banner" style="text-align:left">'+esc(conflictText(ci))+'</div>';return;}
+        toast(t('errGeneric'));
+      };
       actions.querySelector('.pass-btn').onclick=async()=>{const rr=await api('act',{match_id:m.id,action:'reject'});if(rr.ok)loadBuddies();else toast(t('errGeneric'));};
     }
     if(m.status==='both_confirmed')renderContact(div.querySelector('.contact-slot'),m);
@@ -754,7 +838,7 @@ function requireLogin(action){
   pendingAction=action;show('login');toast(t('needLogin'));
 }
 $('openBtn').onclick=()=>requireLogin(async()=>{
-  if(state.config&&state.config.entry_visible===false){toast(t('closed'));return;}
+  if(h5Closed()){toast(t('closed'));return;}
   if(!state.card)await refreshCard();
   if(!state.card||state.card.status==='withdrawn'){fillCardForm(state.card);show('card');return;}
   if(state.card.status==='paused'){
@@ -763,6 +847,7 @@ $('openBtn').onclick=()=>requireLogin(async()=>{
   }
   startOpening();
 });
+$('openAppBtn').onclick=()=>{try{location.href='rukik://heartmatch';}catch(e){}};
 $('buddiesBtn').onclick=()=>requireLogin(()=>{show('buddies');updateCardStateLine();loadBuddies();});
 $('loginBack').onclick=()=>show('home');
 
@@ -815,7 +900,7 @@ async function refreshCard(){
 async function loadConfig(){
   const r=await api('config',{});
   if(r.ok){state.config=normEvent(r);}
-  const closed=!state.config||state.config.entry_visible===false;
+  const closed=h5Closed();
   $('closedBanner').classList.toggle('hidden',!closed);
   $('openBtn').disabled=closed;
   applyConfigText();buildChips();
@@ -854,7 +939,7 @@ loadConfig().then(async()=>{
     else if(MOCK==='login'){show('login');}
     else if(MOCK==='buddies'){show('buddies');loadBuddies();}
     else if(MOCK==='opened'){renderGift($('ovGiftStage'),'ov');ovShow('ovOpening');$('ovGiftStage').querySelector('.gift-wrap').classList.add('opened');}
-    else if(MOCK==='opening'||MOCK==='result'||MOCK==='waiting'){startOpening();}
+    else if(MOCK==='opening'||MOCK==='result'||MOCK==='waiting'||MOCK==='conflict'){startOpening();}
     else if(MOCK==='invite'){$('inviteBtn').click();}
   }else if(getSessionSync())refreshCard();
 });

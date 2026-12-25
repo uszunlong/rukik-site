@@ -58,7 +58,9 @@ th{background:#f7f2ff;white-space:nowrap}.badge{display:inline-block;padding:1px
 <div class="row" style="margin-top:14px"><button class="btn" id="refreshStats" type="button">刷新统计</button></div></section>
 
 <section class="card"><h2>活动配置</h2>
-<label class="switch"><input type="checkbox" id="cfgVisible"> 入口开启（entry_visible）——关闭时用户页显示「活动未开启，敬请期待」</label>
+<label class="switch"><input type="checkbox" id="cfgH5Visible"> H5 入口开启（h5_entry_visible）——关闭时 H5 用户页显示「活动未开启，敬请期待」</label>
+<label class="switch" style="margin-top:10px"><input type="checkbox" id="cfgNativeVisible"> 原生 App 入口开启（native_entry_visible）——与 H5 独立，开启 H5 不会误开原生</label>
+<p class="sub" id="switchState" style="margin:10px 0 0">开关状态加载中…</p>
 <div class="grid2" style="margin-top:14px">
 <label class="field"><span>活动标题（中文）</span><input id="cfgTitleZh" type="text"></label>
 <label class="field"><span>活动标题（英文）</span><input id="cfgTitleEn" type="text"></label>
@@ -112,7 +114,7 @@ async function api(mode,payload){
 function mockApi(mode){
   return new Promise(res=>setTimeout(()=>{
     if(mode==='admin_stats')return res({ok:true,stats:{cards:0,active_cards:0,waiting:0,matches:0,both_confirmed:0,pending_matches:0,open_reports:0}});
-    if(mode==='config')return res({ok:true,event:{entry_visible:false,title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',slogan_zh:'科技有无限可能，缘分也是。',slogan_en:'Technology holds infinite possibilities. So does fate.',daily_open_limit:5,confirm_ttl_hours:24,cooldown_hours:72,time_slots:[],zones:[]}});
+    if(mode==='config')return res({ok:true,event:{h5_entry_visible:true,native_entry_visible:false,entry_visible:false,title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',slogan_zh:'科技有无限可能，缘分也是。',slogan_en:'Technology holds infinite possibilities. So does fate.',daily_open_limit:5,confirm_ttl_hours:24,cooldown_hours:72,time_slots:[],zones:[]}});
     if(mode==='admin_reports')return res({ok:true,reports:[]});
     return res({ok:true});
   },100));
@@ -131,7 +133,11 @@ async function loadConfig(){
   const r=await api('config',{});
   if(!r.ok){say('活动配置加载失败：'+r.error,true);return;}
   const e=r.event||r.config||r;
-  $('cfgVisible').checked=!!e.entry_visible;
+  $('cfgH5Visible').checked=e.h5_entry_visible===true;
+  $('cfgNativeVisible').checked=e.native_entry_visible===true;
+  $('switchState').textContent='当前真实状态：H5 入口 '+(e.h5_entry_visible===true?'已开启':'已关闭')
+    +'；原生 App 入口 '+(e.native_entry_visible===true?'已开启':'已关闭')
+    +'。（旧 entry_visible 已废弃，不再作为开启依据）';
   $('cfgTitleZh').value=e.title_zh||'';$('cfgTitleEn').value=e.title_en||'';
   $('cfgSloganZh').value=e.slogan_zh||e.slogan||'';$('cfgSloganEn').value=e.slogan_en||'';
   $('cfgOpens').value=toLocalInput(e.opens_at);$('cfgCloses').value=toLocalInput(e.closes_at);
@@ -145,7 +151,7 @@ $('saveCfg').onclick=async()=>{
   let slots,zones;
   try{slots=JSON.parse($('cfgSlots').value||'[]');zones=JSON.parse($('cfgZones').value||'[]');}
   catch(e){say('观展时间/区域 JSON 格式不正确，未保存。',true);return;}
-  const event={entry_visible:$('cfgVisible').checked,title_zh:$('cfgTitleZh').value.trim(),title_en:$('cfgTitleEn').value.trim(),
+  const event={h5_entry_visible:$('cfgH5Visible').checked,native_entry_visible:$('cfgNativeVisible').checked,title_zh:$('cfgTitleZh').value.trim(),title_en:$('cfgTitleEn').value.trim(),
     slogan_zh:$('cfgSloganZh').value.trim(),slogan_en:$('cfgSloganEn').value.trim(),
     opens_at:$('cfgOpens').value?new Date($('cfgOpens').value).toISOString():null,
     closes_at:$('cfgCloses').value?new Date($('cfgCloses').value).toISOString():null,
