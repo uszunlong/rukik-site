@@ -181,7 +181,7 @@ footer a{color:var(--muted)}
 <section id="view-card" class="hidden">
   <div class="panel">
     <h2 data-i18n="cardTitle">我的活动名片</h2>
-    <p class="muted" data-i18n="cardSub">开盒后，对方只能看到你在这里填写并授权展示的内容。联系方式永远不会自动公开。</p>
+    <p class="muted" data-i18n="cardSub">开盒后，对方只能看到你在这里填写并授权展示的内容。微信号仅在双方都点「心动」后互显，单方开盒看不到。</p>
     <div class="f"><span data-i18n="fPhoto">照片 <span class="opt">（可选，开盒后展示）</span></span></div>
     <div class="photo-row">
       <div class="photo-prev" id="photoPrev">♥</div>
@@ -201,6 +201,8 @@ footer a{color:var(--muted)}
     <label class="f"><span data-i18n="fOccupation">职业 / 行业</span><input type="text" id="fOccupation" maxlength="40"></label>
     <div class="f"><span data-i18n="fInterests">兴趣爱好</span><div class="chips" id="fInterests"></div></div>
     <label class="f"><span data-i18n="fIntro">一句话介绍自己</span><textarea id="fIntro" maxlength="120"></textarea></label>
+    <label class="f"><span data-i18n="fWechat">微信号 *</span><input type="text" id="fWechat" maxlength="64" autocomplete="off"></label>
+    <p class="muted" style="margin:-6px 0 14px" data-i18n="wechatHint">双向心动后才会展示给对方，方便你们直接加微信联系；单方开盒、单方心动都看不到。</p>
     <h2 style="margin-top:24px" data-i18n="prefTitle">我想遇见</h2>
     <div class="f"><span data-i18n="fWant">希望认识</span><div class="chips" id="fWant"></div></div>
     <div class="grid2">
@@ -281,7 +283,8 @@ footer a{color:var(--muted)}
     <div id="ovSuccess" class="hidden">
       <div style="font-size:70px;filter:drop-shadow(0 0 26px rgba(255,95,162,.9))">♥</div>
       <h2 style="margin:6px 0" data-i18n="successTitle">缘分已开启，接下来的故事由你们书写。</h2>
-      <p class="muted" data-i18n="successSub">你们都点了「心动」。去「我的心动搭子」里约定见面时间，并自愿交换联系方式吧。</p>
+      <p class="muted" data-i18n="successSub">你们都点了「心动」，微信号已互显。加个微信，约定一起逛展的时间吧。</p>
+      <div id="successWechat"></div>
       <button class="cta" id="successGoBtn" type="button" data-i18n="goBuddies">查看我的心动搭子</button>
       <button class="cta plain" id="successCloseBtn" type="button" data-i18n="close">关闭</button>
     </div>
@@ -292,10 +295,11 @@ footer a{color:var(--muted)}
 <script type="module">
 import { initAuth, mountLogin, getAccessToken, getSessionSync, signOut } from '../../golf/auth.js';
 
-/* ===== 契约（PHASE0_PLAN）：EF heartmatch-api，POST {mode, event_slug, ...}
+/* ===== 契约：EF heartmatch-api，POST {mode, event_slug, ...}
  * modes: config/get_card/save_card/open/act/my_matches/pause/resume/withdraw/
- * delete_card/block/report/contact_save/contact_consent(+photo_upload_url/
- * cancel_wait/contact_get 为前端预期，联调以后端 REPORT 为准适配)。
+ * delete_card/block/report/photo_upload_url/cancel_waiting。
+ * 微信号前置（0831）：名片必填 wechat_id；both_confirmed 后 match 带
+ * other_wechat_id 自动互显，单方开盒/心动恒为 null。
  * 响应归一层容忍多字段名，避免契约细节差异打断闭环。 */
 const SUPABASE_URL='https://yzgzgtrqrmarfjftgbwt.supabase.co';
 const ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3pndHJxcm1hcmZqZnRnYnd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTkzNjksImV4cCI6MjEwNzg3NTM2OX0.SORkmMkYrorMPHdDBwgyG8bRIJRi7hhhLHKe5mvQCnc';
@@ -311,11 +315,11 @@ const MOCK=IS_LOCAL?new URLSearchParams(location.search).get('mock'):null;
 const I18N={
 zh:{kicker:'CES 2027 · LAS VEGAS',title:'心动盲盒',slogan:'科技有无限可能，缘分也是。',heroSub:'下一位与你一起逛 CES 的人，会是谁？',
 closed:'活动未开启，敬请期待。',openBtn:'开启我的心动盲盒',myBuddies:'我的心动搭子',invite:'邀请好友',rulesTitle:'玩法很简单',
-rules:['完成一张活动名片，只展示你愿意展示的内容。','点开盲盒，随机遇见一位符合双方意愿的真实参与者。','双方都点「心动」，才正式成为心动搭子。','联系方式只有双方都同意时才会交换。','仅限 18 岁以上；请在公共场所见面。'],
+rules:['完成一张活动名片（含微信号），只展示你愿意展示的内容。','点开盲盒，随机遇见一位符合双方意愿的真实参与者。','双方都点「心动」，才正式成为心动搭子，微信号随即互显。','单方开盒或单方心动，看不到对方微信号。','仅限 18 岁以上；请在公共场所见面。'],
 inviteTitle:'邀请好友一起开盒',inviteSub:'去 CES，不只是看科技，更是遇见对的人。把链接发给朋友，TA 也能直接在这里参与。',copy:'复制',share:'分享',copied:'链接已复制',
-back:'← 返回',cardTitle:'我的活动名片',cardSub:'开盒后，对方只能看到你在这里填写并授权展示的内容。联系方式永远不会自动公开。',
+back:'← 返回',cardTitle:'我的活动名片',cardSub:'开盒后，对方只能看到你在这里填写并授权展示的内容。微信号仅在双方都点「心动」后互显，单方开盒看不到。',
 fPhoto:'照片',uploadPhoto:'上传照片',photoHint:'建议用一张清晰的本人照片（可选）',fNickname:'昵称 *',fAge:'年龄 *',fCity:'常住城市',
-fGender:'性别 *',fSingle:'单身状态',fOccupation:'职业 / 行业',fInterests:'兴趣爱好',fIntro:'一句话介绍自己',prefTitle:'我想遇见',
+fGender:'性别 *',fSingle:'单身状态',fOccupation:'职业 / 行业',fInterests:'兴趣爱好',fIntro:'一句话介绍自己',fWechat:'微信号 *',wechatHint:'双向心动后才会展示给对方，方便你们直接加微信联系；单方开盒、单方心动都看不到。',prefTitle:'我想遇见',
 fWant:'希望认识 *',fAgeMin:'期望年龄下限',fAgeMax:'期望年龄上限',fSlots:'可一起观展的时间 *',fZones:'想逛的区域',
 adult:'我已年满 18 周岁，并同意将上述名片信息展示给与我配对的参与者。',saveCard:'保存名片，准备开盒',saving:'保存中…',
 loading:'加载中…',settings:'我的参与设置',editCard:'编辑活动名片',withdraw:'退出活动',deleteCard:'删除我的活动资料',signOut:'退出登录',
@@ -323,10 +327,10 @@ opening:'缘分正在开启…',openingSub:'正在为你寻找一位真实的心
 heart:'♥ 心动',pass:'再遇一次',report:'举报',block:'拉黑',later:'稍后再决定',
 waitingTitle:'缘分正在路上，暂时还没有合适的心动搭子。',waitingSub:'你可以继续等待，也可以先去逛展，稍后再回来看看。',notifyNote:'提醒：关闭网页后无法保证及时收到匹配通知。建议保持本页面打开，或使用 RUKIK App 接收通知。',
 keepWaiting:'继续等待',cancelWaiting:'取消等待',successTitle:'缘分已开启，接下来的故事由你们书写。',
-successSub:'你们都点了「心动」。去「我的心动搭子」里约定见面时间，并自愿交换联系方式吧。',goBuddies:'查看我的心动搭子',close:'关闭',
+successSub:'你们都点了「心动」，微信号已互显。加个微信，约定一起逛展的时间吧。',goBuddies:'查看我的心动搭子',close:'关闭',
 foot1:'RUKIK 心动盲盒 · 仅限 18 岁以上参与者',foot2:'请在公共场所见面，保护好个人隐私。',privacy:'隐私政策',
 needLogin:'登录后即可参与（与 RUKIK App 同一账号）',loginOk:'登录成功',
-errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errWant:'请选择希望认识的对象',errSlots:'请至少选择一个可观展时间',errAdult:'请确认已年满 18 周岁',
+errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errWant:'请选择希望认识的对象',errSlots:'请至少选择一个可观展时间',errAdult:'请确认已年满 18 周岁',errWechat:'请填写微信号（双向心动后才会展示给对方）',errWechatRequired:'开盒前请先补填微信号，双向心动后才会展示给对方。',
 errSave:'保存失败，请检查网络后重试',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
 waitingBanner:'你正在等待缘分中。关闭网页后无法保证及时收到匹配通知，建议保持页面打开或用 RUKIK App 接收通知。',waitingCancelled:'已取消等待',
 heartSent:'已心动，等待对方确认。关闭网页后无法保证及时收到通知，建议保持页面打开或用 App 接收。',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
@@ -338,19 +342,18 @@ deleteConfirm:'删除后你的活动名片与偏好将被清除，确定吗？',
 noBuddies:'还没有心动搭子记录。去开一个盲盒，遇见今天的缘分吧。',
 stPending:'等待确认',stMine:'你已心动 · 等对方',stTheirs:'对方已心动 · 等你',stBoth:'已成为心动搭子',stRejected:'已结束',stCancelled:'已取消',stExpired:'已过期',
 commonTime:'可共同观展',ageUnit:'岁',cancelMatch:'取消配对',cancelMatchConfirm:'确定取消这段配对吗？',
-contactTitle:'交换联系方式',contactSub:'双方都同意后，才会互相看到对方填写的联系方式。',
-cWechat:'微信号',cPhone:'手机号',cEmail:'邮箱',cSave:'保存我的联系方式',cSaved:'联系方式已保存',
-cConsent:'我同意与 TA 交换联系方式',cWaitPartner:'已同意，等待对方同意后互相可见',cPartnerReady:'对方已同意，你同意后即可互相看到',
+contactTitle:'对方微信号',contactSub:'双向心动后自动互显。加个微信，约定一起逛展吧。',
+cWechat:'微信号',cCopy:'复制微信号',cCopied:'微信号已复制',contactPending:'对方尚未填写微信号，TA 补填后这里会自动显示。',
 shareText:'去 CES，不只是看科技，更是遇见对的人。来开 RUKIK 心动盲盒：',photoTooBig:'照片太大了，请选 8MB 以内的图片',photoFail:'照片上传失败，可先不传照片保存名片',
 gFemale:'女生',gMale:'男生',gOther:'其他',gSecret:'保密',wAny:'都可以',sSingle:'单身',sNotSingle:'非单身',sSecret:'保密',
 zoneAny:'不限区域',appTitle:'在 RUKIK App 里不错过缘分',appSub:'App 与网页是同一账号、同一活动：名片、确认状态和搭子记录互通。在 App 里可及时收到匹配通知；不下载也没关系，在这里就能完成全部流程。',openApp:'打开 App',downloadApp:'下载 App',appWechatHint:'微信内可能无法直接唤起 App，唤起失败时继续在此页面参与即可，不受影响。',pickSlots:'选择约定观展时间（可改选，至少一个）',agreedTime:'约定观展',errPickSlot:'请至少选择一个约定时间',conflictSelf:'时间冲突：你已在该时段有已确认的约会。',conflictOther:'时间冲突：该时段与已有约会重叠，暂时无法确认。',conflictPath:'解决办法：在上方改选不重叠的时间段后重新点「心动」，或去「我的心动搭子」取消原约定后再确认。',goBuddiesCancel:'去我的搭子处理'},
 en:{kicker:'CES 2027 · LAS VEGAS',title:'HeartMatch',slogan:'Technology holds infinite possibilities. So does fate.',heroSub:'Who will you explore CES with?',
 closed:'This event is not open yet. Stay tuned.',openBtn:'Open My HeartMatch Box',myBuddies:'My HeartMatches',invite:'Invite Friends',rulesTitle:'How it works',
-rules:['Create an event card — only what you choose is shown.','Open the box to meet a real participant who matches your preferences.','You become HeartMatches only when both of you tap “Heart”.','Contact details are exchanged only with mutual consent.','18+ only. Always meet in a public place.'],
+rules:['Create an event card (including your WeChat ID) — only what you choose is shown.','Open the box to meet a real participant who matches your preferences.','You become HeartMatches only when both of you tap “Heart” — then your WeChat IDs are revealed to each other.','Opening a box or hearting one-sidedly never reveals a WeChat ID.','18+ only. Always meet in a public place.'],
 inviteTitle:'Invite friends to open a box',inviteSub:'CES is not just about technology — it is about meeting the right person. Send this link and they can join right here.',copy:'Copy',share:'Share',copied:'Link copied',
-back:'← Back',cardTitle:'My Event Card',cardSub:'After opening, your match sees only what you fill in and authorize here. Contact details are never shared automatically.',
+back:'← Back',cardTitle:'My Event Card',cardSub:'After opening, your match sees only what you fill in and authorize here. Your WeChat ID is revealed only after both of you tap “Heart” — never on a one-sided open.',
 fPhoto:'Photo',uploadPhoto:'Upload photo',photoHint:'A clear photo of yourself works best (optional)',fNickname:'Nickname *',fAge:'Age *',fCity:'Home city',
-fGender:'Gender *',fSingle:'Relationship status',fOccupation:'Occupation / Industry',fInterests:'Interests',fIntro:'One line about you',prefTitle:'I would like to meet',
+fGender:'Gender *',fSingle:'Relationship status',fOccupation:'Occupation / Industry',fInterests:'Interests',fIntro:'One line about you',fWechat:'WeChat ID *',wechatHint:'Shown to your match only after you both tap “Heart”, so you can add each other on WeChat. One-sided opens or hearts never reveal it.',prefTitle:'I would like to meet',
 fWant:'Looking to meet *',fAgeMin:'Preferred age from',fAgeMax:'Preferred age to',fSlots:'Times I can explore together *',fZones:'Areas I want to visit',
 adult:'I am 18 or older and agree to show this card to participants matched with me.',saveCard:'Save card & get ready',saving:'Saving…',
 loading:'Loading…',settings:'My participation',editCard:'Edit event card',withdraw:'Leave event',deleteCard:'Delete my event data',signOut:'Sign out',
@@ -358,10 +361,10 @@ opening:'Opening your fate…',openingSub:'Finding a real HeartMatch for you',re
 heart:'♥ Heart',pass:'Meet Another',report:'Report',block:'Block',later:'Decide later',
 waitingTitle:'Fate is on its way — no suitable HeartMatch yet.',waitingSub:'Keep waiting, or go explore and check back later.',notifyNote:'Note: after closing this page we cannot guarantee timely match notifications. Keep this page open, or use the RUKIK app for notifications.',
 keepWaiting:'Keep Waiting',cancelWaiting:'Cancel Waiting',successTitle:'Fate is open — the rest of the story is yours to write.',
-successSub:'You both tapped “Heart”. Visit “My HeartMatches” to plan your meetup and exchange contacts if you wish.',goBuddies:'View My HeartMatches',close:'Close',
+successSub:'You both tapped “Heart” — your WeChat IDs are now revealed to each other. Add them and plan your CES day together.',goBuddies:'View My HeartMatches',close:'Close',
 foot1:'RUKIK HeartMatch · Participants must be 18+',foot2:'Meet in public places and protect your privacy.',privacy:'Privacy Policy',
 needLogin:'Sign in to join (same account as the RUKIK app)',loginOk:'Signed in',
-errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errWant:'Please select who you want to meet',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',
+errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errWant:'Please select who you want to meet',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',errWechat:'Please enter your WeChat ID (revealed only after a mutual Heart)',errWechatRequired:'Please add your WeChat ID before opening — it is revealed only after a mutual Heart.',
 errSave:'Save failed. Check your connection and retry.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
 waitingBanner:'You are waiting for fate. After closing this page we cannot guarantee timely notifications — keep it open or use the RUKIK app.',waitingCancelled:'Waiting cancelled',
 heartSent:'Heart sent — waiting for their confirmation. After closing this page notifications may be delayed; keep it open or use the app.',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
@@ -373,9 +376,8 @@ deleteConfirm:'Your event card and preferences will be deleted. Continue?',delet
 noBuddies:'No HeartMatches yet. Open a box and meet today’s fate.',
 stPending:'Awaiting confirmation',stMine:'You hearted · awaiting them',stTheirs:'They hearted · awaiting you',stBoth:'HeartMatches',stRejected:'Ended',stCancelled:'Cancelled',stExpired:'Expired',
 commonTime:'You can explore together',ageUnit:'',cancelMatch:'Cancel match',cancelMatchConfirm:'Cancel this match?',
-contactTitle:'Exchange contacts',contactSub:'You will see each other’s contacts only after both agree.',
-cWechat:'WeChat ID',cPhone:'Phone',cEmail:'Email',cSave:'Save my contacts',cSaved:'Contacts saved',
-cConsent:'I agree to exchange contacts',cWaitPartner:'Agreed — visible once they also agree',cPartnerReady:'They agreed — agree to reveal each other’s contacts',
+contactTitle:'Their WeChat ID',contactSub:'Revealed automatically after a mutual Heart. Add them and plan your CES day.',
+cWechat:'WeChat ID',cCopy:'Copy WeChat ID',cCopied:'WeChat ID copied',contactPending:'They have not added a WeChat ID yet — it will appear here once they do.',
 shareText:'CES is not just about technology — it is about meeting the right person. Open a RUKIK HeartMatch box: ',photoTooBig:'Photo too large (max 8MB)',photoFail:'Photo upload failed. You can save without a photo.',
 gFemale:'Female',gMale:'Male',gOther:'Other',gSecret:'Prefer not to say',wAny:'Anyone',sSingle:'Single',sNotSingle:'Not single',sSecret:'Prefer not to say',
 zoneAny:'Any area',appTitle:'Never miss fate in the RUKIK app',appSub:'The app and this page share one account and one event: your card, confirmations and matches stay in sync. Get timely match notifications in the app — or simply finish everything right here, no download required.',openApp:'Open App',downloadApp:'Download App',appWechatHint:'WeChat may block opening the app; if it does, just keep participating on this page.',pickSlots:'Pick your meetup time (you can adjust; pick at least one)',agreedTime:'Agreed time',errPickSlot:'Please pick at least one time',conflictSelf:'Time conflict: you already have a confirmed meetup in that time slot.',conflictOther:'Time conflict: that slot overlaps an existing meetup, so this cannot be confirmed yet.',conflictPath:'To fix it: pick a non-overlapping time above and tap “Heart” again, or cancel the earlier meetup in “My HeartMatches” first.',goBuddiesCancel:'Manage in My HeartMatches'}};
@@ -423,6 +425,7 @@ const normMatch=d=>{if(!d)return null;const m=d.match||d;if(!m||!(m.id||m.match_
   return {id:m.id||m.match_id,status:m.status||'',partner:m.other||m.partner||m.partner_card||{},common_slots:m.common_slots||m.shared_slots||[],agreed_slots:m.agreed_slots||m.common_slots||[],
   expires_at:m.expires_at||null,created_at:m.created_at||null,my_decision:m.my_decision||null,
   partner_decision:m.other_decision||m.partner_decision||null,contact:m.contact||null,
+  other_wechat_id:m.other_wechat_id||(m.contact&&m.contact.wechat)||null,
   my_consent:!!(cc.mine||m.my_consent),partner_consent:!!(cc.other||m.partner_consent)};};
 const isWaiting=d=>!!d&&(d.outcome==='waiting'||d.status==='waiting');
 /* 双开关（0830）：H5 只认 h5_entry_visible，fail-closed；旧 entry_visible 不作开启依据 */
@@ -433,7 +436,7 @@ const isMatched=d=>!!d&&d.outcome==='matched'&&!!normMatch(d);
 function mockApi(mode,p){
   const partner={user_id:'mock-partner',nickname:lang==='zh'?'小满':'Mia',age:29,city:lang==='zh'?'洛杉矶':'Los Angeles',occupation:lang==='zh'?'产品经理 · AI 硬件':'PM · AI Hardware',interests:['ai','photo','travel'],intro:lang==='zh'?'第一次来 CES，想找个搭子一起逛智能穿戴和机器人展区。':'First CES! Looking for a buddy for wearables and robotics halls.',photo_url:null};
   const cfg={ok:true,event:{slug:EVENT_SLUG,h5_entry_visible:MOCK!=='closed',native_entry_visible:false,entry_visible:false,title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',time_slots:DEFAULT_SLOTS,zones:DEFAULT_ZONES}};
-  const card={nickname:lang==='zh'?'阿哲':'Alex',age:31,gender:'male',single_status:'single',city:lang==='zh'?'尔湾':'Irvine',occupation:lang==='zh'?'创业者':'Founder',interests:['ai','startup'],intro:lang==='zh'?'来看 AI 硬件，顺便遇见有趣的人。':'Here for AI hardware and interesting people.',want_gender:'any',age_min:24,age_max:38,slots:['2027-01-06-am','2027-01-07-pm'],zones:['lvcc-central','any'],status:'active',photo_url:null};
+  const card={nickname:lang==='zh'?'阿哲':'Alex',age:31,gender:'male',single_status:'single',city:lang==='zh'?'尔湾':'Irvine',occupation:lang==='zh'?'创业者':'Founder',interests:['ai','startup'],intro:lang==='zh'?'来看 AI 硬件，顺便遇见有趣的人。':'Here for AI hardware and interesting people.',wechat_id:'alex_irvine',want_gender:'any',age_min:24,age_max:38,slots:['2027-01-06-am','2027-01-07-pm'],zones:['lvcc-central','any'],status:'active',photo_url:null};
   return new Promise(res=>setTimeout(()=>{
     if(mode==='config')return res(cfg);
     if(mode==='get_card')return res({ok:true,card:(MOCK==='card'||MOCK==='login')?null:card,waiting:MOCK==='waiting'});
@@ -444,12 +447,11 @@ function mockApi(mode,p){
       return res({ok:true,outcome:'matched',match:{id:'mock-match-1',status:'pending',other:partner,common_slots:['2027-01-06-am','2027-01-07-pm']}});
     }
     if(mode==='act'&&MOCK==='conflict'&&p.action==='confirm'&&!(p.selected_slots&&p.selected_slots.length===1&&p.selected_slots[0]==='2027-01-07-pm'))return res({ok:false,error:'time_conflict',conflict_scope:'self',conflict_slots:['2027-01-06-am']});
-    if(mode==='act')return res({ok:true,match:{id:p.match_id,status:p.action==='confirm'?'both_confirmed':'rejected',other:partner,common_slots:['2027-01-06-am','2027-01-07-pm'],agreed_slots:p.selected_slots||['2027-01-06-am']}});
+    if(mode==='act')return res({ok:true,match:{id:p.match_id,status:p.action==='confirm'?'both_confirmed':'rejected',other:partner,common_slots:['2027-01-06-am','2027-01-07-pm'],agreed_slots:p.selected_slots||['2027-01-06-am'],other_wechat_id:p.action==='confirm'?'mia_ces2027':null}});
     if(mode==='my_matches')return res({ok:true,matches:[
-      {id:'m1',status:'both_confirmed',other:partner,common_slots:['2027-01-06-am'],contact_consent:{mine:true,other:true},contact:{wechat:'mia_ces2027',email:'mia@example.com'}},
+      {id:'m1',status:'both_confirmed',other:partner,common_slots:['2027-01-06-am'],other_wechat_id:'mia_ces2027'},
       {id:'m2',status:'pending',other:Object.assign({},partner,{nickname:lang==='zh'?'Leo':'Leo',age:34,city:lang==='zh'?'旧金山':'San Francisco',interests:['ev','gaming']}),common_slots:['2027-01-07-pm'],other_decision:'confirmed'},
       {id:'m3',status:'expired',other:Object.assign({},partner,{nickname:lang==='zh'?'安娜':'Anna',age:27}),common_slots:[]}]});
-    if(mode==='contact_get')return res({ok:true,contact:{wechat:'alex_irvine',phone:'',email:''}});
     return res({ok:true});
   },mode==='open'?900:120));
 }
@@ -507,7 +509,7 @@ function updateCardStateLine(){
 function fillCardForm(c){
   if(!c)return;
   $('fNickname').value=c.nickname||'';$('fAge').value=c.age||'';$('fCity').value=c.city||'';
-  $('fOccupation').value=c.occupation||'';$('fIntro').value=c.intro||'';
+  $('fOccupation').value=c.occupation||'';$('fIntro').value=c.intro||'';$('fWechat').value=c.wechat_id||'';
   $('fAgeMin').value=c.age_min||'';$('fAgeMax').value=c.age_max||'';
   state.sel.gender=c.gender||'';state.sel.single=c.single_status||'';state.sel.want=c.want_gender||'';
   state.sel.interests=new Set(c.interests||[]);state.sel.slots=new Set(c.slots||[]);state.sel.zones=new Set(c.zones||[]);
@@ -543,17 +545,19 @@ $('saveCardBtn').onclick=async()=>{
   if(!state.sel.gender){err.textContent=t('errGender');return;}
   if(!state.sel.want){err.textContent=t('errWant');return;}
   if(!state.sel.slots.size){err.textContent=t('errSlots');return;}
+  const wechatId=$('fWechat').value.trim();
+  if(!wechatId){err.textContent=t('errWechat');$('fWechat').focus();return;}
   if(!$('fAdult').checked){err.textContent=t('errAdult');return;}
   const btn=$('saveCardBtn');btn.disabled=true;btn.textContent=t('saving');
   await uploadPhoto();
   const card={nickname:nickname,age:age,gender:state.sel.gender,single_status:state.sel.single||null,
     city:$('fCity').value.trim()||null,occupation:$('fOccupation').value.trim()||null,
-    interests:[...state.sel.interests],intro:$('fIntro').value.trim()||null,
+    interests:[...state.sel.interests],intro:$('fIntro').value.trim()||null,wechat_id:wechatId,
     want_gender:state.sel.want||'any',age_min:parseInt($('fAgeMin').value,10)||null,age_max:parseInt($('fAgeMax').value,10)||null,
     slots:[...state.sel.slots],zones:[...state.sel.zones],photo_path:state.photoPath,adult_confirmed:true};
   const r=await api('save_card',{card:card});
   btn.disabled=false;btn.textContent=t('saveCard');
-  if(!r.ok){err.textContent=(r.data&&(r.data.message_zh||r.data.message))||t('errSave');return;}
+  if(!r.ok){err.textContent=r.error==='wechat_required'?t('errWechat'):((r.data&&(r.data.message_zh||r.data.message))||t('errSave'));return;}
   state.card=normCard(r)||Object.assign(card,{status:'active'});
   show('home');startOpening();
 };
@@ -629,6 +633,7 @@ async function startOpening(){
   state.opening=false;$('openBtn').disabled=false;
   if(!r.ok){
     ovHide();
+    if(r.error==='wechat_required'){promptWechatFill();return;}
     toast(r.error==='daily_limit'?t('dailyLimit'):(r.error==='event_not_open'||r.error==='event_closed')?t('closed'):t('errOpen'));
     return;
   }
@@ -667,7 +672,7 @@ $('heartBtn').onclick=async()=>{
     toast(r.error==='no_common_agreed_slot'||r.error==='bad_selected_slots'?t('errPickSlot'):t('errGeneric'));return;
   }
   const nm=normMatch(r);
-  if(nm&&nm.status==='both_confirmed'){ovShow('ovSuccess');}
+  if(nm&&nm.status==='both_confirmed'){renderWechatReveal($('successWechat'),nm);ovShow('ovSuccess');}
   else{ovHide();toast(t('heartSent'));show('buddies');loadBuddies();}
 };
 $('passBtn').onclick=async()=>{
@@ -779,35 +784,22 @@ async function loadBuddies(){
     box.appendChild(div);
   });
 }
-function renderContact(slot,m){
-  const c=m.contact||{};
-  const revealed=c&&(c.wechat||c.phone||c.email);
+/* 双向心动后自动互显微信号（0831）：无事后填写/双同意流程 */
+function renderWechatReveal(slot,m){
+  const wx=m.other_wechat_id||(m.contact&&m.contact.wechat)||null;
   slot.innerHTML='<div class="contact-box"><strong>'+esc(t('contactTitle'))+'</strong>'
     +'<p class="muted" style="margin:4px 0 10px">'+esc(t('contactSub'))+'</p>'
-    +(revealed?['wechat','phone','email'].filter(k=>c[k]).map(k=>'<div class="contact-line">'+esc(t(k==='wechat'?'cWechat':k==='phone'?'cPhone':'cEmail'))+'：<strong>'+esc(c[k])+'</strong></div>').join(''):'')
-    +'<label class="f"><span>'+esc(t('cWechat'))+'</span><input type="text" data-c="wechat"></label>'
-    +'<label class="f"><span>'+esc(t('cPhone'))+'</span><input type="tel" data-c="phone"></label>'
-    +'<label class="f"><span>'+esc(t('cEmail'))+'</span><input type="email" data-c="email"></label>'
-    +'<div class="row2"><button class="cta ghost small" type="button" data-a="save">'+esc(t('cSave'))+'</button>'
-    +'<button class="cta ghost small" type="button" data-a="consent" '+(m.my_consent?'disabled':'')+'>'+esc(m.my_consent?t('cWaitPartner'):t('cConsent'))+'</button></div>'
-    +(m.partner_consent&&!m.my_consent?'<p class="muted">'+esc(t('cPartnerReady'))+'</p>':'')
+    +(wx?'<div class="contact-line">'+esc(t('cWechat'))+'：<strong>'+esc(wx)+'</strong></div>'
+      +'<button class="cta ghost small" type="button" data-a="copy" style="margin-top:8px">'+esc(t('cCopy'))+'</button>'
+      :'<p class="muted">'+esc(t('contactPending'))+'</p>')
     +'</div>';
-  try{const mine=JSON.parse(localStorage.getItem('hm-my-contact')||'{}');['wechat','phone','email'].forEach(k=>{const i=slot.querySelector('[data-c="'+k+'"]');if(i&&mine[k])i.value=mine[k];});}catch(e){}
-  slot.querySelector('[data-a="save"]').onclick=async()=>{
-    const payload={};['wechat','phone','email'].forEach(k=>payload[k]=slot.querySelector('[data-c="'+k+'"]').value.trim()||null);
-    const r=await api('contact_save',{contact:payload});
-    if(r.ok)try{localStorage.setItem('hm-my-contact',JSON.stringify(payload));}catch(e){}
-    toast(r.ok?t('cSaved'):t('errGeneric'));
-  };
-  slot.querySelector('[data-a="consent"]').onclick=async()=>{
-    const payload={};['wechat','phone','email'].forEach(k=>payload[k]=slot.querySelector('[data-c="'+k+'"]').value.trim()||null);
-    const sv=await api('contact_save',{contact:payload});
-    if(!sv.ok){toast(t('errGeneric'));return;}
-    try{localStorage.setItem('hm-my-contact',JSON.stringify(payload));}catch(e){}
-    const r=await api('contact_consent',{match_id:m.id});
-    toast(r.ok?t('cWaitPartner'):t('errGeneric'));if(r.ok)loadBuddies();
+  const btn=slot.querySelector('[data-a="copy"]');
+  if(btn)btn.onclick=async()=>{
+    try{await navigator.clipboard.writeText(wx);toast(t('cCopied'));}
+    catch(e){const ta=document.createElement('textarea');ta.value=wx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(t('cCopied'));}
   };
 }
+function renderContact(slot,m){renderWechatReveal(slot,m);}
 
 /* ===== 设置 ===== */
 $('editCardBtn').onclick=()=>{fillCardForm(state.card);show('card');};
@@ -838,10 +830,18 @@ function requireLogin(action){
   if(MOCK||state.session){action();return;}
   pendingAction=action;show('login');toast(t('needLogin'));
 }
+/* 存量无微信号名片：开盒前提示补填（等待状态保留，补填后恢复） */
+function promptWechatFill(){
+  fillCardForm(state.card);show('card');
+  $('cardErr').textContent=t('errWechatRequired');
+  toast(t('errWechatRequired'));
+  setTimeout(()=>{const el=$('fWechat');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();}},60);
+}
 $('openBtn').onclick=()=>requireLogin(async()=>{
   if(h5Closed()){toast(t('closed'));return;}
   if(!state.card)await refreshCard();
   if(!state.card||state.card.status==='withdrawn'){fillCardForm(state.card);show('card');return;}
+  if(!state.card.wechat_id){promptWechatFill();return;}
   if(state.card.status==='paused'){
     if(confirm(t('cardPaused')+' '+t('resume')+'?')){const r=await api('resume',{});if(r.ok)state.card.status='active';}
     else return;
