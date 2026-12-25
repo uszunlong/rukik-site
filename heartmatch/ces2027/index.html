@@ -55,8 +55,8 @@ h1{font-size:38px;line-height:1.15;margin:8px 0 6px;font-weight:900;background:l
 .banner{border-radius:16px;padding:13px 16px;margin-top:14px;font-size:15px;border:1px solid var(--line);background:rgba(251,191,36,.12);color:#fde68a;text-align:center}
 .banner.wait{background:rgba(103,232,249,.1);color:#a5f3fc}
 .hidden{display:none!important}
-label.f{display:block;margin:14px 0 0}label.f>span{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
-label.f .opt{color:var(--muted);font-weight:400;font-size:12px}
+.f{display:block;margin:14px 0 0}.f>span{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.f .opt{color:var(--muted);font-weight:400;font-size:12px}
 input[type=text],input[type=number],input[type=email],input[type=tel],input[type=password],select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:rgba(10,4,26,.55);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--pink)}
 textarea{resize:vertical;min-height:64px}
@@ -182,7 +182,7 @@ footer a{color:var(--muted)}
   <div class="panel">
     <h2 data-i18n="cardTitle">我的活动名片</h2>
     <p class="muted" data-i18n="cardSub">开盒后，对方只能看到你在这里填写并授权展示的内容。联系方式永远不会自动公开。</p>
-    <label class="f"><span data-i18n="fPhoto">照片 <span class="opt">（可选，开盒后展示）</span></span></label>
+    <div class="f"><span data-i18n="fPhoto">照片 <span class="opt">（可选，开盒后展示）</span></span></div>
     <div class="photo-row">
       <div class="photo-prev" id="photoPrev">♥</div>
       <div>
@@ -196,19 +196,19 @@ footer a{color:var(--muted)}
       <label class="f"><span data-i18n="fAge">年龄 *</span><input type="number" id="fAge" min="18" max="99" inputmode="numeric"></label>
       <label class="f"><span data-i18n="fCity">常住城市</span><input type="text" id="fCity" maxlength="40"></label>
     </div>
-    <label class="f"><span data-i18n="fGender">性别 *</span><div class="chips" id="fGender"></div></label>
-    <label class="f"><span data-i18n="fSingle">单身状态</span><div class="chips" id="fSingle"></div></label>
+    <div class="f"><span data-i18n="fGender">性别 *</span><div class="chips" id="fGender"></div></div>
+    <div class="f"><span data-i18n="fSingle">单身状态</span><div class="chips" id="fSingle"></div></div>
     <label class="f"><span data-i18n="fOccupation">职业 / 行业</span><input type="text" id="fOccupation" maxlength="40"></label>
-    <label class="f"><span data-i18n="fInterests">兴趣爱好</span><div class="chips" id="fInterests"></div></label>
+    <div class="f"><span data-i18n="fInterests">兴趣爱好</span><div class="chips" id="fInterests"></div></div>
     <label class="f"><span data-i18n="fIntro">一句话介绍自己</span><textarea id="fIntro" maxlength="120"></textarea></label>
     <h2 style="margin-top:24px" data-i18n="prefTitle">我想遇见</h2>
-    <label class="f"><span data-i18n="fWant">希望认识</span><div class="chips" id="fWant"></div></label>
+    <div class="f"><span data-i18n="fWant">希望认识</span><div class="chips" id="fWant"></div></div>
     <div class="grid2">
       <label class="f"><span data-i18n="fAgeMin">期望年龄下限</span><input type="number" id="fAgeMin" min="18" max="99" inputmode="numeric"></label>
       <label class="f"><span data-i18n="fAgeMax">期望年龄上限</span><input type="number" id="fAgeMax" min="18" max="99" inputmode="numeric"></label>
     </div>
-    <label class="f"><span data-i18n="fSlots">可一起观展的时间 *</span><div class="chips" id="fSlots"></div></label>
-    <label class="f"><span data-i18n="fZones">想逛的区域</span><div class="chips" id="fZones"></div></label>
+    <div class="f"><span data-i18n="fSlots">可一起观展的时间 *</span><div class="chips" id="fSlots"></div></div>
+    <div class="f"><span data-i18n="fZones">想逛的区域</span><div class="chips" id="fZones"></div></div>
     <label class="check"><input type="checkbox" id="fAdult"><span data-i18n="adult">我已年满 18 周岁，并同意将上述名片信息展示给与我配对的参与者。</span></label>
     <div class="err" id="cardErr"></div>
     <button class="cta" id="saveCardBtn" type="button" data-i18n="saveCard">保存名片，准备开盒</button>
@@ -316,7 +316,7 @@ inviteTitle:'邀请好友一起开盒',inviteSub:'去 CES，不只是看科技�
 back:'← 返回',cardTitle:'我的活动名片',cardSub:'开盒后，对方只能看到你在这里填写并授权展示的内容。联系方式永远不会自动公开。',
 fPhoto:'照片',uploadPhoto:'上传照片',photoHint:'建议用一张清晰的本人照片（可选）',fNickname:'昵称 *',fAge:'年龄 *',fCity:'常住城市',
 fGender:'性别 *',fSingle:'单身状态',fOccupation:'职业 / 行业',fInterests:'兴趣爱好',fIntro:'一句话介绍自己',prefTitle:'我想遇见',
-fWant:'希望认识',fAgeMin:'期望年龄下限',fAgeMax:'期望年龄上限',fSlots:'可一起观展的时间 *',fZones:'想逛的区域',
+fWant:'希望认识 *',fAgeMin:'期望年龄下限',fAgeMax:'期望年龄上限',fSlots:'可一起观展的时间 *',fZones:'想逛的区域',
 adult:'我已年满 18 周岁，并同意将上述名片信息展示给与我配对的参与者。',saveCard:'保存名片，准备开盒',saving:'保存中…',
 loading:'加载中…',settings:'我的参与设置',editCard:'编辑活动名片',withdraw:'退出活动',deleteCard:'删除我的活动资料',signOut:'退出登录',
 opening:'缘分正在开启…',openingSub:'正在为你寻找一位真实的心动搭子',resultTitle:'恭喜！你遇到了今天的心动搭子。',revealing:'心动揭晓中…',
@@ -326,7 +326,7 @@ keepWaiting:'继续等待',cancelWaiting:'取消等待',successTitle:'缘分已�
 successSub:'你们都点了「心动」。去「我的心动搭子」里约定见面时间，并自愿交换联系方式吧。',goBuddies:'查看我的心动搭子',close:'关闭',
 foot1:'RUKIK 心动盲盒 · 仅限 18 岁以上参与者',foot2:'请在公共场所见面，保护好个人隐私。',privacy:'隐私政策',
 needLogin:'登录后即可参与（与 RUKIK App 同一账号）',loginOk:'登录成功',
-errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errSlots:'请至少选择一个可观展时间',errAdult:'请确认已年满 18 周岁',
+errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errWant:'请选择希望认识的对象',errSlots:'请至少选择一个可观展时间',errAdult:'请确认已年满 18 周岁',
 errSave:'保存失败，请检查网络后重试',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
 waitingBanner:'你正在等待缘分中。关闭网页后无法保证及时收到匹配通知，建议保持页面打开或用 RUKIK App 接收通知。',waitingCancelled:'已取消等待',
 heartSent:'已心动，等待对方确认。关闭网页后无法保证及时收到通知，建议保持页面打开或用 App 接收。',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
@@ -351,7 +351,7 @@ inviteTitle:'Invite friends to open a box',inviteSub:'CES is not just about tech
 back:'← Back',cardTitle:'My Event Card',cardSub:'After opening, your match sees only what you fill in and authorize here. Contact details are never shared automatically.',
 fPhoto:'Photo',uploadPhoto:'Upload photo',photoHint:'A clear photo of yourself works best (optional)',fNickname:'Nickname *',fAge:'Age *',fCity:'Home city',
 fGender:'Gender *',fSingle:'Relationship status',fOccupation:'Occupation / Industry',fInterests:'Interests',fIntro:'One line about you',prefTitle:'I would like to meet',
-fWant:'Looking to meet',fAgeMin:'Preferred age from',fAgeMax:'Preferred age to',fSlots:'Times I can explore together *',fZones:'Areas I want to visit',
+fWant:'Looking to meet *',fAgeMin:'Preferred age from',fAgeMax:'Preferred age to',fSlots:'Times I can explore together *',fZones:'Areas I want to visit',
 adult:'I am 18 or older and agree to show this card to participants matched with me.',saveCard:'Save card & get ready',saving:'Saving…',
 loading:'Loading…',settings:'My participation',editCard:'Edit event card',withdraw:'Leave event',deleteCard:'Delete my event data',signOut:'Sign out',
 opening:'Opening your fate…',openingSub:'Finding a real HeartMatch for you',resultTitle:'Congratulations! You met today’s HeartMatch.',revealing:'Revealing…',
@@ -361,7 +361,7 @@ keepWaiting:'Keep Waiting',cancelWaiting:'Cancel Waiting',successTitle:'Fate is 
 successSub:'You both tapped “Heart”. Visit “My HeartMatches” to plan your meetup and exchange contacts if you wish.',goBuddies:'View My HeartMatches',close:'Close',
 foot1:'RUKIK HeartMatch · Participants must be 18+',foot2:'Meet in public places and protect your privacy.',privacy:'Privacy Policy',
 needLogin:'Sign in to join (same account as the RUKIK app)',loginOk:'Signed in',
-errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',
+errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errWant:'Please select who you want to meet',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',
 errSave:'Save failed. Check your connection and retry.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
 waitingBanner:'You are waiting for fate. After closing this page we cannot guarantee timely notifications — keep it open or use the RUKIK app.',waitingCancelled:'Waiting cancelled',
 heartSent:'Heart sent — waiting for their confirmation. After closing this page notifications may be delayed; keep it open or use the app.',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
@@ -397,7 +397,7 @@ function renderGift(el,cls){
     +'</div>';
 }
 
-const state={config:null,card:null,session:null,currentMatch:null,opening:false,photoPath:null,photoUrl:null,sel:{gender:'',single:'',want:'any',interests:new Set(),slots:new Set(),zones:new Set()},pollTimer:null};
+const state={config:null,card:null,session:null,currentMatch:null,opening:false,photoPath:null,photoUrl:null,sel:{gender:'',single:'',want:'',interests:new Set(),slots:new Set(),zones:new Set()},pollTimer:null};
 
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3200);}
 function show(view){['home','login','card','buddies'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==view));window.scrollTo(0,0);}
@@ -476,7 +476,7 @@ function chipGroup(elId,options,selSet,single){
     const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.label;b.dataset.value=o.value;
     const on=single?state.sel[single]===o.value:selSet.has(o.value);
     b.classList.toggle('on',!!on);
-    b.onclick=()=>{if(single){state.sel[single]=o.value;}else{selSet.has(o.value)?selSet.delete(o.value):selSet.add(o.value);}chipGroup(elId,options,selSet,single);};
+    b.onclick=e=>{e.preventDefault();if(single){state.sel[single]=o.value;}else{selSet.has(o.value)?selSet.delete(o.value):selSet.add(o.value);}chipGroup(elId,options,selSet,single);};
     el.appendChild(b);
   });
 }
@@ -509,11 +509,11 @@ function fillCardForm(c){
   $('fNickname').value=c.nickname||'';$('fAge').value=c.age||'';$('fCity').value=c.city||'';
   $('fOccupation').value=c.occupation||'';$('fIntro').value=c.intro||'';
   $('fAgeMin').value=c.age_min||'';$('fAgeMax').value=c.age_max||'';
-  state.sel.gender=c.gender||'';state.sel.single=c.single_status||'';state.sel.want=c.want_gender||'any';
+  state.sel.gender=c.gender||'';state.sel.single=c.single_status||'';state.sel.want=c.want_gender||'';
   state.sel.interests=new Set(c.interests||[]);state.sel.slots=new Set(c.slots||[]);state.sel.zones=new Set(c.zones||[]);
   state.photoPath=c.photo_path||null;state.photoUrl=c.photo_url||null;
   $('photoPrev').innerHTML=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':'♥';
-  $('fAdult').checked=!!c.adult_confirmed_at||true;
+  $('fAdult').checked=!!c.adult_confirmed_at;
   buildChips();
 }
 let pendingPhotoFile=null;
@@ -541,6 +541,7 @@ $('saveCardBtn').onclick=async()=>{
   if(!nickname){err.textContent=t('errNickname');return;}
   if(!age||age<18||age>99){err.textContent=t('errAge');return;}
   if(!state.sel.gender){err.textContent=t('errGender');return;}
+  if(!state.sel.want){err.textContent=t('errWant');return;}
   if(!state.sel.slots.size){err.textContent=t('errSlots');return;}
   if(!$('fAdult').checked){err.textContent=t('errAdult');return;}
   const btn=$('saveCardBtn');btn.disabled=true;btn.textContent=t('saving');
