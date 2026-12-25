@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CES 2027 心动盲盒｜RUKIK HeartMatch</title>
+<meta name="description" content="科技有无限可能，缘分也是。开一个盲盒，遇见一位一起逛 CES 的心动搭子。">
+<link rel="canonical" href="https://rukik.com/heartmatch/ces2027/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CES 2027 心动盲盒｜RUKIK HeartMatch">
+<meta property="og:description" content="科技有无限可能，缘分也是。下一位与你一起逛 CES 的人，会是谁？">
+<meta property="og:image" content="https://rukik.com/heartmatch/ces2027/cover.jpg">
+<meta property="og:url" content="https://rukik.com/heartmatch/ces2027/">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/wxshare.js" defer></script>
+<style>
+:root{--bg1:#140826;--bg2:#2a0f4d;--bg3:#4a0f3d;--pink:#ff5fa2;--pink2:#ff8fbf;--violet:#a855f7;--cyan:#67e8f9;--ink:#fff7fb;--muted:#cdb9e8;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ok:#4ade80;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{min-height:100vh;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:radial-gradient(900px 600px at 85% -10%,rgba(255,95,162,.35),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(168,85,247,.35),transparent 60%),linear-gradient(165deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;overflow-x:hidden}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 18px calc(34px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 2px}
+.brand{font-weight:800;letter-spacing:2px;font-size:17px}.brand small{display:block;letter-spacing:3px;font-size:10px;color:var(--muted);font-weight:600}
+.langbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.hero{text-align:center;padding:18px 0 4px}
+.kicker{color:var(--pink2);letter-spacing:4px;font-size:12px;font-weight:700}
+h1{font-size:38px;line-height:1.15;margin:8px 0 6px;font-weight:900;background:linear-gradient(92deg,#fff,#ffc7dd 45%,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan{color:var(--muted);font-size:16px;margin:0}
+.gift-stage{position:relative;width:min(76vw,330px);aspect-ratio:1;margin:6px auto 0;display:grid;place-items:center}
+.gift-glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,95,162,.55),rgba(168,85,247,.25) 55%,transparent 72%);filter:blur(6px);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+/* 分层礼盒素材（body→glow→lid，1024 画布对齐，缝 y=518） */
+.gift-wrap{position:relative;width:96%;aspect-ratio:1;animation:floaty 3.6s ease-in-out infinite;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+.gift-wrap img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gift-wrap .g-glow{opacity:.4;animation:breathe 3.2s ease-in-out infinite;transition:opacity .7s}
+.gift-wrap .g-lid{transition:transform .85s cubic-bezier(.2,1.35,.4,1);transform-origin:50% 50%}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.gift-wrap.opening{animation:shake .12s linear infinite}
+.gift-wrap.opening .g-glow{opacity:.85}
+@keyframes shake{0%{transform:translate(0,0) rotate(-1.6deg)}25%{transform:translate(3px,-2px) rotate(1.6deg)}50%{transform:translate(-3px,1px) rotate(-1.2deg)}75%{transform:translate(2px,2px) rotate(1.2deg)}100%{transform:translate(0,0) rotate(-1.6deg)}}
+.gift-wrap.opened{animation:none}
+.gift-wrap.opened .g-lid{transform:translateY(-19%) rotate(-15deg)}
+.gift-wrap.opened .g-glow{opacity:1;animation:none;transform:scale(1.08)}
+.cta{display:block;width:100%;border:0;cursor:pointer;border-radius:999px;padding:17px 20px;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(92deg,#ff3d8a,#a855f7);box-shadow:0 12px 34px rgba(255,61,138,.45),inset 0 1px 0 rgba(255,255,255,.45);letter-spacing:1px}
+.cta:active{transform:scale(.985)}.cta:disabled{opacity:.55;cursor:default}
+.cta.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none;font-size:16px;padding:14px}
+.cta.small{font-size:14px;padding:12px 10px;border-radius:16px}
+.cta.plain{background:none;box-shadow:none;color:var(--muted);font-size:15px;font-weight:600;padding:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;backdrop-filter:blur(10px)}
+.panel h2{margin:0 0 10px;font-size:18px}
+.muted{color:var(--muted);font-size:14px}
+.rules{margin:0;padding-left:20px;color:var(--muted);font-size:14px}.rules li{margin:5px 0}
+.banner{border-radius:16px;padding:13px 16px;margin-top:14px;font-size:15px;border:1px solid var(--line);background:rgba(251,191,36,.12);color:#fde68a;text-align:center}
+.banner.wait{background:rgba(103,232,249,.1);color:#a5f3fc}
+.hidden{display:none!important}
+label.f{display:block;margin:14px 0 0}label.f>span{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+label.f .opt{color:var(--muted);font-weight:400;font-size:12px}
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=password],select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:rgba(10,4,26,.55);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pink)}
+textarea{resize:vertical;min-height:64px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--line);background:rgba(10,4,26,.45);color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(92deg,rgba(255,61,138,.9),rgba(168,85,247,.9));color:#fff;border-color:transparent;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo-row{display:flex;gap:14px;align-items:center}
+.photo-prev{width:84px;height:84px;border-radius:18px;object-fit:cover;background:rgba(10,4,26,.6);border:1px solid var(--line);display:grid;place-items:center;font-size:34px;color:var(--pink2);overflow:hidden;flex:none}
+.photo-prev img{width:100%;height:100%;object-fit:cover}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--muted)}
+.check input{width:20px;height:20px;accent-color:#ff3d8a;flex:none;margin-top:1px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:10px}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(12,4,28,.82);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.sheet{width:100%;max-width:480px;text-align:center;padding:10px 0 6px}
+.sheet h2{font-size:22px;line-height:1.4}
+.sheet .gift-stage{width:min(70vw,300px)}
+.flip{perspective:1200px;margin:6px auto 0;max-width:400px}
+.flip-inner{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.9,.3,1.15)}
+.flip.revealed .flip-inner{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,95,162,.2),rgba(88,28,135,.55));padding:22px 20px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.face.back{position:absolute;inset:0;transform:rotateY(180deg);justify-content:flex-start;text-align:center;overflow-y:auto}
+.face .bigheart{font-size:74px;filter:drop-shadow(0 0 24px rgba(255,95,162,.9))}
+.avatar{flex:none;width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,143,191,.8);box-shadow:0 0 30px rgba(255,95,162,.5);background:rgba(10,4,26,.6)}
+.avatar-fallback{flex:none;align-self:center;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:linear-gradient(145deg,#7e22ce,#db2777);border:3px solid rgba(255,143,191,.8)}
+.pname{font-size:26px;font-weight:900;margin:12px 0 2px}
+.pmeta{color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0 2px}
+.tag{background:rgba(255,255,255,.13);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.intro{margin:12px 0 0;font-size:15px}
+.common{margin-top:12px;color:#a5f3fc;font-size:14px}
+.act-row{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:18px}
+.heart-btn{border:0;cursor:pointer;border-radius:999px;padding:16px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(92deg,#ff3d8a,#ff7a59);box-shadow:0 12px 32px rgba(255,61,138,.5)}
+.pass-btn{cursor:pointer;border-radius:999px;padding:16px;font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.mini-actions{display:flex;gap:14px;justify-content:center;margin-top:14px}
+.mini-actions button{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline}
+.buddy{border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:12px;background:rgba(10,4,26,.4)}
+.buddy-head{display:flex;gap:13px;align-items:center}
+.buddy .avatar,.buddy .avatar-fallback{width:58px;height:58px;font-size:26px;border-width:2px}
+.buddy .pname{font-size:18px;margin:0}
+.status{margin-left:auto;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.status.hot{color:#fff;background:linear-gradient(92deg,#ff3d8a,#a855f7);border:0}
+.status.waitst{color:#a5f3fc}
+.contact-box{margin-top:13px;border-top:1px dashed var(--line);padding-top:13px}
+.contact-line{font-size:15px;margin:4px 0;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:60;background:rgba(24,8,48,.96);border:1px solid var(--pink);color:var(--ink);border-radius:14px;padding:12px 20px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.9}
+footer a{color:var(--muted)}
+/* golf/auth.js 登录组件样式（深色适配） */
+.rk-auth-title{font-size:20px;font-weight:800;margin-bottom:6px}
+.rk-auth-hint{color:var(--muted);font-size:14px}
+.rk-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.rk-tabs button{border:1px solid var(--line);background:rgba(10,4,26,.45);color:var(--muted);border-radius:12px;padding:10px 0;font-size:15px;cursor:pointer}
+.rk-tabs button.on{background:linear-gradient(92deg,#ff3d8a,#a855f7);color:#fff;font-weight:800;border:0}
+.rk-row{display:flex;gap:9px;margin:10px 0}
+.rk-row input,.rk-row select{flex:1;min-width:0}
+.rk-row button{border:0;cursor:pointer;border-radius:13px;padding:12px 18px;font-weight:800;color:#fff;background:linear-gradient(92deg,#ff3d8a,#a855f7);white-space:nowrap}
+.rk-row button.plain{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.rk-row button:disabled{opacity:.55}
+.rk-msg{color:var(--warn);font-size:14px;min-height:20px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.gift,.gift-glow{animation:none!important}.flip-inner{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+  <div class="brand">RUKIK<small>HEARTMATCH</small></div>
+  <button class="langbtn" id="langBtn" type="button">EN</button>
+</header>
+
+<!-- 首页 / 分享落地 -->
+<section id="view-home">
+  <div class="hero">
+    <div class="kicker" data-i18n="kicker">CES 2027 · LAS VEGAS</div>
+    <h1 data-i18n="title">心动盲盒</h1>
+    <p class="slogan" data-i18n="slogan">科技有无限可能，缘分也是。</p>
+    <div class="gift-stage" id="homeGiftStage"></div>
+    <p class="muted" data-i18n="heroSub" style="margin:2px 0 16px">下一位与你一起逛 CES 的人，会是谁？</p>
+  </div>
+  <div id="closedBanner" class="banner hidden" data-i18n="closed">活动未开启，敬请期待。</div>
+  <div id="waitingBanner" class="banner wait hidden"></div>
+  <button class="cta" id="openBtn" type="button" data-i18n="openBtn">开启我的心动盲盒</button>
+  <div class="row2">
+    <button class="cta ghost" id="buddiesBtn" type="button" data-i18n="myBuddies">我的心动搭子</button>
+    <button class="cta ghost" id="inviteBtn" type="button" data-i18n="invite">邀请好友</button>
+  </div>
+  <div class="panel">
+    <h2 data-i18n="rulesTitle">玩法很简单</h2>
+    <ul class="rules" id="rulesList"></ul>
+  </div>
+  <div class="panel hidden" id="invitePanel">
+    <h2 data-i18n="inviteTitle">邀请好友一起开盒</h2>
+    <p class="muted" data-i18n="inviteSub">去 CES，不只是看科技，更是遇见对的人。把链接发给朋友，TA 也能直接在这里参与。</p>
+    <div class="rk-row"><input type="text" id="inviteLink" readonly><button type="button" id="copyInvite" data-i18n="copy">复制</button></div>
+    <div class="row2">
+      <button class="cta ghost" id="shareNative" type="button" data-i18n="share">分享</button>
+      <button class="cta ghost" id="shareWhats" type="button">WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- 登录 -->
+<section id="view-login" class="hidden">
+  <div class="panel">
+    <div id="loginMount"></div>
+    <button class="cta plain" id="loginBack" type="button" data-i18n="back">← 返回</button>
+  </div>
+</section>
+
+<!-- 活动名片 -->
+<section id="view-card" class="hidden">
+  <div class="panel">
+    <h2 data-i18n="cardTitle">我的活动名片</h2>
+    <p class="muted" data-i18n="cardSub">开盒后，对方只能看到你在这里填写并授权展示的内容。联系方式永远不会自动公开。</p>
+    <label class="f"><span data-i18n="fPhoto">照片 <span class="opt">（可选，开盒后展示）</span></span></label>
+    <div class="photo-row">
+      <div class="photo-prev" id="photoPrev">♥</div>
+      <div>
+        <input type="file" id="photoInput" accept="image/*" class="hidden">
+        <button class="cta ghost" id="photoBtn" type="button" style="padding:11px 20px" data-i18n="uploadPhoto">上传照片</button>
+        <div class="muted" style="margin-top:6px" data-i18n="photoHint">建议用一张清晰的本人照片</div>
+      </div>
+    </div>
+    <label class="f"><span data-i18n="fNickname">昵称 *</span><input type="text" id="fNickname" maxlength="30"></label>
+    <div class="grid2">
+      <label class="f"><span data-i18n="fAge">年龄 *</span><input type="number" id="fAge" min="18" max="99" inputmode="numeric"></label>
+      <label class="f"><span data-i18n="fCity">常住城市</span><input type="text" id="fCity" maxlength="40"></label>
+    </div>
+    <label class="f"><span data-i18n="fGender">性别 *</span><div class="chips" id="fGender"></div></label>
+    <label class="f"><span data-i18n="fSingle">单身状态</span><div class="chips" id="fSingle"></div></label>
+    <label class="f"><span data-i18n="fOccupation">职业 / 行业</span><input type="text" id="fOccupation" maxlength="40"></label>
+    <label class="f"><span data-i18n="fInterests">兴趣爱好</span><div class="chips" id="fInterests"></div></label>
+    <label class="f"><span data-i18n="fIntro">一句话介绍自己</span><textarea id="fIntro" maxlength="120"></textarea></label>
+    <h2 style="margin-top:24px" data-i18n="prefTitle">我想遇见</h2>
+    <label class="f"><span data-i18n="fWant">希望认识</span><div class="chips" id="fWant"></div></label>
+    <div class="grid2">
+      <label class="f"><span data-i18n="fAgeMin">期望年龄下限</span><input type="number" id="fAgeMin" min="18" max="99" inputmode="numeric"></label>
+      <label class="f"><span data-i18n="fAgeMax">期望年龄上限</span><input type="number" id="fAgeMax" min="18" max="99" inputmode="numeric"></label>
+    </div>
+    <label class="f"><span data-i18n="fSlots">可一起观展的时间 *</span><div class="chips" id="fSlots"></div></label>
+    <label class="f"><span data-i18n="fZones">想逛的区域</span><div class="chips" id="fZones"></div></label>
+    <label class="check"><input type="checkbox" id="fAdult"><span data-i18n="adult">我已年满 18 周岁，并同意将上述名片信息展示给与我配对的参与者。</span></label>
+    <div class="err" id="cardErr"></div>
+    <button class="cta" id="saveCardBtn" type="button" data-i18n="saveCard">保存名片，准备开盒</button>
+    <button class="cta plain" id="cardBack" type="button" data-i18n="back">← 返回</button>
+  </div>
+</section>
+
+<!-- 我的心动搭子 + 设置 -->
+<section id="view-buddies" class="hidden">
+  <div class="panel">
+    <h2 data-i18n="myBuddies">我的心动搭子</h2>
+    <div id="buddiesList"><p class="muted" data-i18n="loading">加载中…</p></div>
+  </div>
+  <div class="panel">
+    <h2 data-i18n="settings">我的参与设置</h2>
+    <p class="muted" id="cardStateLine"></p>
+    <button class="cta ghost" id="editCardBtn" type="button" data-i18n="editCard">编辑活动名片</button>
+    <div class="row2">
+      <button class="cta ghost" id="pauseBtn" type="button"></button>
+      <button class="cta ghost" id="withdrawBtn" type="button" data-i18n="withdraw">退出活动</button>
+    </div>
+    <button class="cta plain" id="deleteCardBtn" type="button" style="color:var(--bad)" data-i18n="deleteCard">删除我的活动资料</button>
+    <button class="cta plain" id="signOutBtn" type="button" data-i18n="signOut">退出登录</button>
+    <button class="cta plain" id="buddiesBack" type="button" data-i18n="back">← 返回</button>
+  </div>
+</section>
+
+<footer>
+  <span data-i18n="foot1">RUKIK 心动盲盒 · 仅限 18 岁以上参与者</span><br>
+  <span data-i18n="foot2">请在公共场所见面，保护好个人隐私。</span>
+  <a href="/privacy.html" data-i18n="privacy">隐私政策</a>
+</footer>
+</div>
+
+<!-- 开盒 / 结果 / 等待 悬浮层 -->
+<div class="overlay hidden" id="overlay">
+  <div class="sheet">
+    <div id="ovOpening">
+      <div class="gift-stage" id="ovGiftStage"></div>
+      <h2 id="ovOpeningText" style="margin:4px 0" data-i18n="opening">缘分正在开启…</h2>
+      <p class="muted" data-i18n="openingSub">正在为你寻找一位真实的心动搭子</p>
+    </div>
+    <div id="ovResult" class="hidden">
+      <h2 style="margin:0 0 12px" data-i18n="resultTitle">恭喜！你遇到了今天的心动搭子。</h2>
+      <div class="flip" id="flip"><div class="flip-inner">
+        <div class="face"><div class="bigheart">♥</div><p class="muted" data-i18n="revealing">心动揭晓中…</p></div>
+        <div class="face back" id="partnerFace"></div>
+      </div></div>
+      <div class="act-row">
+        <button class="heart-btn" id="heartBtn" type="button" data-i18n="heart">♥ 心动</button>
+        <button class="pass-btn" id="passBtn" type="button" data-i18n="pass">再遇一次</button>
+      </div>
+      <div class="mini-actions">
+        <button type="button" id="resultReport" data-i18n="report">举报</button>
+        <button type="button" id="resultBlock" data-i18n="block">拉黑</button>
+        <button type="button" id="resultLater" data-i18n="later">稍后再决定</button>
+      </div>
+    </div>
+    <div id="ovWaiting" class="hidden">
+      <div class="gift-stage" id="waitGiftStage"></div>
+      <h2 style="margin:4px 0" data-i18n="waitingTitle">缘分正在路上，暂时还没有合适的心动搭子。</h2>
+      <p class="muted" data-i18n="waitingSub">你可以继续等待——有合适的人出现时，我们会第一时间让你知道；也可以先去逛展，稍后再回来看看。</p>
+      <button class="cta" id="keepWaitingBtn" type="button" data-i18n="keepWaiting">继续等待</button>
+      <button class="cta plain" id="cancelWaitingBtn" type="button" data-i18n="cancelWaiting">取消等待</button>
+    </div>
+    <div id="ovSuccess" class="hidden">
+      <div style="font-size:70px;filter:drop-shadow(0 0 26px rgba(255,95,162,.9))">♥</div>
+      <h2 style="margin:6px 0" data-i18n="successTitle">缘分已开启，接下来的故事由你们书写。</h2>
+      <p class="muted" data-i18n="successSub">你们都点了「心动」。去「我的心动搭子」里约定见面时间，并自愿交换联系方式吧。</p>
+      <button class="cta" id="successGoBtn" type="button" data-i18n="goBuddies">查看我的心动搭子</button>
+      <button class="cta plain" id="successCloseBtn" type="button" data-i18n="close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module">
+import { initAuth, mountLogin, getAccessToken, getSessionSync, signOut } from '../../golf/auth.js';
+
+/* ===== 契约（PHASE0_PLAN）：EF heartmatch-api，POST {mode, event_slug, ...}
+ * modes: config/get_card/save_card/open/act/my_matches/pause/resume/withdraw/
+ * delete_card/block/report/contact_save/contact_consent(+photo_upload_url/
+ * cancel_wait/contact_get 为前端预期，联调以后端 REPORT 为准适配)。
+ * 响应归一层容忍多字段名，避免契约细节差异打断闭环。 */
+const SUPABASE_URL='https://yzgzgtrqrmarfjftgbwt.supabase.co';
+const ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3pndHJxcm1hcmZqZnRnYnd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTkzNjksImV4cCI6MjEwNzg3NTM2OX0.SORkmMkYrorMPHdDBwgyG8bRIJRi7hhhLHKe5mvQCnc';
+const EF=SUPABASE_URL+'/functions/v1/heartmatch-api';
+const EVENT_SLUG='ces2027';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 本地视觉自检 mock：仅 localhost 生效，生产域名永不启用（不造假人假数）。 */
+const IS_LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const MOCK=IS_LOCAL?new URLSearchParams(location.search).get('mock'):null;
+
+const I18N={
+zh:{kicker:'CES 2027 · LAS VEGAS',title:'心动盲盒',slogan:'科技有无限可能，缘分也是。',heroSub:'下一位与你一起逛 CES 的人，会是谁？',
+closed:'活动未开启，敬请期待。',openBtn:'开启我的心动盲盒',myBuddies:'我的心动搭子',invite:'邀请好友',rulesTitle:'玩法很简单',
+rules:['完成一张活动名片，只展示你愿意展示的内容。','点开盲盒，随机遇见一位符合双方意愿的真实参与者。','双方都点「心动」，才正式成为心动搭子。','联系方式只有双方都同意时才会交换。','仅限 18 岁以上；请在公共场所见面。'],
+inviteTitle:'邀请好友一起开盒',inviteSub:'去 CES，不只是看科技，更是遇见对的人。把链接发给朋友，TA 也能直接在这里参与。',copy:'复制',share:'分享',copied:'链接已复制',
+back:'← 返回',cardTitle:'我的活动名片',cardSub:'开盒后，对方只能看到你在这里填写并授权展示的内容。联系方式永远不会自动公开。',
+fPhoto:'照片',uploadPhoto:'上传照片',photoHint:'建议用一张清晰的本人照片（可选）',fNickname:'昵称 *',fAge:'年龄 *',fCity:'常住城市',
+fGender:'性别 *',fSingle:'单身状态',fOccupation:'职业 / 行业',fInterests:'兴趣爱好',fIntro:'一句话介绍自己',prefTitle:'我想遇见',
+fWant:'希望认识',fAgeMin:'期望年龄下限',fAgeMax:'期望年龄上限',fSlots:'可一起观展的时间 *',fZones:'想逛的区域',
+adult:'我已年满 18 周岁，并同意将上述名片信息展示给与我配对的参与者。',saveCard:'保存名片，准备开盒',saving:'保存中…',
+loading:'加载中…',settings:'我的参与设置',editCard:'编辑活动名片',withdraw:'退出活动',deleteCard:'删除我的活动资料',signOut:'退出登录',
+opening:'缘分正在开启…',openingSub:'正在为你寻找一位真实的心动搭子',resultTitle:'恭喜！你遇到了今天的心动搭子。',revealing:'心动揭晓中…',
+heart:'♥ 心动',pass:'再遇一次',report:'举报',block:'拉黑',later:'稍后再决定',
+waitingTitle:'缘分正在路上，暂时还没有合适的心动搭子。',waitingSub:'你可以继续等待——有合适的人出现时，我们会第一时间让你知道；也可以先去逛展，稍后再回来看看。',
+keepWaiting:'继续等待',cancelWaiting:'取消等待',successTitle:'缘分已开启，接下来的故事由你们书写。',
+successSub:'你们都点了「心动」。去「我的心动搭子」里约定见面时间，并自愿交换联系方式吧。',goBuddies:'查看我的心动搭子',close:'关闭',
+foot1:'RUKIK 心动盲盒 · 仅限 18 岁以上参与者',foot2:'请在公共场所见面，保护好个人隐私。',privacy:'隐私政策',
+needLogin:'登录后即可参与（与 RUKIK App 同一账号）',loginOk:'登录成功',
+errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errSlots:'请至少选择一个可观展时间',errAdult:'请确认已年满 18 周岁',
+errSave:'保存失败，请检查网络后重试',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
+waitingBanner:'你正在等待缘分中——有合适的心动搭子出现时会出现在这里。',waitingCancelled:'已取消等待',
+heartSent:'已心动，等待对方确认',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
+reportPrompt:'请简单说明举报原因：',blockConfirm:'拉黑后你们不会再相互匹配，确定吗？',
+pause:'暂停匹配',resume:'恢复匹配',paused:'已暂停匹配，你不会再被抽中',resumed:'已恢复匹配',
+cardActive:'你的名片正在参与匹配。',cardPaused:'你的名片已暂停匹配。',cardWithdrawn:'你已退出本活动。',cardNone:'你还没有活动名片。',
+withdrawConfirm:'退出后你将不再被匹配，已有搭子记录保留。确定退出吗？',withdrawn:'已退出活动',
+deleteConfirm:'删除后你的活动名片与偏好将被清除，确定吗？',deleted:'活动资料已删除',
+noBuddies:'还没有心动搭子记录。去开一个盲盒，遇见今天的缘分吧。',
+stPending:'等待确认',stMine:'你已心动 · 等对方',stTheirs:'对方已心动 · 等你',stBoth:'已成为心动搭子',stRejected:'已结束',stCancelled:'已取消',stExpired:'已过期',
+commonTime:'可共同观展',ageUnit:'岁',cancelMatch:'取消配对',cancelMatchConfirm:'确定取消这段配对吗？',
+contactTitle:'交换联系方式',contactSub:'双方都同意后，才会互相看到对方填写的联系方式。',
+cWechat:'微信号',cPhone:'手机号',cEmail:'邮箱',cSave:'保存我的联系方式',cSaved:'联系方式已保存',
+cConsent:'我同意与 TA 交换联系方式',cWaitPartner:'已同意，等待对方同意后互相可见',cPartnerReady:'对方已同意，你同意后即可互相看到',
+shareText:'去 CES，不只是看科技，更是遇见对的人。来开 RUKIK 心动盲盒：',photoTooBig:'照片太大了，请选 8MB 以内的图片',photoFail:'照片上传失败，可先不传照片保存名片',
+gFemale:'女生',gMale:'男生',gOther:'其他',gSecret:'保密',wAny:'都可以',sSingle:'单身',sNotSingle:'非单身',sSecret:'保密',
+zoneAny:'不限区域'},
+en:{kicker:'CES 2027 · LAS VEGAS',title:'HeartMatch',slogan:'Technology holds infinite possibilities. So does fate.',heroSub:'Who will you explore CES with?',
+closed:'This event is not open yet. Stay tuned.',openBtn:'Open My HeartMatch Box',myBuddies:'My HeartMatches',invite:'Invite Friends',rulesTitle:'How it works',
+rules:['Create an event card — only what you choose is shown.','Open the box to meet a real participant who matches your preferences.','You become HeartMatches only when both of you tap “Heart”.','Contact details are exchanged only with mutual consent.','18+ only. Always meet in a public place.'],
+inviteTitle:'Invite friends to open a box',inviteSub:'CES is not just about technology — it is about meeting the right person. Send this link and they can join right here.',copy:'Copy',share:'Share',copied:'Link copied',
+back:'← Back',cardTitle:'My Event Card',cardSub:'After opening, your match sees only what you fill in and authorize here. Contact details are never shared automatically.',
+fPhoto:'Photo',uploadPhoto:'Upload photo',photoHint:'A clear photo of yourself works best (optional)',fNickname:'Nickname *',fAge:'Age *',fCity:'Home city',
+fGender:'Gender *',fSingle:'Relationship status',fOccupation:'Occupation / Industry',fInterests:'Interests',fIntro:'One line about you',prefTitle:'I would like to meet',
+fWant:'Looking to meet',fAgeMin:'Preferred age from',fAgeMax:'Preferred age to',fSlots:'Times I can explore together *',fZones:'Areas I want to visit',
+adult:'I am 18 or older and agree to show this card to participants matched with me.',saveCard:'Save card & get ready',saving:'Saving…',
+loading:'Loading…',settings:'My participation',editCard:'Edit event card',withdraw:'Leave event',deleteCard:'Delete my event data',signOut:'Sign out',
+opening:'Opening your fate…',openingSub:'Finding a real HeartMatch for you',resultTitle:'Congratulations! You met today’s HeartMatch.',revealing:'Revealing…',
+heart:'♥ Heart',pass:'Meet Another',report:'Report',block:'Block',later:'Decide later',
+waitingTitle:'Fate is on its way — no suitable HeartMatch yet.',waitingSub:'Keep waiting and we will surface your match here as soon as someone suitable appears, or go explore and check back later.',
+keepWaiting:'Keep Waiting',cancelWaiting:'Cancel Waiting',successTitle:'Fate is open — the rest of the story is yours to write.',
+successSub:'You both tapped “Heart”. Visit “My HeartMatches” to plan your meetup and exchange contacts if you wish.',goBuddies:'View My HeartMatches',close:'Close',
+foot1:'RUKIK HeartMatch · Participants must be 18+',foot2:'Meet in public places and protect your privacy.',privacy:'Privacy Policy',
+needLogin:'Sign in to join (same account as the RUKIK app)',loginOk:'Signed in',
+errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',
+errSave:'Save failed. Check your connection and retry.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
+waitingBanner:'You are waiting for fate — your HeartMatch will appear here.',waitingCancelled:'Waiting cancelled',
+heartSent:'Heart sent — waiting for their confirmation',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
+reportPrompt:'Briefly describe the reason:',blockConfirm:'After blocking, you will never be matched again. Continue?',
+pause:'Pause matching',resume:'Resume matching',paused:'Paused — you will not be drawn',resumed:'Matching resumed',
+cardActive:'Your card is in the matching pool.',cardPaused:'Your card is paused.',cardWithdrawn:'You have left this event.',cardNone:'You do not have an event card yet.',
+withdrawConfirm:'You will no longer be matched. Existing records stay. Leave anyway?',withdrawn:'You left the event',
+deleteConfirm:'Your event card and preferences will be deleted. Continue?',deleted:'Event data deleted',
+noBuddies:'No HeartMatches yet. Open a box and meet today’s fate.',
+stPending:'Awaiting confirmation',stMine:'You hearted · awaiting them',stTheirs:'They hearted · awaiting you',stBoth:'HeartMatches',stRejected:'Ended',stCancelled:'Cancelled',stExpired:'Expired',
+commonTime:'You can explore together',ageUnit:'',cancelMatch:'Cancel match',cancelMatchConfirm:'Cancel this match?',
+contactTitle:'Exchange contacts',contactSub:'You will see each other’s contacts only after both agree.',
+cWechat:'WeChat ID',cPhone:'Phone',cEmail:'Email',cSave:'Save my contacts',cSaved:'Contacts saved',
+cConsent:'I agree to exchange contacts',cWaitPartner:'Agreed — visible once they also agree',cPartnerReady:'They agreed — agree to reveal each other’s contacts',
+shareText:'CES is not just about technology — it is about meeting the right person. Open a RUKIK HeartMatch box: ',photoTooBig:'Photo too large (max 8MB)',photoFail:'Photo upload failed. You can save without a photo.',
+gFemale:'Female',gMale:'Male',gOther:'Other',gSecret:'Prefer not to say',wAny:'Anyone',sSingle:'Single',sNotSingle:'Not single',sSecret:'Prefer not to say',
+zoneAny:'Any area'}};
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hm-lang')||(/zh/i.test(navigator.language||'')?'zh':'en');
+if(lang!=='zh'&&lang!=='en')lang='zh';
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.zh[k]||k;
+
+const INTERESTS=[['ai','AI','AI'],['robotics','机器人','Robotics'],['wearables','智能穿戴','Wearables'],['ev','智能汽车','EV & Mobility'],['health','健康科技','Health Tech'],['gaming','游戏','Gaming'],['photo','摄影','Photography'],['music','音乐','Music'],['food','美食','Food'],['fitness','运动健身','Fitness'],['travel','旅行','Travel'],['startup','创业','Startups'],['film','电影','Film'],['books','阅读','Books']];
+const interestLabel=v=>{const f=INTERESTS.find(i=>i[0]===v);return f?(lang==='zh'?f[1]:f[2]):v;};
+const DEFAULT_SLOTS=[{value:'2027-01-05-pm',label_zh:'1月5日 下午',label_en:'Jan 5 PM'},{value:'2027-01-06-am',label_zh:'1月6日 上午',label_en:'Jan 6 AM'},{value:'2027-01-06-pm',label_zh:'1月6日 下午',label_en:'Jan 6 PM'},{value:'2027-01-07-am',label_zh:'1月7日 上午',label_en:'Jan 7 AM'},{value:'2027-01-07-pm',label_zh:'1月7日 下午',label_en:'Jan 7 PM'},{value:'2027-01-08-am',label_zh:'1月8日 上午',label_en:'Jan 8 AM'}];
+const DEFAULT_ZONES=[{value:'lvcc-central',label_zh:'LVCC Central',label_en:'LVCC Central'},{value:'lvcc-west',label_zh:'LVCC West',label_en:'LVCC West'},{value:'lvcc-north',label_zh:'LVCC North',label_en:'LVCC North'},{value:'venetian',label_zh:'Venetian Expo',label_en:'Venetian Expo'},{value:'aria',label_zh:'Aria / C Space',label_en:'Aria / C Space'},{value:'any',label_zh:'不限区域',label_en:'Any area'}];
+
+/* 分层礼盒素材：body→glow→lid 叠放（assets/README 口径），开盖=lid 上移旋转+glow 增强 */
+function renderGift(el,cls){
+  el.innerHTML='<div class="gift-glow"></div><div class="gift-wrap '+(cls||'')+'">'
+    +'<img class="g-body" src="giftbox_body.png" alt="">'
+    +'<img class="g-glow" src="giftbox_glow.png" alt="">'
+    +'<img class="g-lid" src="giftbox_lid.png" alt="心动盲盒">'
+    +'</div>';
+}
+
+const state={config:null,card:null,session:null,currentMatch:null,opening:false,photoPath:null,photoUrl:null,sel:{gender:'',single:'',want:'any',interests:new Set(),slots:new Set(),zones:new Set()},pollTimer:null};
+
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3200);}
+function show(view){['home','login','card','buddies'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==view));window.scrollTo(0,0);}
+
+/* ===== API ===== */
+async function api(mode,payload){
+  if(MOCK) return mockApi(mode,payload||{});
+  const tk=await getAccessToken().catch(()=>'');
+  const ctrl=new AbortController();const killer=setTimeout(()=>ctrl.abort(),25000);
+  try{
+    const res=await fetch(EF,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','apikey':ANON_KEY,'Authorization':'Bearer '+(tk||ANON_KEY)},body:JSON.stringify(Object.assign({mode:mode,event_slug:EVENT_SLUG},payload||{}))});
+    let data={};try{data=await res.json();}catch(e){}
+    if(!res.ok||data.ok===false||data.error) return {ok:false,status:res.status,error:(data&&(data.error||data.code||data.message))||('http_'+res.status),data:data};
+    return Object.assign({ok:true},data);
+  }catch(e){return {ok:false,error:'network'};}
+  finally{clearTimeout(killer);}
+}
+/* 响应归一 */
+const normEvent=d=>{const e=(d&&(d.event||d.config))||d||{};return e;};
+const normCard=d=>{if(!d)return null;return d.card!==undefined?d.card:(d.nickname?d:null);};
+const normMatch=d=>{if(!d)return null;const m=d.match||d;if(!m||!(m.id||m.match_id))return null;
+  const cc=m.contact_consent||{};
+  return {id:m.id||m.match_id,status:m.status||'',partner:m.other||m.partner||m.partner_card||{},common_slots:m.common_slots||m.shared_slots||[],
+  expires_at:m.expires_at||null,created_at:m.created_at||null,my_decision:m.my_decision||null,
+  partner_decision:m.other_decision||m.partner_decision||null,contact:m.contact||null,
+  my_consent:!!(cc.mine||m.my_consent),partner_consent:!!(cc.other||m.partner_consent)};};
+const isWaiting=d=>!!d&&(d.outcome==='waiting'||d.status==='waiting');
+const isMatched=d=>!!d&&d.outcome==='matched'&&!!normMatch(d);
+
+/* 本地 mock（仅 localhost 视觉自检） */
+function mockApi(mode,p){
+  const partner={user_id:'mock-partner',nickname:lang==='zh'?'小满':'Mia',age:29,city:lang==='zh'?'洛杉矶':'Los Angeles',occupation:lang==='zh'?'产品经理 · AI 硬件':'PM · AI Hardware',interests:['ai','photo','travel'],intro:lang==='zh'?'第一次来 CES，想找个搭子一起逛智能穿戴和机器人展区。':'First CES! Looking for a buddy for wearables and robotics halls.',photo_url:null};
+  const cfg={ok:true,event:{slug:EVENT_SLUG,entry_visible:MOCK!=='closed',title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',time_slots:DEFAULT_SLOTS,zones:DEFAULT_ZONES}};
+  const card={nickname:lang==='zh'?'阿哲':'Alex',age:31,gender:'male',single_status:'single',city:lang==='zh'?'尔湾':'Irvine',occupation:lang==='zh'?'创业者':'Founder',interests:['ai','startup'],intro:lang==='zh'?'来看 AI 硬件，顺便遇见有趣的人。':'Here for AI hardware and interesting people.',want_gender:'any',age_min:24,age_max:38,slots:['2027-01-06-am','2027-01-07-pm'],zones:['lvcc-central','any'],status:'active',photo_url:null};
+  return new Promise(res=>setTimeout(()=>{
+    if(mode==='config')return res(cfg);
+    if(mode==='get_card')return res({ok:true,card:(MOCK==='card'||MOCK==='login')?null:card,waiting:MOCK==='waiting'});
+    if(mode==='save_card')return res({ok:true,card:Object.assign(card,p.card||p)});
+    if(mode==='open'&&MOCK==='opening')return new Promise(()=>{});
+    if(mode==='open'){
+      if(MOCK==='waiting')return res({ok:true,outcome:'waiting'});
+      return res({ok:true,outcome:'matched',match:{id:'mock-match-1',status:'pending',other:partner,common_slots:['2027-01-06-am','2027-01-07-pm']}});
+    }
+    if(mode==='act')return res({ok:true,match:{id:p.match_id,status:p.action==='confirm'?'both_confirmed':'rejected',other:partner,common_slots:['2027-01-06-am']}});
+    if(mode==='my_matches')return res({ok:true,matches:[
+      {id:'m1',status:'both_confirmed',other:partner,common_slots:['2027-01-06-am'],contact_consent:{mine:true,other:true},contact:{wechat:'mia_ces2027',email:'mia@example.com'}},
+      {id:'m2',status:'pending',other:Object.assign({},partner,{nickname:lang==='zh'?'Leo':'Leo',age:34,city:lang==='zh'?'旧金山':'San Francisco',interests:['ev','gaming']}),common_slots:['2027-01-07-pm'],other_decision:'confirmed'},
+      {id:'m3',status:'expired',other:Object.assign({},partner,{nickname:lang==='zh'?'安娜':'Anna',age:27}),common_slots:[]}]});
+    if(mode==='contact_get')return res({ok:true,contact:{wechat:'alex_irvine',phone:'',email:''}});
+    return res({ok:true});
+  },mode==='open'?900:120));
+}
+
+/* ===== i18n / 静态渲染 ===== */
+function applyI18n(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(v)el.textContent=v;});
+  $('langBtn').textContent=lang==='zh'?'EN':'中文';
+  $('rulesList').innerHTML=t('rules').map(r=>'<li>'+esc(r)+'</li>').join('');
+  buildChips();updateCardStateLine();updateWaitingBanner();
+  if(state.config)applyConfigText();
+}
+function applyConfigText(){
+  const e=state.config;if(!e)return;
+  const title=lang==='zh'?(e.title_zh||e.title):(e.title_en||e.title);
+  if(title){document.title=title+'｜RUKIK HeartMatch';}
+  const slogan=lang==='zh'?e.slogan_zh:e.slogan_en;
+  if(slogan)document.querySelector('.slogan').textContent=slogan;
+}
+function chipGroup(elId,options,selSet,single){
+  const el=$(elId);el.innerHTML='';
+  options.forEach(o=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.label;b.dataset.value=o.value;
+    const on=single?state.sel[single]===o.value:selSet.has(o.value);
+    b.classList.toggle('on',!!on);
+    b.onclick=()=>{if(single){state.sel[single]=o.value;}else{selSet.has(o.value)?selSet.delete(o.value):selSet.add(o.value);}chipGroup(elId,options,selSet,single);};
+    el.appendChild(b);
+  });
+}
+function slotOptions(){const s=(state.config&&state.config.time_slots)||DEFAULT_SLOTS;return s.map(x=>typeof x==='string'?{value:x,label:x}:{value:x.key||x.value||x.id,label:(lang==='zh'?x.label_zh:x.label_en)||x.label||x.value});}
+function zoneOptions(){const s=(state.config&&state.config.zones)||DEFAULT_ZONES;return s.map(x=>typeof x==='string'?{value:x,label:x}:{value:x.key||x.value||x.id,label:(lang==='zh'?x.label_zh:x.label_en)||x.label||x.value});}
+const slotLabel=v=>{const f=slotOptions().find(o=>o.value===v);return f?f.label:v;};
+function buildChips(){
+  chipGroup('fGender',[{value:'female',label:t('gFemale')},{value:'male',label:t('gMale')},{value:'other',label:t('gOther')}],null,'gender');
+  chipGroup('fSingle',[{value:'single',label:t('sSingle')},{value:'not_single',label:t('sNotSingle')},{value:'undisclosed',label:t('sSecret')}],null,'single');
+  chipGroup('fWant',[{value:'female',label:t('gFemale')},{value:'male',label:t('gMale')},{value:'other',label:t('gOther')},{value:'any',label:t('wAny')}],null,'want');
+  chipGroup('fInterests',INTERESTS.map(i=>({value:i[0],label:lang==='zh'?i[1]:i[2]})),state.sel.interests);
+  chipGroup('fSlots',slotOptions(),state.sel.slots);
+  chipGroup('fZones',zoneOptions(),state.sel.zones);
+}
+function updateWaitingBanner(){
+  const waiting=state.card&&state.card.waiting_since;
+  $('waitingBanner').classList.toggle('hidden',!waiting);
+  if(waiting)$('waitingBanner').textContent=t('waitingBanner');
+}
+function updateCardStateLine(){
+  const el=$('cardStateLine');if(!el)return;
+  const c=state.card;
+  el.textContent=!c?t('cardNone'):c.status==='paused'?t('cardPaused'):c.status==='withdrawn'?t('cardWithdrawn'):t('cardActive');
+  $('pauseBtn').textContent=c&&c.status==='paused'?t('resume'):t('pause');
+}
+
+/* ===== 名片表单 ===== */
+function fillCardForm(c){
+  if(!c)return;
+  $('fNickname').value=c.nickname||'';$('fAge').value=c.age||'';$('fCity').value=c.city||'';
+  $('fOccupation').value=c.occupation||'';$('fIntro').value=c.intro||'';
+  $('fAgeMin').value=c.age_min||'';$('fAgeMax').value=c.age_max||'';
+  state.sel.gender=c.gender||'';state.sel.single=c.single_status||'';state.sel.want=c.want_gender||'any';
+  state.sel.interests=new Set(c.interests||[]);state.sel.slots=new Set(c.slots||[]);state.sel.zones=new Set(c.zones||[]);
+  state.photoPath=c.photo_path||null;state.photoUrl=c.photo_url||null;
+  $('photoPrev').innerHTML=c.photo_url?'<img src="'+esc(c.photo_url)+'" alt="">':'♥';
+  $('fAdult').checked=!!c.adult_confirmed_at||true;
+  buildChips();
+}
+let pendingPhotoFile=null;
+$('photoBtn').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>8*1024*1024){toast(t('photoTooBig'));return;}
+  pendingPhotoFile=f;
+  const r=new FileReader();r.onload=()=>{$('photoPrev').innerHTML='<img src="'+r.result+'" alt="">';};r.readAsDataURL(f);
+};
+async function uploadPhoto(){
+  if(!pendingPhotoFile)return true;
+  const ext=/png/.test(pendingPhotoFile.type)?'png':/webp/.test(pendingPhotoFile.type)?'webp':'jpg';
+  const r=await api('photo_upload_url',{ext:ext});
+  const url=r.upload_url||(r.data&&r.data.upload_url);
+  if(r.ok&&url){
+    try{const put=await fetch(url,{method:'PUT',headers:{'Content-Type':pendingPhotoFile.type||'image/jpeg'},body:pendingPhotoFile});
+      if(put.ok){state.photoPath=r.photo_path||r.path||state.photoPath;pendingPhotoFile=null;return true;}}catch(e){}
+  }
+  toast(t('photoFail'));return false;
+}
+$('saveCardBtn').onclick=async()=>{
+  const err=$('cardErr');err.textContent='';
+  const nickname=$('fNickname').value.trim(),age=parseInt($('fAge').value,10);
+  if(!nickname){err.textContent=t('errNickname');return;}
+  if(!age||age<18||age>99){err.textContent=t('errAge');return;}
+  if(!state.sel.gender){err.textContent=t('errGender');return;}
+  if(!state.sel.slots.size){err.textContent=t('errSlots');return;}
+  if(!$('fAdult').checked){err.textContent=t('errAdult');return;}
+  const btn=$('saveCardBtn');btn.disabled=true;btn.textContent=t('saving');
+  await uploadPhoto();
+  const card={nickname:nickname,age:age,gender:state.sel.gender,single_status:state.sel.single||null,
+    city:$('fCity').value.trim()||null,occupation:$('fOccupation').value.trim()||null,
+    interests:[...state.sel.interests],intro:$('fIntro').value.trim()||null,
+    want_gender:state.sel.want||'any',age_min:parseInt($('fAgeMin').value,10)||null,age_max:parseInt($('fAgeMax').value,10)||null,
+    slots:[...state.sel.slots],zones:[...state.sel.zones],photo_path:state.photoPath,adult_confirmed:true};
+  const r=await api('save_card',{card:card});
+  btn.disabled=false;btn.textContent=t('saveCard');
+  if(!r.ok){err.textContent=(r.data&&(r.data.message_zh||r.data.message))||t('errSave');return;}
+  state.card=normCard(r)||Object.assign(card,{status:'active'});
+  show('home');startOpening();
+};
+$('cardBack').onclick=()=>show('home');
+
+/* ===== 开盒 ===== */
+function partnerHTML(p,common){
+  const meta=[p.age?p.age+(lang==='zh'?' 岁':''):null,p.city,p.occupation].filter(Boolean).join(' · ');
+  return (p.photo_url?'<img class="avatar" src="'+esc(p.photo_url)+'" alt="">':'<div class="avatar-fallback">♥</div>')
+    +'<div class="pname">'+esc(p.nickname||'—')+'</div><div class="pmeta">'+esc(meta)+'</div>'
+    +((p.interests&&p.interests.length)?'<div class="tags">'+p.interests.map(i=>'<span class="tag">'+esc(interestLabel(i))+'</span>').join('')+'</div>':'')
+    +(p.intro?'<p class="intro">'+esc(p.intro)+'</p>':'')
+    +((common&&common.length)?'<div class="common">'+esc(t('commonTime'))+'：'+common.map(slotLabel).map(esc).join('、')+'</div>':'');
+}
+function ovShow(id){['ovOpening','ovResult','ovWaiting','ovSuccess'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('overlay').classList.remove('hidden');}
+function ovHide(){$('overlay').classList.add('hidden');}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+async function startOpening(){
+  if(state.opening)return;
+  if(state.config&&state.config.entry_visible===false){toast(t('closed'));return;}
+  state.opening=true;$('openBtn').disabled=true;
+  renderGift($('ovGiftStage'),'ov');
+  ovShow('ovOpening');
+  const wrap=$('ovGiftStage').querySelector('.gift-wrap');
+  if(wrap&&!reduced)wrap.classList.add('opening');
+  const idem=(crypto.randomUUID?crypto.randomUUID():'hm-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+  const [r]=await Promise.all([api('open',{idempotency_key:idem}),sleep(reduced?500:2400)]);
+  state.opening=false;$('openBtn').disabled=false;
+  if(!r.ok){
+    ovHide();
+    toast(r.error==='daily_limit'?t('dailyLimit'):(r.error==='event_not_open'||r.error==='event_closed')?t('closed'):t('errOpen'));
+    return;
+  }
+  if(isMatched(r)){
+    const m=normMatch(r);state.currentMatch=m;
+    if(wrap){wrap.classList.remove('opening');wrap.classList.add('opened');}
+    await sleep(reduced?100:750);
+    $('partnerFace').innerHTML=partnerHTML(m.partner,m.common_slots);
+    $('flip').classList.remove('revealed');
+    ovShow('ovResult');
+    setTimeout(()=>$('flip').classList.add('revealed'),80);
+    stopPolling();
+  }else{
+    if(state.card)state.card.waiting_since=state.card.waiting_since||new Date().toISOString();
+    updateWaitingBanner();
+    renderGift($('waitGiftStage'),'wait');
+    ovShow('ovWaiting');
+  }
+}
+$('heartBtn').onclick=async()=>{
+  const m=state.currentMatch;if(!m)return;
+  $('heartBtn').disabled=true;
+  const r=await api('act',{match_id:m.id,action:'confirm'});
+  $('heartBtn').disabled=false;
+  if(!r.ok){toast(t('errGeneric'));return;}
+  const nm=normMatch(r);
+  if(nm&&nm.status==='both_confirmed'){ovShow('ovSuccess');}
+  else{ovHide();toast(t('heartSent'));show('buddies');loadBuddies();}
+};
+$('passBtn').onclick=async()=>{
+  const m=state.currentMatch;if(!m)return;
+  $('passBtn').disabled=true;
+  const r=await api('act',{match_id:m.id,action:'reject'});
+  $('passBtn').disabled=false;
+  if(!r.ok){toast(t('errGeneric'));return;}
+  toast(t('passed'));startOpening();
+};
+$('resultLater').onclick=()=>{ovHide();};
+$('successCloseBtn').onclick=()=>ovHide();
+$('successGoBtn').onclick=()=>{ovHide();show('buddies');loadBuddies();};
+$('keepWaitingBtn').onclick=()=>{ovHide();startPolling();};
+$('cancelWaitingBtn').onclick=async()=>{
+  const r=await api('cancel_waiting',{});
+  if(state.card)state.card.waiting_since=null;
+  updateWaitingBanner();stopPolling();ovHide();toast(t('waitingCancelled'));
+};
+async function reportMatch(m){
+  const reason=prompt(t('reportPrompt'));if(reason===null)return;
+  const r=await api('report',{match_id:m?m.id:null,target_user_id:m&&m.partner?m.partner.user_id:null,reason:reason});
+  toast(r.ok?t('reported'):t('errGeneric'));
+}
+async function blockMatch(m){
+  if(!confirm(t('blockConfirm')))return;
+  const r=await api('block',{match_id:m?m.id:null,target_user_id:m&&m.partner?m.partner.user_id:null});
+  toast(r.ok?t('blocked'):t('errGeneric'));
+  if(r.ok){ovHide();if(!$('view-buddies').classList.contains('hidden'))loadBuddies();}
+}
+$('resultReport').onclick=()=>reportMatch(state.currentMatch);
+$('resultBlock').onclick=()=>blockMatch(state.currentMatch);
+
+/* 等待轮询：H5 无推送，回访/停留时轮询 my_matches 命中待确认配对 */
+function startPolling(){
+  stopPolling();
+  state.pollTimer=setInterval(async()=>{
+    if(document.hidden)return;
+    const r=await api('my_matches',{});
+    if(!r.ok)return;
+    const list=(r.matches||[]).map(x=>normMatch({match:x})).filter(Boolean);
+    const fresh=list.find(m=>['pending','a_confirmed','b_confirmed'].includes(m.status)&&m.my_decision!=='confirmed');
+    if(fresh){stopPolling();state.currentMatch=fresh;
+      if(state.card)state.card.waiting_since=null;updateWaitingBanner();
+      $('partnerFace').innerHTML=partnerHTML(fresh.partner,fresh.common_slots);
+      $('flip').classList.add('revealed');ovShow('ovResult');}
+  },10000);
+}
+function stopPolling(){if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null;}}
+
+/* ===== 我的心动搭子 ===== */
+function statusLabel(m){
+  if(m.status==='both_confirmed')return[t('stBoth'),'hot'];
+  if(['pending','a_confirmed','b_confirmed'].includes(m.status)){
+    if(m.my_decision==='confirmed')return[t('stMine'),'waitst'];
+    if(m.partner_decision==='confirmed')return[t('stTheirs'),'hot'];
+    return[t('stPending'),'waitst'];
+  }
+  if(m.status==='rejected')return[t('stRejected'),''];
+  if(m.status==='cancelled')return[t('stCancelled'),''];
+  if(m.status==='expired')return[t('stExpired'),''];
+  return[m.status||'',''];
+}
+async function loadBuddies(){
+  const box=$('buddiesList');box.innerHTML='<p class="muted">'+esc(t('loading'))+'</p>';
+  const r=await api('my_matches',{});
+  if(!r.ok){box.innerHTML='<p class="muted">'+esc(t('errGeneric'))+'</p>';return;}
+  const list=(r.matches||[]).map(x=>normMatch({match:x})).filter(Boolean);
+  if(!list.length){box.innerHTML='<p class="muted">'+esc(t('noBuddies'))+'</p>';return;}
+  box.innerHTML='';
+  list.forEach(m=>{
+    const p=m.partner||{};const[sl,sc]=statusLabel(m);
+    const div=document.createElement('div');div.className='buddy';
+    div.innerHTML='<div class="buddy-head">'
+      +(p.photo_url?'<img class="avatar" src="'+esc(p.photo_url)+'" alt="">':'<div class="avatar-fallback">♥</div>')
+      +'<div><div class="pname">'+esc(p.nickname||'—')+'</div><div class="pmeta">'+esc([p.age?p.age+(lang==='zh'?' 岁':''):null,p.city,p.occupation].filter(Boolean).join(' · '))+'</div></div>'
+      +'<span class="status '+sc+'">'+esc(sl)+'</span></div>'
+      +((p.interests&&p.interests.length)?'<div class="tags" style="justify-content:flex-start">'+p.interests.map(i=>'<span class="tag">'+esc(interestLabel(i))+'</span>').join('')+'</div>':'')
+      +(p.intro?'<p class="intro">'+esc(p.intro)+'</p>':'')
+      +((m.common_slots&&m.common_slots.length)?'<div class="common">'+esc(t('commonTime'))+'：'+m.common_slots.map(slotLabel).map(esc).join('、')+'</div>':'')
+      +'<div class="buddy-actions"></div><div class="contact-slot"></div>'
+      +'<div class="mini-actions" style="justify-content:flex-start"></div>';
+    const actions=div.querySelector('.buddy-actions');
+    const mini=div.querySelector('.mini-actions');
+    if(['pending','a_confirmed','b_confirmed'].includes(m.status)&&m.my_decision!=='confirmed'){
+      actions.innerHTML='<div class="act-row"><button class="heart-btn" type="button">'+esc(t('heart'))+'</button><button class="pass-btn" type="button">'+esc(t('pass'))+'</button></div>';
+      actions.querySelector('.heart-btn').onclick=async()=>{const rr=await api('act',{match_id:m.id,action:'confirm'});toast(rr.ok?t('heartSent'):t('errGeneric'));loadBuddies();};
+      actions.querySelector('.pass-btn').onclick=async()=>{const rr=await api('act',{match_id:m.id,action:'reject'});if(rr.ok)loadBuddies();else toast(t('errGeneric'));};
+    }
+    if(m.status==='both_confirmed')renderContact(div.querySelector('.contact-slot'),m);
+    const mkBtn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;mini.appendChild(b);};
+    if(!['rejected','cancelled','expired'].includes(m.status))
+      mkBtn(t('cancelMatch'),async()=>{if(!confirm(t('cancelMatchConfirm')))return;const rr=await api('act',{match_id:m.id,action:'cancel'});toast(rr.ok?t('stCancelled'):t('errGeneric'));loadBuddies();});
+    mkBtn(t('report'),()=>reportMatch(m));
+    mkBtn(t('block'),()=>blockMatch(m));
+    box.appendChild(div);
+  });
+}
+function renderContact(slot,m){
+  const c=m.contact||{};
+  const revealed=c&&(c.wechat||c.phone||c.email);
+  slot.innerHTML='<div class="contact-box"><strong>'+esc(t('contactTitle'))+'</strong>'
+    +'<p class="muted" style="margin:4px 0 10px">'+esc(t('contactSub'))+'</p>'
+    +(revealed?['wechat','phone','email'].filter(k=>c[k]).map(k=>'<div class="contact-line">'+esc(t(k==='wechat'?'cWechat':k==='phone'?'cPhone':'cEmail'))+'：<strong>'+esc(c[k])+'</strong></div>').join(''):'')
+    +'<label class="f"><span>'+esc(t('cWechat'))+'</span><input type="text" data-c="wechat"></label>'
+    +'<label class="f"><span>'+esc(t('cPhone'))+'</span><input type="tel" data-c="phone"></label>'
+    +'<label class="f"><span>'+esc(t('cEmail'))+'</span><input type="email" data-c="email"></label>'
+    +'<div class="row2"><button class="cta ghost small" type="button" data-a="save">'+esc(t('cSave'))+'</button>'
+    +'<button class="cta ghost small" type="button" data-a="consent" '+(m.my_consent?'disabled':'')+'>'+esc(m.my_consent?t('cWaitPartner'):t('cConsent'))+'</button></div>'
+    +(m.partner_consent&&!m.my_consent?'<p class="muted">'+esc(t('cPartnerReady'))+'</p>':'')
+    +'</div>';
+  try{const mine=JSON.parse(localStorage.getItem('hm-my-contact')||'{}');['wechat','phone','email'].forEach(k=>{const i=slot.querySelector('[data-c="'+k+'"]');if(i&&mine[k])i.value=mine[k];});}catch(e){}
+  slot.querySelector('[data-a="save"]').onclick=async()=>{
+    const payload={};['wechat','phone','email'].forEach(k=>payload[k]=slot.querySelector('[data-c="'+k+'"]').value.trim()||null);
+    const r=await api('contact_save',{contact:payload});
+    if(r.ok)try{localStorage.setItem('hm-my-contact',JSON.stringify(payload));}catch(e){}
+    toast(r.ok?t('cSaved'):t('errGeneric'));
+  };
+  slot.querySelector('[data-a="consent"]').onclick=async()=>{
+    const payload={};['wechat','phone','email'].forEach(k=>payload[k]=slot.querySelector('[data-c="'+k+'"]').value.trim()||null);
+    const sv=await api('contact_save',{contact:payload});
+    if(!sv.ok){toast(t('errGeneric'));return;}
+    try{localStorage.setItem('hm-my-contact',JSON.stringify(payload));}catch(e){}
+    const r=await api('contact_consent',{match_id:m.id});
+    toast(r.ok?t('cWaitPartner'):t('errGeneric'));if(r.ok)loadBuddies();
+  };
+}
+
+/* ===== 设置 ===== */
+$('editCardBtn').onclick=()=>{fillCardForm(state.card);show('card');};
+$('pauseBtn').onclick=async()=>{
+  const paused=state.card&&state.card.status==='paused';
+  const r=await api(paused?'resume':'pause',{});
+  if(r.ok){if(state.card)state.card.status=paused?'active':'paused';updateCardStateLine();toast(paused?t('resumed'):t('paused'));}
+  else toast(t('errGeneric'));
+};
+$('withdrawBtn').onclick=async()=>{
+  if(!confirm(t('withdrawConfirm')))return;
+  const r=await api('withdraw',{});
+  if(r.ok){if(state.card)state.card.status='withdrawn';updateCardStateLine();toast(t('withdrawn'));}
+  else toast(t('errGeneric'));
+};
+$('deleteCardBtn').onclick=async()=>{
+  if(!confirm(t('deleteConfirm')))return;
+  const r=await api('delete_card',{});
+  if(r.ok){state.card=null;updateCardStateLine();updateWaitingBanner();toast(t('deleted'));show('home');}
+  else toast(t('errGeneric'));
+};
+$('signOutBtn').onclick=async()=>{await signOut();state.card=null;show('home');};
+$('buddiesBack').onclick=()=>show('home');
+
+/* ===== 入口动作 / 登录门 ===== */
+let pendingAction=null;
+function requireLogin(action){
+  if(MOCK||state.session){action();return;}
+  pendingAction=action;show('login');toast(t('needLogin'));
+}
+$('openBtn').onclick=()=>requireLogin(async()=>{
+  if(state.config&&state.config.entry_visible===false){toast(t('closed'));return;}
+  if(!state.card)await refreshCard();
+  if(!state.card||state.card.status==='withdrawn'){fillCardForm(state.card);show('card');return;}
+  if(state.card.status==='paused'){
+    if(confirm(t('cardPaused')+' '+t('resume')+'?')){const r=await api('resume',{});if(r.ok)state.card.status='active';}
+    else return;
+  }
+  startOpening();
+});
+$('buddiesBtn').onclick=()=>requireLogin(()=>{show('buddies');updateCardStateLine();loadBuddies();});
+$('loginBack').onclick=()=>show('home');
+
+/* ===== 邀请分享 ===== */
+function inviteUrl(){
+  const base='https://rukik.com/heartmatch/ces2027/';
+  const uid=state.session&&state.session.user?state.session.user.id:'';
+  return uid?base+'?ref='+encodeURIComponent(uid.slice(0,8)):base;
+}
+$('inviteBtn').onclick=()=>{
+  $('invitePanel').classList.toggle('hidden');
+  $('inviteLink').value=inviteUrl();
+  $('invitePanel').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('copyInvite').onclick=async()=>{
+  try{await navigator.clipboard.writeText(inviteUrl());toast(t('copied'));}
+  catch(e){$('inviteLink').select();document.execCommand('copy');toast(t('copied'));}
+};
+$('shareNative').onclick=async()=>{
+  const data={title:document.title,text:t('shareText'),url:inviteUrl()};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else $('copyInvite').click();
+};
+$('shareWhats').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(t('shareText')+inviteUrl()),'_blank');
+
+/* ===== 粒子 ===== */
+(function particles(){
+  if(reduced)return;
+  const cv=$('particles'),ctx=cv.getContext('2d');let W,H,pts=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    pts=Array.from({length:Math.min(70,W/8)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.9+.5,s:Math.random()*.35+.08,h:Math.random()<.6?'255,143,191':'196,181,253',a:Math.random()*.55+.2}));}
+  size();addEventListener('resize',size);
+  (function tick(){ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba('+p.h+','+p.a+')';ctx.fill();});
+    requestAnimationFrame(tick);})();
+})();
+
+/* ===== 初始化 ===== */
+async function refreshCard(){
+  const r=await api('get_card',{});
+  if(r.ok){state.card=normCard(r);
+    if(!state.card&&r.prefill&&r.prefill.nickname&&!$('fNickname').value)$('fNickname').value=r.prefill.nickname;
+    if(r.waiting&&state.card)state.card.waiting_since=state.card.waiting_since||new Date().toISOString();
+    updateWaitingBanner();updateCardStateLine();
+    if(state.card&&state.card.waiting_since)startPolling();
+  }
+  return r;
+}
+async function loadConfig(){
+  const r=await api('config',{});
+  if(r.ok){state.config=normEvent(r);}
+  const closed=!state.config||state.config.entry_visible===false;
+  $('closedBanner').classList.toggle('hidden',!closed);
+  $('openBtn').disabled=closed;
+  applyConfigText();buildChips();
+}
+$('langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('hm-lang',lang);applyI18n();localizeAuth();};
+
+
+/* golf/auth.js 组件文案本地化（组件本身中文固定文案，此处按语言覆写可见标签） */
+function localizeAuth(){
+  const root=$('loginMount');if(!root)return;
+  const en=lang==='en';
+  const set=(sel,zh,enT)=>{const el=root.querySelector(sel);if(el)el.textContent=en?enT:zh;};
+  set('.rk-auth-title','登录 / 注册','Sign in / Register');
+  const hint=root.querySelector('.rk-auth-hint');
+  if(hint)hint.textContent=en?'Sign in with your RUKIK account (same as the app) to join HeartMatch.':'使用 RUKIK 账号登录（与 App 同一账号）即可参与心动盲盒。';
+  const tabs=root.querySelectorAll('[data-tab]');
+  const tabLabels=en?['Email','Phone','Password']:['邮箱','手机号','密码'];
+  tabs.forEach((b,i)=>{if(tabLabels[i])b.textContent=tabLabels[i];});
+  const btns={'sendEmail':['发送验证码','Send code'],'verifyEmail':['验证登录','Verify & sign in'],'sendSms':['发送验证码','Send code'],'verifySms':['验证登录','Verify & sign in'],'loginPw':['登录','Sign in']};
+  Object.keys(btns).forEach(k=>{const b=root.querySelector('[data-a="'+k+'"]');if(b)b.textContent=en?btns[k][1]:btns[k][0];});
+}
+
+renderGift($('homeGiftStage'),'home');
+applyI18n();
+mountLogin($('loginMount'),{onDone:s=>{state.session=s||getSessionSync();toast(t('loginOk'));refreshCard().then(()=>{show('home');if(pendingAction){const a=pendingAction;pendingAction=null;a();}});}});
+localizeAuth();
+initAuth(s=>{
+  const was=!!state.session;state.session=s;
+  if(s&&!was)refreshCard();
+});
+loadConfig().then(async()=>{
+  if(MOCK){
+    state.session={user:{id:'mock-user'}};
+    await refreshCard();
+    if(MOCK==='card'){show('card');}
+    else if(MOCK==='login'){show('login');}
+    else if(MOCK==='buddies'){show('buddies');loadBuddies();}
+    else if(MOCK==='opened'){renderGift($('ovGiftStage'),'ov');ovShow('ovOpening');$('ovGiftStage').querySelector('.gift-wrap').classList.add('opened');}
+    else if(MOCK==='opening'||MOCK==='result'||MOCK==='waiting'){startOpening();}
+    else if(MOCK==='invite'){$('inviteBtn').click();}
+  }else if(getSessionSync())refreshCard();
+});
+</script>
+</body>
+</html>

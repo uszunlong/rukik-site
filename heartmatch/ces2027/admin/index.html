@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>心动盲盒｜管理后台</title>
+<style>
+:root{--bg:#1b0b38;--card:#fff;--ink:#241239;--muted:#6b5b85;--pink:#e91e7f;--violet:#7e22ce;--line:#e6dcf2}
+*{box-sizing:border-box}body{margin:0;background:#f3eefb;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+header{background:linear-gradient(92deg,#2a0f4d,#4a0f3d);color:#fff;padding:16px 4%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header strong{font-size:21px;letter-spacing:1px}header span{color:#d8c8f2;font-size:13px}
+header button{background:none;border:1px solid #ff8fbf;color:#ffb9d4;padding:7px 16px;border-radius:8px;cursor:pointer}
+main{max-width:1080px;margin:22px auto 48px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px;border-left:4px solid var(--pink);padding-left:12px}
+.sub{color:var(--muted);margin:0 0 16px}.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;background:#fbf8ff}
+.stat b{display:block;font-size:30px;color:var(--violet)}.stat span{color:var(--muted);font-size:13px}
+.field{display:block;margin-bottom:13px}.field>span{display:block;font-weight:600;margin-bottom:5px;font-size:14px}
+.field input,.field select,.field textarea{width:100%;max-width:520px;border:1px solid #cdbce6;border-radius:8px;padding:10px 12px;font:inherit;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{border:1px solid var(--violet);background:#fff;color:var(--violet);padding:9px 20px;border-radius:9px;font-weight:700;cursor:pointer}
+.btn.primary{background:linear-gradient(92deg,var(--pink),var(--violet));color:#fff;border:0}
+.btn.small{padding:5px 13px;font-size:13px}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+#status{color:#8a5a00;font-size:14px;margin:10px 0;white-space:pre-wrap}#status.error{color:#c2185b}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#f7f2ff;white-space:nowrap}.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;border:1px solid var(--pink);color:var(--pink);white-space:nowrap}
+.switch{display:flex;align-items:center;gap:11px;font-weight:700}.switch input{width:22px;height:22px;accent-color:var(--pink)}
+/* golf/auth.js 登录组件（浅色适配） */
+.rk-auth-title{font-size:19px;font-weight:800}.rk-auth-hint{color:var(--muted);font-size:14px}
+.rk-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0;max-width:520px}
+.rk-tabs button{border:1px solid var(--line);background:#fbf8ff;border-radius:9px;padding:9px 0;cursor:pointer}
+.rk-tabs button.on{background:linear-gradient(92deg,var(--pink),var(--violet));color:#fff;font-weight:800;border:0}
+.rk-row{display:flex;gap:9px;margin:10px 0;max-width:520px}.rk-row input,.rk-row select{flex:1;min-width:0;border:1px solid #cdbce6;border-radius:9px;padding:10px 12px;font:inherit}
+.rk-row button{border:0;cursor:pointer;border-radius:9px;padding:10px 18px;font-weight:800;color:#fff;background:linear-gradient(92deg,var(--pink),var(--violet));white-space:nowrap}
+.rk-row button.plain{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.rk-msg{color:#c2185b;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<header><div><strong>RUKIK 心动盲盒</strong> <span>CES 2027 · 管理后台</span></div>
+<div class="row"><span id="whoami"></span><button type="button" id="signOut" class="hidden">退出登录</button></div></header>
+<main>
+<section class="card" id="loginCard"><h1>管理员登录</h1>
+<p class="sub">使用平台管理员账号登录（与 RUKIK 统一 UID），登录后校验管理员权限。</p>
+<div id="loginMount"></div></section>
+
+<section class="card hidden" id="noAccessCard"><h1>无权限</h1>
+<p class="sub">当前账号不是平台管理员，无法查看活动数据。</p></section>
+
+<div id="adminMain" class="hidden">
+<section class="card"><h2>真实统计</h2>
+<div class="stats" id="statsBox"><p class="sub">加载中…</p></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="refreshStats" type="button">刷新统计</button></div></section>
+
+<section class="card"><h2>活动配置</h2>
+<label class="switch"><input type="checkbox" id="cfgVisible"> 入口开启（entry_visible）——关闭时用户页显示「活动未开启，敬请期待」</label>
+<div class="grid2" style="margin-top:14px">
+<label class="field"><span>活动标题（中文）</span><input id="cfgTitleZh" type="text"></label>
+<label class="field"><span>活动标题（英文）</span><input id="cfgTitleEn" type="text"></label>
+<label class="field"><span>宣传语（中文）</span><input id="cfgSloganZh" type="text"></label>
+<label class="field"><span>宣传语（英文）</span><input id="cfgSloganEn" type="text"></label>
+<label class="field"><span>开放时间</span><input id="cfgOpens" type="datetime-local"></label>
+<label class="field"><span>结束时间</span><input id="cfgCloses" type="datetime-local"></label>
+<label class="field"><span>每日开启次数上限</span><input id="cfgDaily" type="number" min="1"></label>
+<label class="field"><span>确认有效期（小时）</span><input id="cfgTtl" type="number" min="1"></label>
+<label class="field"><span>重复匹配冷却（小时）</span><input id="cfgCooldown" type="number" min="0"></label>
+<label class="field"><span>封面图 URL</span><input id="cfgCover" type="text" placeholder="https://…"></label>
+</div>
+<label class="field"><span>可选观展时间（JSON 数组）</span><textarea id="cfgSlots" rows="3"></textarea></label>
+<label class="field"><span>可选观展区域（JSON 数组）</span><textarea id="cfgZones" rows="3"></textarea></label>
+<button class="btn primary" id="saveCfg" type="button">保存配置</button></section>
+
+<section class="card"><h2>举报处理</h2>
+<div class="row" style="margin-bottom:13px">
+<select id="reportFilter" aria-label="举报状态"><option value="">全部</option><option value="open">待处理</option><option value="reviewing">处理中</option><option value="actioned">已处理</option><option value="dismissed">已驳回</option></select>
+<button class="btn" id="refreshReports" type="button">刷新举报</button><span class="sub" id="reportCount" style="margin:0"></span></div>
+<div class="tablewrap"><table><thead><tr><th>时间</th><th>举报人</th><th>被举报人</th><th>原因</th><th>状态</th><th>处理</th></tr></thead>
+<tbody id="reportBody"></tbody></table></div></section>
+</div>
+<div role="status" id="status"></div>
+</main>
+<script type="module">
+import { initAuth, mountLogin, getAccessToken, getSessionSync, signOut } from '../../../golf/auth.js';
+/* 契约（PHASE0_PLAN）：EF heartmatch-api admin_* modes。
+ * 前端预期：admin_stats / admin_config(读) / admin_update_event(写) /
+ * admin_reports / admin_report_act；归一层容忍字段差异，联调以后端 REPORT 适配。 */
+const SUPABASE_URL='https://yzgzgtrqrmarfjftgbwt.supabase.co';
+const ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3pndHJxcm1hcmZqZnRnYnd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTkzNjksImV4cCI6MjEwNzg3NTM2OX0.SORkmMkYrorMPHdDBwgyG8bRIJRi7hhhLHKe5mvQCnc';
+const EF=SUPABASE_URL+'/functions/v1/heartmatch-api';
+const EVENT_SLUG='ces2027';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IS_LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const MOCK=IS_LOCAL&&new URLSearchParams(location.search).has('mock');
+function say(msg,isErr){const el=$('status');el.textContent=msg||'';el.className=isErr?'error':'';}
+
+async function api(mode,payload){
+  if(MOCK)return mockApi(mode,payload||{});
+  const tk=await getAccessToken().catch(()=>'');
+  try{
+    const res=await fetch(EF,{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON_KEY,'Authorization':'Bearer '+(tk||ANON_KEY)},body:JSON.stringify(Object.assign({mode:mode,event_slug:EVENT_SLUG},payload||{}))});
+    let data={};try{data=await res.json();}catch(e){}
+    if(!res.ok||data.ok===false||data.error)return{ok:false,status:res.status,error:(data&&(data.error||data.code))||('http_'+res.status),data:data};
+    return Object.assign({ok:true},data);
+  }catch(e){return{ok:false,error:'network'};}
+}
+function mockApi(mode){
+  return new Promise(res=>setTimeout(()=>{
+    if(mode==='admin_stats')return res({ok:true,stats:{cards:0,active_cards:0,waiting:0,matches:0,both_confirmed:0,pending_matches:0,open_reports:0}});
+    if(mode==='config')return res({ok:true,event:{entry_visible:false,title_zh:'CES 2027 心动盲盒',title_en:'CES 2027 HeartMatch',slogan_zh:'科技有无限可能，缘分也是。',slogan_en:'Technology holds infinite possibilities. So does fate.',daily_open_limit:5,confirm_ttl_hours:24,cooldown_hours:72,time_slots:[],zones:[]}});
+    if(mode==='admin_reports')return res({ok:true,reports:[]});
+    return res({ok:true});
+  },100));
+}
+
+const STAT_LABELS=[['cards','活动名片数'],['active_cards','参与中名片'],['matches','实际匹配次数'],['both_confirmed','双向确认次数'],['pending_matches','待确认配对'],['waiting','待匹配人数'],['open_reports','待处理举报']];
+async function loadStats(){
+  const r=await api('admin_stats',{});
+  if(!r.ok){handleAuthFail(r);$('statsBox').innerHTML='<p class="sub">统计加载失败：'+esc(r.error)+'</p>';return;}
+  const s=r.stats||r;
+  const items=STAT_LABELS.filter(([k])=>s[k]!==undefined);
+  $('statsBox').innerHTML=(items.length?items:STAT_LABELS.slice(0,6)).map(([k,label])=>'<div class="stat"><b>'+esc(s[k]!==undefined?s[k]:'—')+'</b><span>'+label+'</span></div>').join('');
+}
+function toLocalInput(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
+async function loadConfig(){
+  const r=await api('config',{});
+  if(!r.ok){say('活动配置加载失败：'+r.error,true);return;}
+  const e=r.event||r.config||r;
+  $('cfgVisible').checked=!!e.entry_visible;
+  $('cfgTitleZh').value=e.title_zh||'';$('cfgTitleEn').value=e.title_en||'';
+  $('cfgSloganZh').value=e.slogan_zh||e.slogan||'';$('cfgSloganEn').value=e.slogan_en||'';
+  $('cfgOpens').value=toLocalInput(e.opens_at);$('cfgCloses').value=toLocalInput(e.closes_at);
+  $('cfgDaily').value=e.daily_open_limit||'';$('cfgTtl').value=e.confirm_ttl_hours||'';
+  $('cfgCooldown').value=e.cooldown_hours!==undefined&&e.cooldown_hours!==null?e.cooldown_hours:'';
+  $('cfgCover').value=e.cover_url||'';
+  $('cfgSlots').value=JSON.stringify(e.time_slots||[],null,1);
+  $('cfgZones').value=JSON.stringify(e.zones||[],null,1);
+}
+$('saveCfg').onclick=async()=>{
+  let slots,zones;
+  try{slots=JSON.parse($('cfgSlots').value||'[]');zones=JSON.parse($('cfgZones').value||'[]');}
+  catch(e){say('观展时间/区域 JSON 格式不正确，未保存。',true);return;}
+  const event={entry_visible:$('cfgVisible').checked,title_zh:$('cfgTitleZh').value.trim(),title_en:$('cfgTitleEn').value.trim(),
+    slogan_zh:$('cfgSloganZh').value.trim(),slogan_en:$('cfgSloganEn').value.trim(),
+    opens_at:$('cfgOpens').value?new Date($('cfgOpens').value).toISOString():null,
+    closes_at:$('cfgCloses').value?new Date($('cfgCloses').value).toISOString():null,
+    daily_open_limit:parseInt($('cfgDaily').value,10)||null,confirm_ttl_hours:parseInt($('cfgTtl').value,10)||null,
+    cooldown_hours:parseInt($('cfgCooldown').value,10),cover_url:$('cfgCover').value.trim()||null,time_slots:slots,zones:zones};
+  if(isNaN(event.cooldown_hours))event.cooldown_hours=null;
+  $('saveCfg').disabled=true;
+  const r=await api('admin_event_update',event);
+  $('saveCfg').disabled=false;
+  say(r.ok?'配置已保存。':'保存失败：'+r.error,!r.ok);
+  if(r.ok)loadConfig();
+};
+async function loadReports(){
+  const r=await api('admin_reports',{});
+  const body=$('reportBody');
+  if(!r.ok){body.innerHTML='<tr><td colspan="6">举报加载失败：'+esc(r.error)+'</td></tr>';return;}
+  const filter=$('reportFilter').value;const list=(r.reports||[]).filter(x=>!filter||x.status===filter);
+  $('reportCount').textContent='共 '+list.length+' 条';
+  if(!list.length){body.innerHTML='<tr><td colspan="6" style="color:var(--muted)">暂无举报记录。</td></tr>';return;}
+  body.innerHTML='';
+  list.forEach(rep=>{
+    const tr=document.createElement('tr');
+    const st=rep.status||'open';
+    tr.innerHTML='<td>'+esc(rep.created_at?new Date(rep.created_at).toLocaleString():'')+'</td>'
+      +'<td>'+esc(rep.reporter_id||'')+'</td>'
+      +'<td>'+esc(rep.target_id||'')+'</td>'
+      +'<td>'+esc(rep.reason||'')+(rep.detail?'<br><span style="color:var(--muted)">'+esc(rep.detail)+'</span>':'')+'</td>'
+      +'<td><span class="badge">'+esc(st)+'</span></td><td></td>';
+    const cell=tr.lastElementChild;
+    if(st==='open'||st==='reviewing'){
+      [['actioned','已处理',false],['dismissed','驳回',false],['actioned','处理并停用被举报人',true]].forEach(([status,label,ban])=>{
+        const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=label;b.style.marginRight='7px';
+        b.onclick=async()=>{b.disabled=true;const rr=await api('admin_reports',{report_id:rep.id,status:status,ban_target:ban});
+          say(rr.ok?'举报已处理。':'处理失败：'+rr.error,!rr.ok);if(rr.ok){loadReports();loadStats();}else b.disabled=false;};
+        cell.appendChild(b);
+      });
+    }
+    body.appendChild(tr);
+  });
+}
+function handleAuthFail(r){
+  if(r.status===401||r.status===403||/admin|forbidden|unauthorized/i.test(r.error||'')){
+    $('adminMain').classList.add('hidden');$('noAccessCard').classList.remove('hidden');
+  }
+}
+function enterAdmin(session){
+  $('loginCard').classList.add('hidden');$('noAccessCard').classList.add('hidden');
+  $('adminMain').classList.remove('hidden');$('signOut').classList.remove('hidden');
+  $('whoami').textContent=session&&session.user?(session.user.email||'已登录'):'';
+  loadStats();loadConfig();loadReports();
+}
+$('refreshStats').onclick=loadStats;
+$('refreshReports').onclick=loadReports;
+$('reportFilter').onchange=loadReports;
+$('signOut').onclick=async()=>{await signOut();location.reload();};
+mountLogin($('loginMount'),{onDone:s=>enterAdmin(s||getSessionSync())});
+initAuth(s=>{if(s)enterAdmin(s);});
+if(MOCK)enterAdmin({user:{email:'mock-admin@localhost'}});
+</script>
+</body>
+</html>
