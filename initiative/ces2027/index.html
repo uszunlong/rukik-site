@@ -91,6 +91,10 @@ section{padding:40px 0 6px}
 .commit .zh{font-size:15.5px;line-height:1.8}
 .commit .en{font-size:14.5px;line-height:1.68;margin-top:6px;color:#5f6a7d}
 .linklike{background:none;border:none;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.individual-bar{display:block;width:100%;max-width:880px;margin:22px auto 0;padding:18px 22px;border:1.5px solid var(--gold);border-radius:12px;background:linear-gradient(160deg,#16305c,var(--navy) 70%);color:#fff;font:inherit;text-align:center;cursor:pointer;box-shadow:0 8px 22px rgba(10,26,51,.22)}
+.individual-bar:hover{filter:brightness(1.12)}
+.individual-bar .ib-zh{display:block;font-size:17px;font-weight:700;letter-spacing:2px;color:#f2dfae}
+.individual-bar .ib-en{display:block;font-size:13.5px;margin-top:3px;color:rgba(255,255,255,.85);letter-spacing:.4px}
 /* legal / footer */
 details.legal{background:linear-gradient(180deg,#fdf6df,#f6e8c6);border:1px solid var(--line);border-radius:10px;padding:18px 22px;max-width:880px;margin:0 auto}
 details.legal summary{cursor:pointer;font-weight:700;color:var(--navy)}
@@ -189,7 +193,7 @@ footer a{color:#7a5a22;font-weight:600}
       <div class="wz">让每一个企业 Logo，都代表一份责任承诺。</div>
       <div class="we">Every Logo Represents a Commitment to Responsibility.</div>
       <div class="wi">RUKIK AI 独立发起 / Independently initiated by RUKIK AI</div>
-      <p style="margin:10px 0 0"><button class="linklike" data-open="individual" style="color:var(--muted);font-size:14px">个人响应倡议 / Support as an Individual</button></p>
+      <button class="individual-bar" data-open="individual"><span class="ib-zh">个人响应倡议</span><span class="ib-en">Support as an Individual</span></button>
     </div>
   </section>
 
@@ -386,14 +390,27 @@ function renderWall(){
   grid.querySelectorAll("[data-slug]").forEach(a=>a.addEventListener("click",e=>{
     e.preventDefault();showParticipant(a.dataset.slug);}));
 }
+let wallSig="";
 async function loadData(){
   try{
     const d=await api({action:"list"});
-    participants=d.participants||[];
-    wallTotal=(d.counts?.companies||0)+(d.counts?.organizations||0);
-    renderWall();
-  }catch(e){ renderWall(); }
+    const next=d.participants||[];
+    const total=(d.counts?.companies||0)+(d.counts?.organizations||0);
+    const sig=total+"|"+next.map(p=>p.slug+":"+(p.logo_url||"")).join(",");
+    participants=next; wallTotal=total;
+    if(sig!==wallSig){ wallSig=sig; renderWall(); }
+  }catch(e){ if(!wallSig) renderWall(); }
 }
+/* 自动轮询：页面打开期间每 25 秒拉一次，有新 Logo 自动上墙并更新计数；
+   弹窗打开（正在填写）或页面在后台时跳过本轮，不打断填写、不整页刷新 */
+setInterval(()=>{
+  if(document.hidden) return;
+  if(document.querySelector(".modal.open")) return;
+  loadData();
+},25000);
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&!document.querySelector(".modal.open")) loadData();
+});
 
 /* Logo 识别与上传 */
 let logoFile=null, logoUrlChosen="";
