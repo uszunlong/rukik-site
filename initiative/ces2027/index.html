@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--navy:#0a1a33;--navy2:#10294f;--gold:#c39a4a;--gold2:#e3c68e;--ink:#16263f;--muted:#5b6b82;--line:#dde4ee;--bg:#f4f6fa}
+:root{--navy:#0a1a33;--navy2:#10294f;--gold:#c39a4a;--gold2:#e3c68e;--ink:#16263f;--muted:#5b6b82;--line:#e4d9c2;--bg:#f7f2e7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
 img{max-width:100%}button{font:inherit;cursor:pointer}
@@ -35,7 +35,7 @@ img{max-width:100%}button{font:inherit;cursor:pointer}
 .btn:hover{filter:brightness(1.07)}
 /* sections */
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-section{padding:52px 0 8px}
+section{padding:40px 0 6px}
 .sec-head{text-align:center;margin-bottom:30px}
 .sec-head .kicker{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:700}
 .sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0 4px;color:var(--navy)}
@@ -61,7 +61,7 @@ section{padding:52px 0 8px}
 .btn-navy{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .btn-line{background:#fff;color:#86632b}
 /* letter */
-.letter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(26px,5vw,56px);max-width:880px;margin:0 auto}
+.letter{background:linear-gradient(180deg,#fffdf7,#fdf8ec);border:1px solid var(--line);border-radius:14px;padding:clamp(26px,5vw,52px);max-width:880px;margin:0 auto;box-shadow:0 8px 28px rgba(150,116,52,.08)}
 .letter h3{text-align:center;font-size:26px;margin:0;color:var(--navy)}
 .letter .sub-en{text-align:center;color:var(--muted);font-size:17px;margin:4px 0 30px}
 .pair{margin:0 0 22px}
@@ -70,12 +70,15 @@ section{padding:52px 0 8px}
 .signoff{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;color:var(--muted);font-size:14.5px}
 /* commitments */
 .commits{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.commit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
-.commit .ic{width:46px;height:46px;border-radius:50%;background:var(--navy2);color:var(--gold2);display:grid;place-items:center;font-size:21px;margin-bottom:14px}
-.commit h3{margin:0 0 3px;font-size:18.5px;color:var(--navy);line-height:1.45}
-.commit .cen{color:#86632b;font-weight:600;font-size:14.5px;margin-bottom:12px}
+.commit{background:linear-gradient(155deg,#fdf9ee 0%,#f8eed6 58%,#f2e2bf 100%);border:1px solid #dec48f;border-radius:16px;padding:24px 26px;box-shadow:0 10px 26px rgba(150,116,52,.13),inset 0 1px 0 rgba(255,255,255,.75)}
+.commit-head{display:flex;align-items:center;gap:15px;padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid rgba(195,154,74,.38)}
+.commit .ic{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#1d3d6e,var(--navy) 72%);border:1.5px solid var(--gold);box-shadow:0 4px 12px rgba(10,26,51,.28),inset 0 0 0 3px rgba(227,198,142,.22);display:grid;place-items:center;color:var(--gold2)}
+.commit .ic svg{width:26px;height:26px}
+.commit-titles{min-width:0}
+.commit h3{margin:0 0 2px;font-size:18.5px;color:var(--navy);line-height:1.4}
+.commit .cen{color:#86632b;font-weight:600;font-size:14.5px;line-height:1.45}
 .commit .zh{font-size:15.5px;line-height:1.8}
-.commit .en{font-size:14.5px;line-height:1.68;margin-top:6px}
+.commit .en{font-size:14.5px;line-height:1.68;margin-top:6px;color:#5f6a7d}
 .linklike{background:none;border:none;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
 /* legal / footer */
 details.legal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;max-width:880px;margin:0 auto}
@@ -126,6 +129,9 @@ footer a{color:var(--gold2)}
 .poster-preview{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px}
 @media(max-width:760px){
   .commits{grid-template-columns:1fr}
+  .commit{padding:20px}
+  .commit .ic{width:46px;height:46px}.commit .ic svg{width:23px;height:23px}
+  .commit h3{font-size:17.5px}
   .cta .btn{flex:1 1 100%}
   .wall{grid-template-columns:repeat(3,1fr);gap:9px}
   .logo-card{padding:9px;border-radius:10px}
@@ -295,22 +301,22 @@ const LETTER=[
  {zh:"值此 CES 60 周年之际，我们向全球科技企业、参展机构、行业协会、媒体组织及社会公众发出以下六项行动倡议。",en:"On the occasion of the 60th anniversary of CES, we invite technology companies, exhibitors, industry associations, media organizations, and members of the public worldwide to embrace the following six commitments."},
 ];
 const COMMITMENTS=[
- {icon:"🛡",zh:"第一，拒绝以志愿服务名义规避商业用工责任",en:"Commitment 1: Prevent the Misuse of Volunteering",
+ {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.5V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.5z"/><path d="M9 11.5l2 2 4-4.5"/></svg>',zh:"第一，拒绝以志愿服务名义规避商业用工责任",en:"Commitment 1: Prevent the Misuse of Volunteering",
   zhBody:"对于展台接待、翻译、产品介绍、市场推广、媒体对接、摄影摄像等商业岗位，应根据实际工作性质依法建立相应的用工关系，不以“志愿者”等名义规避法定劳动报酬及其他用工义务。",
   enBody:"For commercial roles involving booth reception, interpretation, product demonstrations, marketing, media coordination, photography, and videography, employment arrangements should comply with applicable laws and reflect the actual nature of the work. The designation of “volunteer” must not be used to evade legally required compensation or other employment obligations."},
- {icon:"🔍",zh:"第二，建立公开透明的招聘机制",en:"Commitment 2: Ensure Transparent Recruitment",
+ {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',zh:"第二，建立公开透明的招聘机制",en:"Commitment 2: Ensure Transparent Recruitment",
   zhBody:"在招募工作人员时，明确告知实际用工主体、工作内容、工作时间、劳动报酬、支付方式及相关工作条件，保障劳动者的知情权和自主选择权。",
   enBody:"Clearly disclose the identity of the employer, job responsibilities, working hours, compensation, payment arrangements, and working conditions during recruitment, ensuring that workers can make informed and voluntary decisions."},
- {icon:"⚖",zh:"第三，依法支付劳动报酬",en:"Commitment 3: Provide Lawful and Fair Compensation",
+ {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M12 6H5m7 0h7"/><path d="M5 6l-2.2 5a3.4 3.4 0 0 0 4.4 0zM19 6l-2.2 5a3.4 3.4 0 0 0 4.4 0z"/></svg>',zh:"第三，依法支付劳动报酬",en:"Commitment 3: Provide Lawful and Fair Compensation",
   zhBody:"遵守用工所在地有关最低工资、加班报酬、休息时间及劳动保障的法律规定，不以展会门票、餐饮、证书、人脉资源或者职业发展机会取代依法应当支付的劳动报酬。",
   enBody:"Comply with applicable laws governing minimum wages, overtime compensation, rest periods, and labor protections. Exhibition passes, meals, certificates, networking opportunities, and career development experiences must not be used as substitutes for legally required wages."},
- {icon:"🎓",zh:"第四，保护青年及实习人员的合法权益",en:"Commitment 4: Protect Young Workers and Interns",
+ {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5L2.5 9.5 12 14l9.5-4.5z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M21.5 9.5V15"/></svg>',zh:"第四，保护青年及实习人员的合法权益",en:"Commitment 4: Protect Young Workers and Interns",
   zhBody:"确保实习项目具有真实的教育与学习价值，在实施无薪实习安排前进行必要的合规评估，依法核实工作授权，不利用青年及留学生对职业发展的期待，获取不合规的无偿商业劳动。",
   enBody:"Ensure that internships provide genuine educational and training benefits. Conduct appropriate legal compliance assessments before implementing unpaid internships, verify work authorization where required, and refrain from exploiting the career aspirations of young people and international students to obtain unlawful unpaid labor."},
- {icon:"🤝",zh:"第五，落实企业用工管理责任",en:"Commitment 5: Promote Responsible Employment Practices",
+ {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M3 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 15.2c2.4.2 4.3 1.9 4.9 4.8"/></svg>',zh:"第五，落实企业用工管理责任",en:"Commitment 5: Promote Responsible Employment Practices",
   zhBody:"加强对外包服务商、招聘中介及合作机构的用工合规审查，建立有效的劳动权益反馈与投诉机制，不因劳动者依法维护自身权益而实施报复或歧视。",
   enBody:"Strengthen employment compliance reviews of contractors, recruitment agencies, and business partners. Establish effective grievance and reporting mechanisms, and prohibit retaliation or discrimination against workers for exercising their lawful rights."},
- {icon:"💡",zh:"第六，推动负责任的科技创新",en:"Commitment 6: Advance Responsible Technological Innovation",
+ {icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.1-1 2.1h-5c0-1-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>',zh:"第六，推动负责任的科技创新",en:"Commitment 6: Advance Responsible Technological Innovation",
   zhBody:"倡导企业通过技术创新、管理效率、产品质量和服务能力提升市场竞争力，而不是通过不当压缩劳动报酬获取竞争优势，让科技进步的成果惠及更多劳动者。",
   enBody:"Encourage businesses to strengthen their competitiveness through innovation, operational efficiency, product quality, and service excellence, rather than through improper reductions in labor compensation. Ensure that the benefits of technological progress are shared more broadly with workers."},
 ];
@@ -324,7 +330,7 @@ const pair=p=>`<div class="pair"><div class="zh">${esc(p.zh)}</div><div class="e
 document.getElementById("letter-box").innerHTML=
  `<h3>CES 2027 全球倡议</h3><div class="sub-en">CES 2027 Global Initiative</div>`+LETTER.map(pair).join("");
 document.getElementById("commit-grid").innerHTML=COMMITMENTS.map(c=>
- `<article class="commit"><div class="ic">${c.icon}</div><h3>${esc(c.zh)}</h3><div class="cen">${esc(c.en)}</div>
+ `<article class="commit"><div class="commit-head"><div class="ic">${c.icon}</div><div class="commit-titles"><h3>${esc(c.zh)}</h3><div class="cen">${esc(c.en)}</div></div></div>
   <div class="zh">${esc(c.zhBody)}</div><div class="en">${esc(c.enBody)}</div></article>`).join("");
 document.getElementById("closing-box").innerHTML=CLOSING.map(pair).join("")+
  `<div class="signoff">发起单位 / Initiated by：RUKIK AI<br>发起日期 / Launch Date：2026 年 12 月 26 日 / December 26, 2026</div>`;
