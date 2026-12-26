@@ -63,6 +63,14 @@ section{padding:40px 0 6px}
 .upload-tile .plus{color:var(--gold);font-size:34px;line-height:1;font-weight:300}
 .upload-tile .ut-zh{font-weight:700;color:var(--navy);font-size:16px}
 .upload-tile .ut-en{color:var(--muted);font-size:13px}
+.people-wall{max-width:980px;margin:30px auto 0}
+.people-wall h3{text-align:center;margin:0;color:var(--navy);font-size:21px}
+.people-wall .pw-en{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 16px}
+.people-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.person-card{background:linear-gradient(160deg,#fdf6e0,#f6e8c6);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.person-card img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;background:#fffdf4}
+.person-card .pn{font-size:13px;font-weight:600;color:var(--navy);margin-top:7px;word-break:break-word;line-height:1.35}
+@media(max-width:640px){.people-grid{grid-template-columns:repeat(3,1fr)}}
 .wall-count{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
 .wall-slogan{text-align:center;margin:34px 0 0}
 .wall-slogan .wz{font-size:19px;font-weight:700;color:var(--navy)}
@@ -194,6 +202,10 @@ footer a{color:#7a5a22;font-weight:600}
       <div class="we">Every Logo Represents a Commitment to Responsibility.</div>
       <div class="wi">RUKIK AI 独立发起 / Independently initiated by RUKIK AI</div>
       <button class="individual-bar" data-open="individual"><span class="ib-zh">个人响应倡议</span><span class="ib-en">Support as an Individual</span></button>
+      <div class="people-wall" id="people-wall" hidden>
+        <h3>个人响应墙</h3><div class="pw-en">Individual Supporters</div>
+        <div class="people-grid" id="people-grid"></div>
+      </div>
     </div>
   </section>
 
@@ -274,8 +286,17 @@ footer a{color:#7a5a22;font-weight:600}
         <label><input type="radio" name="kindsel" value="company"> 企业/机构<small>Company / Organization</small></label>
         <label><input type="radio" name="kindsel" value="individual" checked> 个人<small>Individual</small></label>
       </div>
-      <label class="field"><span>昵称或姓名 <small>/ Name or Nickname *</small></span>
+      <label class="field"><span>姓名 <small>/ Name *</small></span>
         <input type="text" name="name" required maxlength="80"></label>
+      <label class="field"><span>邮箱 <small>/ Email *</small></span>
+        <input type="email" name="email" required maxlength="160"></label>
+      <label class="field"><span>微信（选填） <small>/ WeChat (optional)</small></span>
+        <input type="text" name="wechat" maxlength="80"></label>
+      <label class="field"><span>个人照片 <small>/ Personal Photo *</small></span>
+        <span class="logo-drop" id="photo-drop" style="display:block;text-align:center;border-radius:10px">
+          <span id="photo-preview"><span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传个人照片<br>Click to upload your photo</span></span>
+        </span>
+        <input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp" hidden></label>
       <label class="field"><span>所在国家或地区 <small>/ Country or Region *</small></span>
         <select name="country" class="country-select" required></select></label>
       <label class="field"><span>职业（选填） <small>/ Occupation (optional)</small></span>
@@ -389,6 +410,12 @@ function renderWall(){
     document.getElementById("logo-file").click();});
   grid.querySelectorAll("[data-slug]").forEach(a=>a.addEventListener("click",e=>{
     e.preventDefault();showParticipant(a.dataset.slug);}));
+  const people=participants.filter(p=>p.kind==="individual"&&p.logo_url);
+  const pw=document.getElementById("people-wall");
+  pw.hidden=people.length===0;
+  document.getElementById("people-grid").innerHTML=people.map(p=>`
+    <div class="person-card"><img src="${esc(p.logo_url)}" alt="${esc(p.name||"Supporter")}" loading="lazy">
+    <div class="pn">${esc(p.name||"")}</div></div>`).join("");
 }
 let wallSig="";
 async function loadData(){
@@ -526,16 +553,37 @@ document.getElementById("form-company").addEventListener("submit",async e=>{
   btn.disabled=false;
 });
 
+/* 个人照片 */
+let photoFile=null;
+document.getElementById("photo-drop").addEventListener("click",()=>document.getElementById("photo-file").click());
+document.getElementById("photo-file").addEventListener("change",e=>{
+  const f=e.target.files[0]||null; if(!f) return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert("请上传 PNG、JPG 或 WebP 格式的照片 / Please upload a PNG, JPG or WebP photo");return;}
+  photoFile=f;
+  document.getElementById("photo-preview").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Photo" style="max-height:180px;max-width:100%;object-fit:contain;border-radius:8px">`;
+});
 /* 个人提交 */
 document.getElementById("form-individual").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target, btn=document.getElementById("individual-submit"), st=document.getElementById("individual-status");
+  if(!f.name.value.trim()){st.className="status error";st.textContent="请填写姓名（必填）/ Name is required";return;}
+  if(!f.email.value.trim()){st.className="status error";st.textContent="请填写邮箱（必填）/ Email is required";return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){st.className="status error";st.textContent="邮箱格式不正确 / Invalid email address";return;}
+  if(!photoFile){st.className="status error";st.textContent="请上传个人照片（必填）/ Personal photo is required";return;}
   btn.disabled=true; st.className="status"; st.textContent="提交中… / Submitting…";
   try{
+    const ext=(photoFile.name.split(".").pop()||"jpg").toLowerCase();
     const d=await api({action:"submit",kind:"individual",name:f.name.value.trim(),
+      email:f.email.value.trim(),wechat:f.wechat.value.trim(),logo_ext:ext,
       country:f.country.value,occupation:f.occupation.value.trim(),
       is_public:f.is_public.checked,
       idempotency_key:(crypto.randomUUID?crypto.randomUUID():"k"+Date.now()+Math.random().toString(16).slice(2))});
+    if(d.upload_url){
+      const up=await fetch(d.upload_url,{method:"PUT",headers:{"Content-Type":photoFile.type||"image/jpeg","x-upsert":"true"},body:photoFile});
+      if(!up.ok) throw new Error("照片上传失败，请重试 / Photo upload failed, please retry");
+      const c=await api({action:"confirm_logo",slug:d.participant.slug,manage_token:d.manage_token});
+      d.participant=c.participant;
+    }
     f.hidden=true;
     const box=document.getElementById("individual-success");
     box.hidden=false; box.innerHTML=successHTML(d.participant,d.status,d.manage_token);

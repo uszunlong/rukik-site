@@ -112,7 +112,7 @@ function render(){
     <td>${r.logo_url?`<img src="${esc(r.logo_url)}" alt="">`:"<small>无</small>"}</td>
     <td><b>${esc(r.name)}</b>${r.is_test?' <span class="tag rejected">测试</span>':""}<br><small>${r.kind==="individual"?"个人 Individual":r.kind==="organization"?"机构 Organization":"企业/机构 Company/Organization"} · ${esc(r.slug)}</small></td>
     <td>${esc(r.country)}</td>
-    <td><small>${r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:"<i>未填邮箱</i>"}<br>${esc(r.website)}<br>${esc(r.representative)}${r.occupation?"<br>职业："+esc(r.occupation):""}</small></td>
+    <td><small>${r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:"<i>未填邮箱</i>"}<br>${esc(r.website)}<br>${esc(r.representative)}${r.wechat?"<br>微信："+esc(r.wechat):""}${r.occupation?"<br>职业："+esc(r.occupation):""}</small></td>
     <td><small>${r.is_public?"公开":"不公开"}</small></td>
     <td><span class="tag ${esc(r.status)}">${esc(r.status)}</span></td>
     <td><small>${new Date(r.created_at).toLocaleString()}</small></td>
@@ -130,7 +130,7 @@ function render(){
 }
 $('filter').onchange=render;
 $('export-csv').onclick=()=>{
-  const cols=[["slug","专属页ID"],["kind","类型"],["name","名称"],["email","联系邮箱"],["country","国家地区"],["website","官网"],["representative","授权代表"],["occupation","职业"],["is_public","公开意愿"],["status","状态"],["logo_url","Logo链接"],["created_at","提交时间"],["approved_at","公开时间"],["source","来源"],["is_test","测试"]];
+  const cols=[["slug","专属页ID"],["kind","类型"],["name","名称"],["email","联系邮箱"],["wechat","微信"],["country","国家地区"],["website","官网"],["representative","授权代表"],["occupation","职业"],["is_public","公开意愿"],["status","状态"],["logo_url","Logo/照片链接"],["created_at","提交时间"],["approved_at","公开时间"],["source","来源"],["is_test","测试"]];
   const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   const csv="\ufeff"+cols.map(c=>q(c[1])).join(",")+"\n"+rows.map(r=>cols.map(c=>q(r[c[0]])).join(",")).join("\n");
   const a=document.createElement("a");
