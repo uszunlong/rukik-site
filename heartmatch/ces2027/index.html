@@ -335,7 +335,7 @@ successSub:'你们都点了「心动」，微信号已互显。加个微信，�
 foot1:'RUKIK 心动盲盒 · 仅限 18 岁以上参与者',foot2:'请在公共场所见面，保护好个人隐私。',privacy:'隐私政策',
 needLogin:'登录后即可参与（与 RUKIK App 同一账号）',loginOk:'登录成功',
 errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errWant:'请选择希望认识的对象',errSlots:'请至少选择一个可一起见面的时间',errAdult:'请确认已年满 18 周岁',errWechat:'请填写微信号（双向心动后才会展示给对方）',errWechatRequired:'开盒前请先补填微信号，双向心动后才会展示给对方。',
-errSave:'保存失败，请检查网络后重试',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
+errSave:'保存失败，请稍后再试',errNetwork:'网络连接失败，请检查网络后重试',errAgeRange:'期望年龄范围不对：下限和上限需在 18–120 之间，且下限不能大于上限',errSession:'登录已过期，请重新登录后再保存',errRate:'操作太频繁，请稍等一分钟再试',errPhotoPath:'照片状态异常，请重新选择照片后再保存',errIntent:'意向选择有误，请重新选择后再保存',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
 waitingBanner:'你正在等待缘分中。关闭网页后无法保证及时收到匹配通知，建议保持页面打开或用 RUKIK App 接收通知。',waitingCancelled:'已取消等待',
 heartSent:'已心动，等待对方确认。关闭网页后无法保证及时收到通知，建议保持页面打开或用 App 接收。',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
 reportPrompt:'请简单说明举报原因：',blockConfirm:'拉黑后你们不会再相互匹配，确定吗？',
@@ -369,7 +369,7 @@ successSub:'You both tapped “Heart” — your WeChat IDs are now revealed to 
 foot1:'RUKIK HeartMatch · Participants must be 18+',foot2:'Meet in public places and protect your privacy.',privacy:'Privacy Policy',
 needLogin:'Sign in to join (same account as the RUKIK app)',loginOk:'Signed in',
 errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errWant:'Please select who you want to meet',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',errWechat:'Please enter your WeChat ID (revealed only after a mutual Heart)',errWechatRequired:'Please add your WeChat ID before opening — it is revealed only after a mutual Heart.',
-errSave:'Save failed. Check your connection and retry.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
+errSave:'Save failed. Please try again shortly.',errNetwork:'Network connection failed. Check your connection and retry.',errAgeRange:'Preferred age range looks off: both values must be 18–120, and “from” cannot be greater than “to”.',errSession:'Your session expired. Please sign in again, then save.',errRate:'Too many tries — please wait a minute and retry.',errPhotoPath:'Photo state looks off. Please re-pick your photo, then save.',errIntent:'Your intent selections look off. Please re-pick them, then save.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
 waitingBanner:'You are waiting for fate. After closing this page we cannot guarantee timely notifications — keep it open or use the RUKIK app.',waitingCancelled:'Waiting cancelled',
 heartSent:'Heart sent — waiting for their confirmation. After closing this page notifications may be delayed; keep it open or use the app.',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
 reportPrompt:'Briefly describe the reason:',blockConfirm:'After blocking, you will never be matched again. Continue?',
@@ -431,6 +431,16 @@ async function api(mode,payload){
     return Object.assign({ok:true},data);
   }catch(e){return {ok:false,error:'network'};}
   finally{clearTimeout(killer);}
+}
+/* 服务端错误码 -> 具体文案（校验失败与网络失败分开，不许用检查网络掩盖） */
+function errText(r){
+  const code=(r&&r.error)||'';
+  const map={bad_age_range:'errAgeRange',adult_required:'errAdult',nickname_required:'errNickname',
+    bad_gender:'errGender',bad_photo_path:'errPhotoPath',wechat_required:'errWechat',
+    bad_intent:'errIntent',unauthorized:'errSession',rate_limited:'errRate',network:'errNetwork'};
+  if(map[code])return t(map[code]);
+  const m=r&&r.data&&(lang==='zh'?(r.data.message_zh||r.data.message):(r.data.message_en||r.data.message));
+  return m||t('errSave');
 }
 /* 响应归一 */
 const normEvent=d=>{const e=(d&&(d.event||d.config))||d||{};return e;};
@@ -551,7 +561,7 @@ async function uploadPhoto(){
   const r=await api('photo_upload_url',{ext:ext});
   const url=r.upload_url||(r.data&&r.data.upload_url);
   if(r.ok&&url){
-    try{const put=await fetch(url,{method:'PUT',headers:{'Content-Type':pendingPhotoFile.type||'image/jpeg'},body:pendingPhotoFile});
+    try{const pc=new AbortController();const pk=setTimeout(()=>pc.abort(),20000);const put=await fetch(url,{method:'PUT',signal:pc.signal,headers:{'Content-Type':pendingPhotoFile.type||'image/jpeg'},body:pendingPhotoFile});clearTimeout(pk);
       if(put.ok){state.photoPath=r.photo_path||r.path||state.photoPath;pendingPhotoFile=null;return true;}}catch(e){}
   }
   toast(t('photoFail'));return false;
@@ -564,6 +574,9 @@ $('saveCardBtn').onclick=async()=>{
   if(!state.sel.gender){err.textContent=t('errGender');return;}
   if(!state.sel.want){err.textContent=t('errWant');return;}
   if(!state.sel.slots.size){err.textContent=t('errSlots');return;}
+  const ageMinV=parseInt($('fAgeMin').value,10),ageMaxV=parseInt($('fAgeMax').value,10);
+  if(($('fAgeMin').value.trim()&&(!(ageMinV>=18&&ageMinV<=120)))||($('fAgeMax').value.trim()&&(!(ageMaxV>=18&&ageMaxV<=120)))||(ageMinV&&ageMaxV&&ageMinV>ageMaxV)){
+    err.textContent=t('errAgeRange');$('fAgeMin').focus();err.scrollIntoView({behavior:'smooth',block:'center'});return;}
   const wechatId=$('fWechat').value.trim();
   if(!wechatId){err.textContent=t('errWechat');$('fWechat').focus();return;}
   if(!$('fAdult').checked){err.textContent=t('errAdult');return;}
@@ -577,7 +590,7 @@ $('saveCardBtn').onclick=async()=>{
     slots:[...state.sel.slots],zones:[...state.sel.zones],photo_path:state.photoPath,adult_confirmed:true};
   const r=await api('save_card',{card:card});
   btn.disabled=false;btn.textContent=t('saveCard');
-  if(!r.ok){err.textContent=r.error==='wechat_required'?t('errWechat'):((r.data&&(r.data.message_zh||r.data.message))||t('errSave'));return;}
+  if(!r.ok){err.textContent=errText(r);err.scrollIntoView({behavior:'smooth',block:'center'});return;}
   state.card=normCard(r)||Object.assign(card,{status:'active'});
   show('home');startOpening();
 };
