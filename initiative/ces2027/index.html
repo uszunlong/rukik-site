@@ -42,15 +42,21 @@ section{padding:52px 0 8px}
 .sec-head .en{font-size:clamp(15px,2vw,18px)}
 .sec-head .rule{width:64px;height:3px;background:var(--gold);margin:16px auto 0;border-radius:2px}
 /* logo wall */
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
-.logo-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 14px 14px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:150px;justify-content:center}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:980px;margin:0 auto}
+.logo-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;overflow:hidden}
 .logo-card:hover{border-color:var(--gold);box-shadow:0 6px 20px rgba(16,41,79,.10)}
-.logo-box{height:64px;display:flex;align-items:center;justify-content:center;width:100%}
-.logo-box img{max-height:64px;max-width:140px;object-fit:contain}
-.logo-fallback{font:700 19px Georgia,serif;color:var(--navy2);letter-spacing:.5px;word-break:break-word}
-.logo-card .nm{font-weight:600;font-size:14px;line-height:1.4}
-.logo-card .ct{color:var(--muted);font-size:12px}
-.wall-empty{text-align:center;color:var(--muted);margin:8px 0 0}
+.logo-card img{max-height:100%;max-width:100%;object-fit:contain}
+.logo-fallback{font:700 17px Georgia,serif;color:var(--navy2);letter-spacing:.5px;word-break:break-word}
+.upload-tile{border:1.5px solid var(--gold);background:#fdfaf3;flex-direction:column;gap:6px;cursor:pointer;font:inherit;width:100%}
+.upload-tile:hover{background:#faf3e3}
+.upload-tile .plus{color:var(--gold);font-size:34px;line-height:1;font-weight:300}
+.upload-tile .ut-zh{font-weight:700;color:var(--navy);font-size:16px}
+.upload-tile .ut-en{color:var(--muted);font-size:13px}
+.wall-count{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+.wall-slogan{text-align:center;margin:34px 0 0}
+.wall-slogan .wz{font-size:19px;font-weight:700;color:var(--navy)}
+.wall-slogan .we{color:var(--muted);font-size:15px;margin-top:4px}
+.wall-slogan .wi{color:var(--muted);font-size:13.5px;margin-top:14px;letter-spacing:1px}
 .center{text-align:center;margin-top:24px}
 .btn-navy{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .btn-line{background:#fff;color:#86632b}
@@ -121,7 +127,9 @@ footer a{color:var(--gold2)}
 @media(max-width:760px){
   .commits{grid-template-columns:1fr}
   .cta .btn{flex:1 1 100%}
-  .wall{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .wall{grid-template-columns:repeat(3,1fr);gap:9px}
+  .logo-card{padding:9px;border-radius:10px}
+  .upload-tile .ut-zh{font-size:14px}.upload-tile .ut-en{font-size:11.5px}.upload-tile .plus{font-size:28px}
 }
 </style>
 </head>
@@ -153,17 +161,18 @@ footer a{color:var(--gold2)}
 
   <!-- Logo 墙 -->
   <section id="wall">
-    <div class="sec-head">
-      <h2>全球联合倡议企业</h2>
-      <div class="en">Global Participating Companies</div>
-      <div class="rule"></div>
+    <div class="sec-head" style="margin-bottom:22px">
+      <div class="kicker">CES 2027</div>
+      <h2>全球联合倡议墙</h2>
+      <div class="en">Global Wall of Commitment</div>
+      <p class="wall-count" id="wall-count"></p>
     </div>
     <div class="wall" id="wall-grid"></div>
-    <p class="wall-empty" id="wall-empty" hidden>第一批响应企业正在加入 / The first participating companies are joining now.</p>
-    <div class="center"><button class="btn btn-line" id="wall-more" hidden>加载更多<small>Load More</small></button></div>
-    <div class="center" style="margin-top:30px">
-      <button class="btn btn-navy" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button>
-      <p style="margin:14px 0 0"><button class="linklike" data-open="individual" style="color:var(--muted)">个人响应倡议 / Support as an Individual</button></p>
+    <div class="wall-slogan">
+      <div class="wz">让每一个企业 Logo，都代表一份责任承诺。</div>
+      <div class="we">Every Logo Represents a Commitment to Responsibility.</div>
+      <div class="wi">RUKIK AI 独立发起 / Independently initiated by RUKIK AI</div>
+      <p style="margin:10px 0 0"><button class="linklike" data-open="individual" style="color:var(--muted);font-size:14px">个人响应倡议 / Support as an Individual</button></p>
     </div>
   </section>
 
@@ -193,10 +202,10 @@ footer a{color:var(--gold2)}
 <div class="modal" id="modal-company" role="dialog" aria-modal="true">
   <div class="sheet">
     <button class="x" data-close aria-label="关闭 Close">×</button>
-    <h3>上传企业 Logo 响应倡议</h3>
-    <div class="sen">Upload Your Logo to Join</div>
+    <h3>上传 Logo，加入全球联合倡议墙</h3>
+    <div class="sen">Upload Your Logo to Join the Global Wall of Commitment</div>
     <form id="form-company">
-      <div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">第一步：上传企业 Logo <small style="color:var(--muted);font-weight:500">/ Step 1: Upload Your Company Logo *</small></span>
+      <div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">企业 Logo <small style="color:var(--muted);font-weight:500">/ Company Logo *</small></span>
         <label class="logo-pick logo-drop" id="logo-drop">
           <div id="logo-preview"><span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传，或将 Logo 图片拖到这里<br>Click to upload, or drag your logo here</span></div>
           <div class="logo-cands" id="logo-cands"></div>
@@ -204,10 +213,10 @@ footer a{color:var(--gold2)}
         </label>
         <p class="mini" style="margin:8px 0 0">Logo 将按原样公开展示，不会被重新绘制或修改 / Your logo is displayed as provided, never redrawn or altered</p>
       </div>
-      <label class="field"><span>企业或机构名称 <small>/ Company or Organization Name *</small></span>
-        <input type="text" name="name" required maxlength="120"></label>
-      <label class="field"><span>联系邮箱 <small>/ Email Address *</small></span>
-        <input type="email" name="email" required maxlength="160"></label>
+      <label class="field"><span>企业或机构名称（选填） <small>/ Company or Organization Name (optional)</small></span>
+        <input type="text" name="name" maxlength="120"></label>
+      <label class="field"><span>联系邮箱（选填） <small>/ Email Address (optional)</small></span>
+        <input type="email" name="email" maxlength="160"></label>
       <div class="kindrow">
         <label><input type="radio" name="kind" value="company" checked> 企业<small>Company</small></label>
         <label><input type="radio" name="kind" value="organization"> 机构<small>Organization</small></label>
@@ -223,10 +232,10 @@ footer a{color:var(--gold2)}
           <input type="text" name="representative" maxlength="120"></label>
       </details>
       <label class="auth"><input type="checkbox" id="auth-check" required>
-        <span>本人确认已获得代表该企业或机构响应本倡议的授权，同意上述六项行动承诺，并授权平台公开展示本企业或机构的名称及 Logo。
-        <span class="en" style="display:block">I confirm that I am authorized to represent this company or organization in joining this initiative, endorse the six commitments above, and authorize the public display of its name and logo on the initiative platform.</span></span></label>
+        <span>本人确认已获得代表该企业或机构响应本倡议的授权，同意上述六项行动承诺，并授权平台公开展示本企业或机构的 Logo（及所填写的名称）。
+        <span class="en" style="display:block">I confirm that I am authorized to represent this company or organization in joining this initiative, endorse the six commitments above, and authorize the public display of its logo (and the name provided) on the initiative platform.</span></span></label>
       <button class="submit" type="submit" id="company-submit">确认响应倡议<small>Confirm Participation</small></button>
-      <p class="mini" style="margin-top:12px">提交后 Logo 立即进入公开联合倡议墙，转发倡议时所有人都能看到。<br>Your logo appears on the public wall immediately after submitting.</p>
+      <p class="mini" style="margin-top:12px">提交后 Logo 立即出现在全球联合倡议墙上，转发倡议时所有人都能看到。<br>Your logo appears on the Global Wall of Commitment immediately after submitting.</p>
       <div class="status" id="company-status"></div>
     </form>
     <div id="company-success" hidden></div>
@@ -333,17 +342,20 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals();}));
 
 /* Logo 墙与数据 */
-let participants=[],wallShown=24;
+let participants=[],wallTotal=0;
 function renderWall(){
-  const list=participants.filter(p=>p.kind!=="individual"||p.logo_url);
+  const list=participants.filter(p=>p.kind!=="individual"&&p.logo_url);
   const grid=document.getElementById("wall-grid");
-  grid.innerHTML=list.slice(0,wallShown).map(p=>`
-    <a class="logo-card" href="?p=${encodeURIComponent(p.slug)}" data-slug="${esc(p.slug)}">
-      <div class="logo-box">${p.logo_url?`<img src="${esc(p.logo_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<span class=logo-fallback>${esc(p.name)}</span>'">`:`<span class="logo-fallback">${esc(p.name)}</span>`}</div>
-      <div class="nm">${esc(p.name)}</div><div class="ct">${esc(p.country)}</div>
+  grid.innerHTML=`<button type="button" class="logo-card upload-tile" id="upload-tile" aria-label="上传 Logo Upload Logo">
+      <span class="plus">＋</span><span class="ut-zh">上传 Logo</span><span class="ut-en">Upload Logo</span>
+    </button>`+list.map(p=>`
+    <a class="logo-card" href="?p=${encodeURIComponent(p.slug)}" data-slug="${esc(p.slug)}" title="${esc(p.name)}">
+      <img src="${esc(p.logo_url)}" alt="${esc(p.name||"Company Logo")}" loading="lazy" onerror="this.outerHTML='<span class=logo-fallback>${esc(p.name||"Logo")}</span>'">
     </a>`).join("");
-  document.getElementById("wall-empty").hidden=list.length>0;
-  document.getElementById("wall-more").hidden=list.length<=wallShown;
+  document.getElementById("wall-count").textContent=
+    `已有 ${wallTotal} 家企业机构响应 / ${wallTotal} ${wallTotal===1?"company or organization has":"companies and organizations have"} joined`;
+  document.getElementById("upload-tile").addEventListener("click",()=>{
+    document.getElementById("logo-file").click();});
   grid.querySelectorAll("[data-slug]").forEach(a=>a.addEventListener("click",e=>{
     e.preventDefault();showParticipant(a.dataset.slug);}));
 }
@@ -351,12 +363,10 @@ async function loadData(){
   try{
     const d=await api({action:"list"});
     participants=d.participants||[];
+    wallTotal=(d.counts?.companies||0)+(d.counts?.organizations||0);
     renderWall();
-  }catch(e){
-    document.getElementById("wall-empty").hidden=false;
-  }
+  }catch(e){ renderWall(); }
 }
-document.getElementById("wall-more").addEventListener("click",()=>{wallShown+=24;renderWall();});
 
 /* Logo 识别与上传 */
 let logoFile=null, logoUrlChosen="";
@@ -370,7 +380,7 @@ function acceptLogoFile(file){
   if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){alert("请上传 PNG、JPG、WebP 或 SVG 格式的 Logo / Please upload a PNG, JPG, WebP or SVG logo");return;}
   logoFile=file; logoUrlChosen=""; setLogoPreview(URL.createObjectURL(logoFile));
 }
-document.getElementById("logo-file").addEventListener("change",e=>acceptLogoFile(e.target.files[0]||null));
+document.getElementById("logo-file").addEventListener("change",e=>{const f=e.target.files[0]||null;if(f){acceptLogoFile(f);openModal("modal-company");}});
 const logoDrop=document.getElementById("logo-drop");
 ["dragenter","dragover"].forEach(ev=>logoDrop.addEventListener(ev,e=>{e.preventDefault();logoDrop.classList.add("drag");}));
 ["dragleave","drop"].forEach(ev=>logoDrop.addEventListener(ev,e=>{e.preventDefault();logoDrop.classList.remove("drag");}));
@@ -399,7 +409,7 @@ function successHTML(p,status,manageToken){
     <h3>${pending?"响应已提交，正在核验":"响应成功，感谢共同站出来"}</h3>
     <div class="sen">${pending?"Submitted — verification in progress. Your logo joins the public wall once verified.":"Thank you for standing together. Your logo is now on the public wall."}</div>
     ${p.logo_url?`<img src="${esc(p.logo_url)}" alt="${esc(p.name)}" style="max-height:84px;max-width:240px;object-fit:contain">`:""}
-    <div style="font-weight:700;font-size:19px;margin-top:8px">${esc(p.name)}</div>
+    ${p.name?`<div style="font-weight:700;font-size:19px;margin-top:8px">${esc(p.name)}</div>`:""}
     <div class="mini">${esc(p.country)}</div>
   </div>
   <div class="success-acts">
@@ -501,7 +511,7 @@ async function showParticipant(slug,manageToken){
       <div class="mini" style="letter-spacing:3px;color:var(--gold);font-weight:700">CES 2027 GLOBAL INITIATIVE</div>
       <h3 style="margin-top:10px">我们共同响应</h3><div class="sen">We Stand Together</div>
       ${p.logo_url?`<img src="${esc(p.logo_url)}" alt="${esc(p.name)}" style="max-height:110px;max-width:280px;object-fit:contain">`:""}
-      <div style="font-weight:700;font-size:22px;margin-top:10px">${esc(p.name)}</div>
+      ${p.name?`<div style="font-weight:700;font-size:22px;margin-top:10px">${esc(p.name)}</div>`:""}
       <div class="mini">${esc(p.country)}${p.occupation?" · "+esc(p.occupation):""}</div>
       <p style="margin:20px 0 4px;font-weight:600">尊重劳动价值，捍卫 AI 时代的劳动尊严</p>
       <p class="mini" style="margin:0">Respecting the Value of Labor and Upholding the Dignity of Work in the Age of AI</p>
@@ -528,7 +538,7 @@ async function showParticipant(slug,manageToken){
     });
   }catch(err){
     box.innerHTML=`<p style="text-align:center">${esc(err.message)}</p>
-      <div class="center"><button class="btn btn-navy" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button></div>`;
+      <div class="center"><button class="btn btn-navy" data-open="company">上传 Logo<small>Upload Logo</small></button></div>`;
     box.querySelector("[data-open]").addEventListener("click",()=>{closeModals();openModal("modal-company");});
   }
 }
@@ -593,11 +603,11 @@ async function makePoster(p,ratio){
   }
   if(!logoDrawn){
     ctx.fillStyle="#10294f";ctx.font=`700 ${u*5}px Georgia,'PingFang SC',sans-serif`;
-    wrapText(ctx,p.name,cx,y+cardH/2+u*1.8,cardW-u*8,u*6.4,2);
+    wrapText(ctx,p.name||"CES 2027",cx,y+cardH/2+u*1.8,cardW-u*8,u*6.4,2);
   }
   y+=cardH+u*5.4;
-  ctx.fillStyle="#ffffff";ctx.font=`700 ${u*4.6}px 'PingFang SC','Microsoft YaHei',sans-serif`;
-  wrapText(ctx,p.name,cx,y,W*0.84,u*5.8,2); y+=u*7.4;
+  if(p.name){ctx.fillStyle="#ffffff";ctx.font=`700 ${u*4.6}px 'PingFang SC','Microsoft YaHei',sans-serif`;
+  wrapText(ctx,p.name,cx,y,W*0.84,u*5.8,2); y+=u*7.4;}
   ctx.fillStyle="#ffffff";ctx.font=`700 ${u*4.4}px 'PingFang SC','Microsoft YaHei',sans-serif`;
   y=wrapText(ctx,"尊重劳动价值，捍卫 AI 时代的劳动尊严",cx,y,W*0.88,u*5.6,2)+u*0.8;
   ctx.fillStyle="#cfdaec";ctx.font=`500 ${u*3.15}px Georgia,serif`;
