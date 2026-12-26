@@ -41,15 +41,7 @@ section{padding:52px 0 8px}
 .sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:8px 0 4px;color:var(--navy)}
 .sec-head .en{font-size:clamp(15px,2vw,18px)}
 .sec-head .rule{width:64px;height:3px;background:var(--gold);margin:16px auto 0;border-radius:2px}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:24px 12px;text-align:center}
-.stat b{display:block;font-size:clamp(30px,4.5vw,44px);color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{display:block;font-weight:600;margin-top:6px}
-.stat small{display:block;color:var(--muted);font-size:13px}
 /* logo wall */
-.wall-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px}
-.wall-tools input,.wall-tools select{padding:10px 14px;border:1px solid #c3cedd;border-radius:8px;background:#fff;font:inherit;min-width:200px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 .logo-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 14px 14px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:150px;justify-content:center}
 .logo-card:hover{border-color:var(--gold);box-shadow:0 6px 20px rgba(16,41,79,.10)}
@@ -58,8 +50,7 @@ section{padding:52px 0 8px}
 .logo-fallback{font:700 19px Georgia,serif;color:var(--navy2);letter-spacing:.5px;word-break:break-word}
 .logo-card .nm{font-weight:600;font-size:14px;line-height:1.4}
 .logo-card .ct{color:var(--muted);font-size:12px}
-.wall-empty{background:#fff;border:1px dashed #c3cedd;border-radius:10px;padding:44px 22px;text-align:center;color:var(--muted)}
-.wall-empty .big{font-size:19px;color:var(--navy);font-weight:600;margin-bottom:6px}
+.wall-empty{text-align:center;color:var(--muted);margin:8px 0 0}
 .center{text-align:center;margin-top:24px}
 .btn-navy{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .btn-line{background:#fff;color:#86632b}
@@ -79,11 +70,7 @@ section{padding:52px 0 8px}
 .commit .cen{color:#86632b;font-weight:600;font-size:14.5px;margin-bottom:12px}
 .commit .zh{font-size:15.5px;line-height:1.8}
 .commit .en{font-size:14.5px;line-height:1.68;margin-top:6px}
-/* join band */
-.joinband{background:linear-gradient(120deg,var(--navy),var(--navy2));border-radius:14px;color:#fff;text-align:center;padding:46px 24px;margin-top:44px}
-.joinband h2{margin:0 0 4px;font-size:clamp(23px,3.4vw,32px)}
-.joinband .en{color:#cfdaec;font-size:16px;margin-bottom:26px}
-.linklike{background:none;border:none;color:#cfdaec;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.linklike{background:none;border:none;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
 /* legal / footer */
 details.legal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;max-width:880px;margin:0 auto}
 details.legal summary{cursor:pointer;font-weight:700;color:var(--navy)}
@@ -132,7 +119,6 @@ footer a{color:var(--gold2)}
 .poster-sizes button{flex:1;padding:12px 6px;border:1px solid var(--gold);background:#fff;color:#86632b;border-radius:8px;font-weight:700}
 .poster-preview{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px}
 @media(max-width:760px){
-  .stats{grid-template-columns:repeat(2,1fr)}
   .commits{grid-template-columns:1fr}
   .cta .btn{flex:1 1 100%}
   .wall{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
@@ -165,61 +151,21 @@ footer a{color:var(--gold2)}
     <div class="letter" id="closing-box" style="margin-top:26px"></div>
   </section>
 
-  <!-- 响应区 -->
-  <div class="sec-head" style="margin-top:64px">
-    <div class="kicker">JOIN THE INITIATIVE</div>
-    <h2>全球联合响应</h2>
-    <div class="en">Global Response</div>
-    <div class="rule"></div>
-  </div>
-  <!-- 数据 -->
-  <section id="data">
-    <div class="sec-head">
-      <div class="kicker">GLOBAL RESPONSE</div>
-      <h2>全球响应数据</h2>
-      <div class="en">Global Response in Numbers</div>
-      <div class="rule"></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="n-companies">–</b><span>响应企业</span><small>Participating Companies</small></div>
-      <div class="stat"><b id="n-orgs">–</b><span>响应机构</span><small>Participating Organizations</small></div>
-      <div class="stat"><b id="n-individuals">–</b><span>个人响应</span><small>Individual Supporters</small></div>
-      <div class="stat"><b id="n-countries">–</b><span>覆盖国家及地区</span><small>Countries and Regions Represented</small></div>
-    </div>
-  </section>
-
   <!-- Logo 墙 -->
   <section id="wall">
     <div class="sec-head">
-      <div class="kicker">PARTICIPATING COMPANIES</div>
       <h2>全球联合倡议企业</h2>
       <div class="en">Global Participating Companies</div>
       <div class="rule"></div>
     </div>
-    <div class="wall-tools">
-      <input id="wall-search" type="text" placeholder="搜索企业 / Search companies">
-      <select id="wall-country"><option value="">全部国家及地区 / All Countries &amp; Regions</option></select>
-    </div>
     <div class="wall" id="wall-grid"></div>
-    <div class="wall-empty" id="wall-empty" hidden>
-      <div class="big">全球联合倡议正在汇聚第一批响应企业</div>
-      <div>The first participating companies are joining now. Be among the first to stand together.</div>
-    </div>
+    <p class="wall-empty" id="wall-empty" hidden>第一批响应企业正在加入 / The first participating companies are joining now.</p>
     <div class="center"><button class="btn btn-line" id="wall-more" hidden>加载更多<small>Load More</small></button></div>
     <div class="center" style="margin-top:30px">
       <button class="btn btn-navy" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button>
+      <p style="margin:14px 0 0"><button class="linklike" data-open="individual" style="color:var(--muted)">个人响应倡议 / Support as an Individual</button></p>
     </div>
   </section>
-
-  <!-- 加入 -->
-  <div class="joinband">
-    <h2>让每一个企业 Logo，都代表一份公开作出的责任承诺</h2>
-    <div class="en">Let Every Company Logo Represent a Public Commitment to Responsibility</div>
-    <div class="cta" style="justify-content:center">
-      <button class="btn btn-gold" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button>
-    </div>
-    <p style="margin:18px 0 0"><button class="linklike" data-open="individual">个人响应倡议 / Support as an Individual</button></p>
-  </div>
 
   <!-- 法律依据 -->
   <section id="legal">
@@ -280,7 +226,7 @@ footer a{color:var(--gold2)}
         <span>本人确认已获得代表该企业或机构响应本倡议的授权，同意上述六项行动承诺，并授权平台公开展示本企业或机构的名称及 Logo。
         <span class="en" style="display:block">I confirm that I am authorized to represent this company or organization in joining this initiative, endorse the six commitments above, and authorize the public display of its name and logo on the initiative platform.</span></span></label>
       <button class="submit" type="submit" id="company-submit">确认响应倡议<small>Confirm Participation</small></button>
-      <p class="mini" style="margin-top:12px">提交后经必要真实性核验，Logo 即进入公开联合倡议墙；核验通常很快完成。<br>After a brief verification, your logo joins the public wall.</p>
+      <p class="mini" style="margin-top:12px">提交后 Logo 立即进入公开联合倡议墙，转发倡议时所有人都能看到。<br>Your logo appears on the public wall immediately after submitting.</p>
       <div class="status" id="company-status"></div>
     </form>
     <div id="company-success" hidden></div>
@@ -389,10 +335,7 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
 /* Logo 墙与数据 */
 let participants=[],wallShown=24;
 function renderWall(){
-  const q=document.getElementById("wall-search").value.trim().toLowerCase();
-  const ctry=document.getElementById("wall-country").value;
-  const list=participants.filter(p=>p.kind!=="individual"||p.logo_url)
-    .filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!ctry||p.country===ctry));
+  const list=participants.filter(p=>p.kind!=="individual"||p.logo_url);
   const grid=document.getElementById("wall-grid");
   grid.innerHTML=list.slice(0,wallShown).map(p=>`
     <a class="logo-card" href="?p=${encodeURIComponent(p.slug)}" data-slug="${esc(p.slug)}">
@@ -407,23 +350,12 @@ function renderWall(){
 async function loadData(){
   try{
     const d=await api({action:"list"});
-    document.getElementById("n-companies").textContent=d.counts.companies;
-    document.getElementById("n-orgs").textContent=d.counts.organizations;
-    document.getElementById("n-individuals").textContent=d.counts.individuals;
-    document.getElementById("n-countries").textContent=d.counts.countries;
     participants=d.participants||[];
-    const cs=[...new Set(participants.map(p=>p.country).filter(Boolean))].sort();
-    document.getElementById("wall-country").innerHTML=
-      '<option value="">全部国家及地区 / All Countries &amp; Regions</option>'+
-      cs.map(c=>`<option>${esc(c)}</option>`).join("");
     renderWall();
   }catch(e){
-    ["n-companies","n-orgs","n-individuals","n-countries"].forEach(id=>document.getElementById(id).textContent="0");
     document.getElementById("wall-empty").hidden=false;
   }
 }
-document.getElementById("wall-search").addEventListener("input",()=>{wallShown=24;renderWall();});
-document.getElementById("wall-country").addEventListener("change",()=>{wallShown=24;renderWall();});
 document.getElementById("wall-more").addEventListener("click",()=>{wallShown+=24;renderWall();});
 
 /* Logo 识别与上传 */
