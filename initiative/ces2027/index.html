@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CES 2027全球倡议：尊重劳动价值，捍卫AI时代的劳动尊严｜CES 2027 Global Initiative</title>
-<meta name="description" content="让创新走向世界，让劳动赢得尊严。Let Innovation Go Global. Let Work Be Respected. RUKIK AI 独立发起的国际公益倡议，诚邀全球企业、机构与个人共同响应。">
-<meta property="og:title" content="CES 2027全球倡议：尊重劳动价值，捍卫AI时代的劳动尊严">
-<meta property="og:description" content="Respecting the Value of Labor and Upholding the Dignity of Work in the Age of AI. Let Innovation Go Global. Let Work Be Respected.">
+<title>CES 2027全球倡议：拒绝白嫖劳动力，尊重劳动价值｜CES 2027 Global Initiative: No to Unpaid Labor, Respect the Value of Work</title>
+<meta name="description" content="让创新走向世界，让劳动赢得尊严。上传企业 Logo 加入全球联合倡议墙。Let Innovation Go Global. Let Work Be Respected. Upload your logo and join the Global Wall of Commitment. RUKIK AI 独立发起 / Independently initiated by RUKIK AI.">
+<meta property="og:title" content="CES 2027全球倡议：拒绝白嫖劳动力，尊重劳动价值｜CES 2027 Global Initiative: No to Unpaid Labor, Respect the Value of Work">
+<meta property="og:description" content="让创新走向世界，让劳动赢得尊严。上传企业 Logo 加入全球联合倡议墙。Let Innovation Go Global. Let Work Be Respected. Upload your logo and join the Global Wall of Commitment.">
 <meta property="og:image" content="https://rukik.com/initiative/ces2027/cover.jpg?v=ff218406">
 <meta property="og:image:width" content="1284">
 <meta property="og:image:height" content="546">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="CES 2027全球倡议：尊重劳动价值，捍卫AI时代的劳动尊严 / CES 2027 Global Initiative">
+<meta property="og:site_name" content="RUKIK AI">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="canonical" href="https://rukik.com/initiative/ces2027/">
 <meta name="twitter:image" content="https://rukik.com/initiative/ces2027/cover.jpg?v=ff218406">
+<meta name="twitter:title" content="CES 2027全球倡议：拒绝白嫖劳动力，尊重劳动价值｜CES 2027 Global Initiative: No to Unpaid Labor, Respect the Value of Work">
+<meta name="twitter:description" content="让创新走向世界，让劳动赢得尊严。上传企业 Logo 加入全球联合倡议墙。Let Innovation Go Global. Let Work Be Respected. Upload your logo and join the Global Wall of Commitment.">
 <meta property="og:url" content="https://rukik.com/initiative/ces2027/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/initiative/ces2027/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/initiative/ces2027/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/initiative/ces2027/apple-touch-icon.png">
 <style>
 :root{--navy:#0a1a33;--navy2:#10294f;--gold:#c39a4a;--gold2:#e3c68e;--ink:#16263f;--muted:#5a5142;--line:#d9bd85;--bg:#ecd9ac}
 *{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
@@ -211,6 +222,10 @@ footer a{color:#7a5a22;font-weight:600}
     <h3>上传 Logo，加入全球联合倡议墙</h3>
     <div class="sen">Upload Your Logo to Join the Global Wall of Commitment</div>
     <form id="form-company">
+      <div class="kindrow" role="radiogroup" aria-label="响应类型 Type">
+        <label><input type="radio" name="kindsel" value="company" checked> 企业/机构<small>Company / Organization</small></label>
+        <label><input type="radio" name="kindsel" value="individual"> 个人<small>Individual</small></label>
+      </div>
       <div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">企业 Logo <small style="color:var(--muted);font-weight:500">/ Company Logo *</small></span>
         <label class="logo-pick logo-drop" id="logo-drop">
           <div id="logo-preview"><span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传，或将 Logo 图片拖到这里<br>Click to upload, or drag your logo here</span></div>
@@ -219,14 +234,10 @@ footer a{color:#7a5a22;font-weight:600}
         </label>
         <p class="mini" style="margin:8px 0 0">Logo 将按原样公开展示，不会被重新绘制或修改 / Your logo is displayed as provided, never redrawn or altered</p>
       </div>
-      <label class="field"><span>企业或机构名称（选填） <small>/ Company or Organization Name (optional)</small></span>
-        <input type="text" name="name" maxlength="120"></label>
-      <label class="field"><span>联系邮箱（选填） <small>/ Email Address (optional)</small></span>
-        <input type="email" name="email" maxlength="160"></label>
-      <div class="kindrow">
-        <label><input type="radio" name="kind" value="company" checked> 企业<small>Company</small></label>
-        <label><input type="radio" name="kind" value="organization"> 机构<small>Organization</small></label>
-      </div>
+      <label class="field"><span>企业或机构名称 <small>/ Company or Organization Name *</small></span>
+        <input type="text" name="name" required maxlength="120" placeholder="请填写企业或机构名称 / Enter company or organization name"></label>
+      <label class="field"><span>联系邮箱（选填，建议填写） <small>/ Email Address (optional, recommended)</small></span>
+        <input type="email" name="email" maxlength="160" placeholder="用于发送专属海报与联系确认 / For your poster and confirmation"></label>
       <details class="more-fields">
         <summary>更多信息（选填）/ More details (optional)</summary>
         <label class="field"><span>所属国家或地区（选填） <small>/ Country or Region (optional)</small></span>
@@ -255,6 +266,10 @@ footer a{color:#7a5a22;font-weight:600}
     <h3>个人响应倡议</h3>
     <div class="sen">Support as an Individual</div>
     <form id="form-individual">
+      <div class="kindrow" role="radiogroup" aria-label="响应类型 Type">
+        <label><input type="radio" name="kindsel" value="company"> 企业/机构<small>Company / Organization</small></label>
+        <label><input type="radio" name="kindsel" value="individual" checked> 个人<small>Individual</small></label>
+      </div>
       <label class="field"><span>昵称或姓名 <small>/ Name or Nickname *</small></span>
         <input type="text" name="name" required maxlength="80"></label>
       <label class="field"><span>所在国家或地区 <small>/ Country or Region *</small></span>
@@ -346,6 +361,12 @@ function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classLis
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openModal("modal-"+b.dataset.open)));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeModals));
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals();}));
+/* 类型二选一：企业/机构 ↔ 个人，同一入口切换 */
+document.querySelectorAll('input[name="kindsel"]').forEach(r=>r.addEventListener("change",()=>{
+  if(!r.checked) return;
+  closeModals(); openModal(r.value==="individual"?"modal-individual":"modal-company");
+  document.querySelectorAll('input[name="kindsel"][value="'+r.value+'"]').forEach(x=>x.checked=true);
+}));
 
 /* Logo 墙与数据 */
 let participants=[],wallTotal=0;
@@ -459,11 +480,12 @@ let inviteToken=new URLSearchParams(location.search).get("invite")||"";
 document.getElementById("form-company").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target, btn=document.getElementById("company-submit"), st=document.getElementById("company-status");
-  if(!logoFile&&!logoUrlChosen&&!inviteToken){st.className="status error";st.textContent="请先上传企业 Logo / Please upload your company logo first";document.getElementById("logo-drop").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(!f.name.value.trim()){st.className="status error";st.textContent="请填写企业或机构名称（必填）/ Company or organization name is required";f.name.focus();f.name.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(!logoFile&&!logoUrlChosen&&!inviteToken){st.className="status error";st.textContent="请上传企业 Logo（必填）/ Company logo is required — please upload it first";document.getElementById("logo-drop").scrollIntoView({behavior:"smooth",block:"center"});return;}
   btn.disabled=true; st.className="status"; st.textContent="提交中… / Submitting…";
   try{
     const payload={
-      kind:f.kind.value, name:f.name.value.trim(), country:f.country.value,
+      kind:"company", name:f.name.value.trim(), country:f.country.value,
       website:f.website.value.trim(), representative:f.representative.value.trim(),
       email:f.email.value.trim(), authorized:document.getElementById("auth-check").checked,
       idempotency_key:(crypto.randomUUID?crypto.randomUUID():"k"+Date.now()+Math.random().toString(16).slice(2)),
@@ -513,6 +535,10 @@ async function showParticipant(slug,manageToken){
   try{
     const d=await api({action:"get",slug,manage_token:manageToken||""});
     const p=d.participant;
+    if(p.name){const t=`${p.name} 已响应 CES 2027全球倡议｜${p.name} joined the CES 2027 Global Initiative`;
+      document.title=t;
+      const setM=(sel,v)=>{const el=document.querySelector(sel);if(el)el.setAttribute("content",v);};
+      setM('meta[property="og:title"]',t); setM('meta[name="twitter:title"]',t);}
     box.innerHTML=`<div style="text-align:center">
       <div class="mini" style="letter-spacing:3px;color:var(--gold);font-weight:700">CES 2027 GLOBAL INITIATIVE</div>
       <h3 style="margin-top:10px">我们共同响应</h3><div class="sen">We Stand Together</div>
@@ -652,7 +678,7 @@ loadData();
     try{
       const d=await api({action:"invite_get",token:inviteToken});
       const inv=d.invite, f=document.getElementById("form-company");
-      f.kind.value=inv.kind; f.name.value=inv.name||""; f.country.value=inv.country||"";
+      f.name.value=inv.name||""; f.country.value=inv.country||"";
       f.website.value=inv.website||""; f.representative.value=inv.representative||"";
       f.email.value=inv.email||"";
       if(inv.logo_url){logoUrlChosen=inv.logo_url;setLogoPreview(inv.logo_url);}

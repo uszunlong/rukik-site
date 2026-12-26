@@ -47,12 +47,13 @@ small{color:var(--muted)}
           <select id="filter"><option value="">全部状态</option><option value="pending">待核验 pending</option>
           <option value="approved">已公开 approved</option><option value="rejected">已拒绝 rejected</option>
           <option value="withdrawn">已撤回 withdrawn</option></select>
+          <button class="btn primary" id="export-csv">导出 CSV</button>
           <button class="btn" id="refresh">刷新</button>
           <button class="btn" id="logout">退出</button>
         </span>
       </div>
       <div style="overflow-x:auto;margin-top:14px"><table>
-        <thead><tr><th>Logo</th><th>名称 / 类型</th><th>国家地区</th><th>官网 / 代表 / 邮箱</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
+        <thead><tr><th>Logo</th><th>名称 / 类型</th><th>国家地区</th><th>联系邮箱 / 官网 / 授权代表 / 职业</th><th>公开</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </div>
@@ -109,9 +110,10 @@ function render(){
   const f=$('filter').value;
   $('rows').innerHTML=rows.filter(r=>!f||r.status===f).map(r=>`<tr>
     <td>${r.logo_url?`<img src="${esc(r.logo_url)}" alt="">`:"<small>无</small>"}</td>
-    <td><b>${esc(r.name)}</b>${r.is_test?' <span class="tag rejected">测试</span>':""}<br><small>${esc(r.kind)} · ${esc(r.slug)}${r.is_public?"":" · 不公开"}</small></td>
+    <td><b>${esc(r.name)}</b>${r.is_test?' <span class="tag rejected">测试</span>':""}<br><small>${r.kind==="individual"?"个人 Individual":r.kind==="organization"?"机构 Organization":"企业/机构 Company/Organization"} · ${esc(r.slug)}</small></td>
     <td>${esc(r.country)}</td>
-    <td><small>${esc(r.website)}<br>${esc(r.representative)}<br>${esc(r.email)}${r.occupation?"<br>"+esc(r.occupation):""}</small></td>
+    <td><small>${r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:"<i>未填邮箱</i>"}<br>${esc(r.website)}<br>${esc(r.representative)}${r.occupation?"<br>职业："+esc(r.occupation):""}</small></td>
+    <td><small>${r.is_public?"公开":"不公开"}</small></td>
     <td><span class="tag ${esc(r.status)}">${esc(r.status)}</span></td>
     <td><small>${new Date(r.created_at).toLocaleString()}</small></td>
     <td><div class="row">
@@ -119,7 +121,7 @@ function render(){
       ${r.status!=="rejected"?`<button class="btn" data-act="rejected" data-id="${r.id}">拒绝</button>`:""}
       ${r.status==="approved"?`<button class="btn" data-act="withdrawn" data-id="${r.id}">下墙</button>`:""}
       <button class="btn danger" data-del="${r.id}">删除</button>
-    </div></td></tr>`).join("")||'<tr><td colspan="7"><small>暂无记录</small></td></tr>';
+    </div></td></tr>`).join("")||'<tr><td colspan="8"><small>暂无记录</small></td></tr>';
   document.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{
     await api({action:"admin_set_status",id:b.dataset.id,status:b.dataset.act});load();});
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
@@ -127,6 +129,15 @@ function render(){
     await api({action:"admin_delete",id:b.dataset.del});load();});
 }
 $('filter').onchange=render;
+$('export-csv').onclick=()=>{
+  const cols=[["slug","专属页ID"],["kind","类型"],["name","名称"],["email","联系邮箱"],["country","国家地区"],["website","官网"],["representative","授权代表"],["occupation","职业"],["is_public","公开意愿"],["status","状态"],["logo_url","Logo链接"],["created_at","提交时间"],["approved_at","公开时间"],["source","来源"],["is_test","测试"]];
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv="\ufeff"+cols.map(c=>q(c[1])).join(",")+"\n"+rows.map(r=>cols.map(c=>q(r[c[0]])).join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="ces2027-initiative-participants-"+new Date().toISOString().slice(0,10)+".csv";a.click();
+  setStatus("已导出 "+rows.length+" 条响应信息 CSV");
+};
 $('refresh').onclick=load;
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload();};
 $('pw-login').onclick=async()=>{
