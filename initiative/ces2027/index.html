@@ -21,13 +21,13 @@ img{max-width:100%}button{font:inherit;cursor:pointer}
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,17,36,.94) 0%,rgba(6,17,36,.82) 46%,rgba(6,17,36,.25) 78%,rgba(6,17,36,.12) 100%)}
-.hero-in{position:relative;max-width:1180px;margin:0 auto;padding:26px 22px 54px}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;padding:26px 22px 46px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand{font:700 30px Georgia,serif;letter-spacing:3px}
 .brand small{display:block;font:600 11px/1.4 inherit;letter-spacing:4px;color:var(--gold2)}
 .anniv{text-align:right;font-size:14px;color:#dbe4f2}
 .anniv b{color:var(--gold2);font-weight:600}
-.hero h1{font-size:clamp(30px,5.2vw,54px);line-height:1.28;margin:64px 0 10px;max-width:760px;font-weight:700}
+.hero h1{font-size:clamp(30px,5.2vw,54px);line-height:1.28;margin:52px 0 10px;max-width:760px;font-weight:700}
 .hero .h1en{font-size:clamp(17px,2.4vw,24px);line-height:1.45;color:#cfdaec;max-width:720px;margin:0 0 26px}
 .slogan{border-left:3px solid var(--gold);padding-left:16px;margin:0 0 34px}
 .slogan .zh{font-size:clamp(19px,2.6vw,25px);color:var(--gold2);font-weight:600;letter-spacing:1px}
@@ -90,6 +90,7 @@ section{padding:52px 0 8px}
 .joinband{background:linear-gradient(120deg,var(--navy),var(--navy2));border-radius:14px;color:#fff;text-align:center;padding:46px 24px;margin-top:44px}
 .joinband h2{margin:0 0 4px;font-size:clamp(23px,3.4vw,32px)}
 .joinband .en{color:#cfdaec;font-size:16px;margin-bottom:26px}
+.linklike{background:none;border:none;color:#cfdaec;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
 /* legal / footer */
 details.legal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;max-width:880px;margin:0 auto}
 details.legal summary{cursor:pointer;font-weight:700;color:var(--navy)}
@@ -115,6 +116,11 @@ footer a{color:var(--gold2)}
 .kindrow small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 .logo-pick{border:1px dashed #a7b3c3;border-radius:8px;padding:16px;background:#f8fafc;text-align:center}
 .logo-pick img{max-height:90px;max-width:220px;object-fit:contain}
+.logo-drop{display:block;cursor:pointer;padding:30px 16px;border:2px dashed #b08d4f;background:#fdfaf3}
+.logo-drop:hover,.logo-drop.drag{border-color:var(--gold);background:#faf3e3}
+.logo-drop-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#e8c87a;font-size:30px;line-height:1}
+.more-fields{margin-bottom:15px}
+.more-fields summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--muted);padding:6px 0 12px}
 .logo-cands{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .logo-cands button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px}
 .logo-cands img{height:44px;max-width:110px;object-fit:contain}
@@ -159,17 +165,35 @@ footer a{color:var(--gold2)}
       <div class="zh">让创新走向世界，让劳动赢得尊严。</div>
       <div class="en2">Let Innovation Go Global. Let Work Be Respected.</div>
     </div>
-    <div class="cta">
-      <button class="btn btn-gold" data-open="company">企业及机构响应倡议<small>Join as a Company or Organization</small></button>
-      <button class="btn btn-ghost" data-open="individual">个人响应倡议<small>Support as an Individual</small></button>
-    </div>
-    <p class="hero-note">本倡议由 RUKIK AI 独立发起，免费参与，无需下载 App。<br>
-    Independently initiated by RUKIK AI. Free to join — no app download required.</p>
   </div>
   <div class="hero-credit">主视觉为 AI 生成插图 / Hero image: AI-generated illustration</div>
 </header>
 
 <main class="wrap">
+  <!-- 倡议书 -->
+  <section id="letter">
+    <div class="letter" id="letter-box"></div>
+  </section>
+
+  <!-- 六项承诺 -->
+  <section id="commitments">
+    <div class="sec-head">
+      <div class="kicker">SIX COMMITMENTS</div>
+      <h2>六项全球行动承诺</h2>
+      <div class="en">Six Global Commitments</div>
+      <div class="rule"></div>
+    </div>
+    <div class="commits" id="commit-grid"></div>
+    <div class="letter" id="closing-box" style="margin-top:26px"></div>
+  </section>
+
+  <!-- 响应区 -->
+  <div class="sec-head" style="margin-top:64px">
+    <div class="kicker">JOIN THE INITIATIVE</div>
+    <h2>全球联合响应</h2>
+    <div class="en">Global Response</div>
+    <div class="rule"></div>
+  </div>
   <!-- 数据 -->
   <section id="data">
     <div class="sec-head">
@@ -205,25 +229,8 @@ footer a{color:var(--gold2)}
     </div>
     <div class="center"><button class="btn btn-line" id="wall-more" hidden>加载更多<small>Load More</small></button></div>
     <div class="center" style="margin-top:30px">
-      <button class="btn btn-navy" data-open="company">加入全球联合倡议<small>Join the Global Initiative</small></button>
+      <button class="btn btn-navy" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button>
     </div>
-  </section>
-
-  <!-- 倡议书 -->
-  <section id="letter">
-    <div class="letter" id="letter-box"></div>
-  </section>
-
-  <!-- 六项承诺 -->
-  <section id="commitments">
-    <div class="sec-head">
-      <div class="kicker">SIX COMMITMENTS</div>
-      <h2>六项全球行动承诺</h2>
-      <div class="en">Six Global Commitments</div>
-      <div class="rule"></div>
-    </div>
-    <div class="commits" id="commit-grid"></div>
-    <div class="letter" id="closing-box" style="margin-top:26px"></div>
   </section>
 
   <!-- 加入 -->
@@ -231,9 +238,9 @@ footer a{color:var(--gold2)}
     <h2>让每一个企业 Logo，都代表一份公开作出的责任承诺</h2>
     <div class="en">Let Every Company Logo Represent a Public Commitment to Responsibility</div>
     <div class="cta" style="justify-content:center">
-      <button class="btn btn-gold" data-open="company">企业及机构响应倡议<small>Join as a Company or Organization</small></button>
-      <button class="btn btn-ghost" data-open="individual">个人响应倡议<small>Support as an Individual</small></button>
+      <button class="btn btn-gold" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button>
     </div>
+    <p style="margin:18px 0 0"><button class="linklike" data-open="individual">个人响应倡议 / Support as an Individual</button></p>
   </div>
 
   <!-- 法律依据 -->
@@ -262,35 +269,35 @@ footer a{color:var(--gold2)}
 <div class="modal" id="modal-company" role="dialog" aria-modal="true">
   <div class="sheet">
     <button class="x" data-close aria-label="关闭 Close">×</button>
-    <h3>企业及机构响应倡议</h3>
-    <div class="sen">Join as a Company or Organization</div>
+    <h3>上传企业 Logo 响应倡议</h3>
+    <div class="sen">Upload Your Logo to Join</div>
     <form id="form-company">
+      <div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">第一步：上传企业 Logo <small style="color:var(--muted);font-weight:500">/ Step 1: Upload Your Company Logo *</small></span>
+        <label class="logo-pick logo-drop" id="logo-drop">
+          <div id="logo-preview"><span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传，或将 Logo 图片拖到这里<br>Click to upload, or drag your logo here</span></div>
+          <div class="logo-cands" id="logo-cands"></div>
+          <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+        </label>
+        <p class="mini" style="margin:8px 0 0">Logo 将按原样公开展示，不会被重新绘制或修改 / Your logo is displayed as provided, never redrawn or altered</p>
+      </div>
+      <label class="field"><span>企业或机构名称 <small>/ Company or Organization Name *</small></span>
+        <input type="text" name="name" required maxlength="120"></label>
+      <label class="field"><span>联系邮箱 <small>/ Email Address *</small></span>
+        <input type="email" name="email" required maxlength="160"></label>
       <div class="kindrow">
         <label><input type="radio" name="kind" value="company" checked> 企业<small>Company</small></label>
         <label><input type="radio" name="kind" value="organization"> 机构<small>Organization</small></label>
       </div>
-      <label class="field"><span>企业或机构名称 <small>/ Company or Organization Name *</small></span>
-        <input type="text" name="name" required maxlength="120"></label>
-      <label class="field"><span>所属国家或地区 <small>/ Country or Region *</small></span>
-        <select name="country" class="country-select" required></select></label>
-      <label class="field"><span>官方网站 <small>/ Official Website</small></span>
-        <input type="url" name="website" placeholder="https://example.com"></label>
-      <div class="field"><span style="display:block;font-weight:600;font-size:14.5px;margin-bottom:6px">企业 Logo <small style="color:var(--muted);font-weight:500">/ Company Logo</small></span>
-        <div class="logo-pick">
-          <div id="logo-preview"><span class="mini">填写官网后可自动识别 Logo，也可手动上传<br>We can detect your logo from your website, or upload it manually</span></div>
-          <div class="logo-cands" id="logo-cands"></div>
-          <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-            <button type="button" class="btn btn-line" id="logo-detect" style="padding:9px 18px">从官网识别 Logo<small>Detect from Website</small></button>
-            <label class="btn btn-line" style="padding:9px 18px">上传 Logo<small>Upload Logo</small>
-              <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></label>
-          </div>
-          <p class="mini" style="margin:10px 0 0">Logo 将按原样公开展示，不会被重新绘制或修改 / Your logo is displayed as provided, never redrawn or altered</p>
-        </div>
-      </div>
-      <label class="field"><span>授权代表 <small>/ Authorized Representative *</small></span>
-        <input type="text" name="representative" required maxlength="120"></label>
-      <label class="field"><span>联系邮箱 <small>/ Email Address *</small></span>
-        <input type="email" name="email" required maxlength="160"></label>
+      <details class="more-fields">
+        <summary>更多信息（选填）/ More details (optional)</summary>
+        <label class="field"><span>所属国家或地区（选填） <small>/ Country or Region (optional)</small></span>
+          <select name="country" class="country-select"></select></label>
+        <label class="field"><span>官方网站（选填） <small>/ Official Website (optional)</small></span>
+          <input type="url" name="website" placeholder="https://example.com"></label>
+        <div style="margin:-4px 0 15px"><button type="button" class="btn btn-line" id="logo-detect" style="padding:8px 16px">从官网识别 Logo<small>Detect Logo from Website</small></button></div>
+        <label class="field"><span>授权代表（选填） <small>/ Authorized Representative (optional)</small></span>
+          <input type="text" name="representative" maxlength="120"></label>
+      </details>
       <label class="auth"><input type="checkbox" id="auth-check" required>
         <span>本人确认已获得代表该企业或机构响应本倡议的授权，同意上述六项行动承诺，并授权平台公开展示本企业或机构的名称及 Logo。
         <span class="en" style="display:block">I confirm that I am authorized to represent this company or organization in joining this initiative, endorse the six commitments above, and authorize the public display of its name and logo on the initiative platform.</span></span></label>
@@ -446,12 +453,18 @@ let logoFile=null, logoUrlChosen="";
 const logoPreview=document.getElementById("logo-preview");
 function setLogoPreview(src){
   logoPreview.innerHTML=src?`<img src="${esc(src)}" alt="Logo">`:
-   '<span class="mini">填写官网后可自动识别 Logo，也可手动上传<br>We can detect your logo from your website, or upload it manually</span>';
+   '<span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传，或将 Logo 图片拖到这里<br>Click to upload, or drag your logo here</span>';
 }
-document.getElementById("logo-file").addEventListener("change",e=>{
-  logoFile=e.target.files[0]||null; logoUrlChosen="";
-  if(logoFile) setLogoPreview(URL.createObjectURL(logoFile));
-});
+function acceptLogoFile(file){
+  if(!file) return;
+  if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){alert("请上传 PNG、JPG、WebP 或 SVG 格式的 Logo / Please upload a PNG, JPG, WebP or SVG logo");return;}
+  logoFile=file; logoUrlChosen=""; setLogoPreview(URL.createObjectURL(logoFile));
+}
+document.getElementById("logo-file").addEventListener("change",e=>acceptLogoFile(e.target.files[0]||null));
+const logoDrop=document.getElementById("logo-drop");
+["dragenter","dragover"].forEach(ev=>logoDrop.addEventListener(ev,e=>{e.preventDefault();logoDrop.classList.add("drag");}));
+["dragleave","drop"].forEach(ev=>logoDrop.addEventListener(ev,e=>{e.preventDefault();logoDrop.classList.remove("drag");}));
+logoDrop.addEventListener("drop",e=>acceptLogoFile(e.dataTransfer.files&&e.dataTransfer.files[0]));
 document.getElementById("logo-detect").addEventListener("click",async()=>{
   const website=document.querySelector('#form-company [name=website]').value.trim();
   const box=document.getElementById("logo-cands");
@@ -520,6 +533,7 @@ let inviteToken=new URLSearchParams(location.search).get("invite")||"";
 document.getElementById("form-company").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target, btn=document.getElementById("company-submit"), st=document.getElementById("company-status");
+  if(!logoFile&&!logoUrlChosen&&!inviteToken){st.className="status error";st.textContent="请先上传企业 Logo / Please upload your company logo first";document.getElementById("logo-drop").scrollIntoView({behavior:"smooth",block:"center"});return;}
   btn.disabled=true; st.className="status"; st.textContent="提交中… / Submitting…";
   try{
     const payload={
@@ -604,7 +618,7 @@ async function showParticipant(slug,manageToken){
     });
   }catch(err){
     box.innerHTML=`<p style="text-align:center">${esc(err.message)}</p>
-      <div class="center"><button class="btn btn-navy" data-open="company">加入全球联合倡议<small>Join the Global Initiative</small></button></div>`;
+      <div class="center"><button class="btn btn-navy" data-open="company">上传企业 Logo 响应倡议<small>Upload Your Logo to Join</small></button></div>`;
     box.querySelector("[data-open]").addEventListener("click",()=>{closeModals();openModal("modal-company");});
   }
 }
