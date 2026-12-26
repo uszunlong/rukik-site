@@ -65,6 +65,11 @@ footer{padding:20px;background:var(--navy);text-align:center;color:#d0d8e4;font-
 <p class="sub">当前账号不是平台管理员，无法查看申报数据。如需开通权限，请联系平台管理员。</p>
 </section>
 
+<section class="card hidden" id="summaryCard">
+<h2>申报汇总</h2>
+<div id="summary" class="sub" style="margin:0">加载中…</div>
+</section>
+
 <section class="card hidden" id="listCard">
 <h2>申报列表</h2>
 <div class="toolbar">
@@ -77,13 +82,14 @@ footer{padding:20px;background:var(--navy);text-align:center;color:#d0d8e4;font-
 </select>
 <input type="search" id="search" placeholder="搜索编号 / 企业 / 联系人 / 邮箱">
 <button type="button" class="btn" id="searchBtn">搜索</button>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="showTest"> 显示测试申报</label>
 <button type="button" class="btn" id="refreshBtn">刷新</button>
 <span class="spacer"></span>
 <span id="count" class="sub" style="margin:0"></span>
 <button type="button" class="btn primary" id="exportBtn">导出 CSV（当前筛选）</button>
 </div>
 <div class="tablewrap"><table>
-<thead><tr><th>申报编号</th><th>企业</th><th>联系人</th><th>邮箱</th><th>申报奖项</th><th>状态</th><th>提交时间</th></tr></thead>
+<thead><tr><th>申报编号</th><th>企业</th><th>联系人</th><th>邮箱 / 电话</th><th>申报奖项</th><th>参与意向</th><th>状态</th><th>提交时间</th></tr></thead>
 <tbody id="tbody"></tbody>
 </table></div>
 <p class="sub" style="margin-top:12px">点击任意一行查看完整申报详情与附件。</p>
@@ -122,6 +128,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const STATUS_LABEL={submitted:'已提交',under_review:'评审中',approved:'已通过',rejected:'未通过'};
 const FIELD_LABEL={companyZh:'企业中文名称',companyEn:'企业英文名称',country:'注册国家及地区',founded:'成立时间',website:'企业官方网站',ceo:'创始人或CEO姓名',contact:'申报联系人及职务',phone:'联系电话',email:'电子邮箱',social:'微信或WhatsApp',exhibitor:'是否为CES 2027参展商',booth:'CES展位号',projectZh:'产品或项目中文名称',projectEn:'产品或项目英文名称',bio:'企业简介',description:'产品或项目简介',technology:'核心技术及创新亮点',market:'商业价值及市场前景',stage:'产品发展阶段',global:'全球化发展情况',ip:'知识产权及荣誉',video:'产品演示视频链接',signature:'申报人签字',date:'申报日期'};
 const SLOT_LABEL={logo:'企业Logo',photos:'产品图片',deck:'介绍PPT',proof:'专利/认证材料'};
+const ACT_LABEL={award:'申报奖项',pitch:'路演',golf:'高尔夫',sponsor:'赞助',dinner:'晚宴'};
+const actLabel=a=>(a||[]).map(x=>ACT_LABEL[x]||x).join('、');
 let rows=[],currentRow=null;
 
 function setStatus(msg,isError){const s=$('status');s.textContent=msg||'';s.className=isError?'error':''}
@@ -131,15 +139,32 @@ function fmtSize(n){if(n==null||n==='')return '';const v=Number(n);if(isNaN(v))r
 async function enterApp(session){
 $('whoami').textContent=session&&session.user?session.user.email||'':'';
 $('signOut').classList.toggle('hidden',!session);
-if(!session){$('loginCard').classList.remove('hidden');$('listCard').classList.add('hidden');$('noAccessCard').classList.add('hidden');$('detailCard').classList.add('hidden');return}
+if(!session){$('loginCard').classList.remove('hidden');$('listCard').classList.add('hidden');$('summaryCard').classList.add('hidden');$('noAccessCard').classList.add('hidden');$('detailCard').classList.add('hidden');return}
 const {data:isAdmin,error}=await sb.rpc('is_admin');
 if(error){setStatus('管理员权限校验失败：'+error.message,true);return}
 $('loginCard').classList.add('hidden');
 if(!isAdmin){$('noAccessCard').classList.remove('hidden');$('listCard').classList.add('hidden');return}
 $('noAccessCard').classList.add('hidden');
 $('listCard').classList.remove('hidden');
+$('summaryCard').classList.remove('hidden');
+await loadSummary();
 await loadList();
 }
+
+async function loadSummary(){
+const {data,error}=await sb.rpc('admin_gia2027_list',{p_status:null,p_search:''});
+if(error||!Array.isArray(data)){$('summary').textContent='汇总加载失败';return}
+const real=data.filter(r=>!r.is_test);
+const companies=new Set(real.map(r=>(r.company_zh||r.company_en||'').trim()).filter(Boolean));
+const byAward={};
+for(const r of real)for(const a of (r.awards||[]))byAward[a]=(byAward[a]||0)+1;
+const awardText=Object.entries(byAward).sort((x,y)=>y[1]-x[1]).map(([a,n])=>a+' '+n+' 条').join('；')||'暂无';
+$('summary').innerHTML='<strong style="color:var(--navy);font-size:17px">真实申报 '+real.length+' 条 · '+companies.size+' 家企业</strong>'
++'<span style="margin-left:10px">（测试申报 '+(data.length-real.length)+' 条，默认隐藏）</span>'
++'<div style="margin-top:8px">按奖项：'+esc(awardText)+'</div>';
+}
+
+function visibleRows(){return $('showTest').checked?rows:rows.filter(r=>!r.is_test)}
 
 async function loadList(){
 setStatus('正在加载申报列表…');
@@ -153,14 +178,16 @@ renderRows();
 }
 
 function renderRows(){
-$('count').textContent='共 '+rows.length+' 条';
-if(!rows.length){$('tbody').innerHTML='<tr><td colspan="7" style="color:#647185">暂无符合条件的申报记录。</td></tr>';return}
-$('tbody').innerHTML=rows.map((r,i)=>'<tr data-idx="'+i+'">'
+const vis=visibleRows();
+$('count').textContent='共 '+vis.length+' 条'+($('showTest').checked?'':'（测试已隐藏）');
+if(!vis.length){$('tbody').innerHTML='<tr><td colspan="8" style="color:#647185">暂无符合条件的申报记录。</td></tr>';return}
+$('tbody').innerHTML=vis.map(r=>'<tr data-idx="'+rows.indexOf(r)+'">'
 +'<td>'+esc(r.application_no)+(r.is_test?' <span class="badge test">测试</span>':'')+'</td>'
 +'<td>'+esc(r.company_zh||'')+(r.company_en?'<br><span style="color:#647185">'+esc(r.company_en)+'</span>':'')+'</td>'
 +'<td>'+esc(r.contact||'—')+'</td>'
-+'<td>'+esc(r.email||'—')+'</td>'
++'<td>'+esc(r.email||'—')+((r.payload&&r.payload.phone)?'<br><span style="color:#647185">'+esc(r.payload.phone)+'</span>':'')+'</td>'
 +'<td>'+esc((r.awards||[]).join('、')||'—')+'</td>'
++'<td>'+esc(actLabel(r.activities)||'—')+'</td>'
 +'<td><span class="badge">'+esc(STATUS_LABEL[r.status]||r.status||'—')+'</span></td>'
 +'<td>'+esc(fmtTime(r.created_at))+'</td></tr>').join('');
 }
@@ -183,7 +210,7 @@ html+='<tr><td>申报编号</td><td>'+esc(r.application_no)+'</td></tr>';
 html+='<tr><td>状态</td><td>'+esc(STATUS_LABEL[r.status]||r.status||'—')+(r.is_test?'（测试记录）':'')+'</td></tr>';
 html+='<tr><td>提交时间</td><td>'+esc(fmtTime(r.created_at))+'</td></tr>';
 html+='<tr><td>申报奖项</td><td>'+esc((r.awards||p.awards||[]).join('、')||'—')+'</td></tr>';
-html+='<tr><td>参与意向</td><td>'+esc((r.activities||p.activities||[]).join('、')||'—')+'</td></tr>';
+html+='<tr><td>参与意向</td><td>'+esc(actLabel(r.activities||p.activities)||'—')+'</td></tr>';
 if(p.lang)html+='<tr><td>填报语言</td><td>'+esc(p.lang)+'</td></tr>';
 for(const k of Object.keys(FIELD_LABEL)){
 const v=f[k];
@@ -231,6 +258,7 @@ let s=v==null?'':Array.isArray(v)?v.join('、'):typeof v==='object'?JSON.stringi
 return '"'+s.replace(/"/g,'""')+'"';
 }
 function exportCsv(){
+const rows=visibleRows();
 if(!rows.length){setStatus('当前筛选结果为空，无可导出数据。',true);return}
 const fieldKeys=Object.keys(FIELD_LABEL);
 const header=['申报编号','状态','测试记录','提交时间','申报奖项','参与意向',...fieldKeys.map(k=>FIELD_LABEL[k]),'附件'];
@@ -238,7 +266,7 @@ const lines=[header.map(csvCell).join(',')];
 for(const r of rows){
 const f=payloadFields(r);
 const atts=Array.isArray(r.attachments)?r.attachments.map(a=>(SLOT_LABEL[a.slot]||a.slot||'')+':'+(a.name||a.path||'')).join('；'):'';
-lines.push([r.application_no,STATUS_LABEL[r.status]||r.status||'',r.is_test?'是':'否',fmtTime(r.created_at),(r.awards||[]).join('、'),(r.activities||[]).join('、'),...fieldKeys.map(k=>f[k]==null?'':f[k]),atts].map(csvCell).join(','));
+lines.push([r.application_no,STATUS_LABEL[r.status]||r.status||'',r.is_test?'是':'否',fmtTime(r.created_at),(r.awards||[]).join('、'),actLabel(r.activities),...fieldKeys.map(k=>f[k]==null?'':f[k]),atts].map(csvCell).join(','));
 }
 const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
 const a=document.createElement('a');
@@ -280,6 +308,7 @@ await enterApp(data.session);
 };
 $('signOut').onclick=async()=>{await sb.auth.signOut();rows=[];currentRow=null;await enterApp(null);setStatus('已退出登录。')};
 $('statusFilter').onchange=loadList;
+$('showTest').onchange=renderRows;
 $('searchBtn').onclick=loadList;
 $('refreshBtn').onclick=loadList;
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadList()}});
