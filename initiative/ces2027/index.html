@@ -543,45 +543,56 @@ document.getElementById("logo-detect").addEventListener("click",async()=>{
 function successHTML(p,status,manageToken){
   const link=SITE+"?p="+p.slug;
   const pending=status!=="approved";
+  const indiv=p.kind==="individual";
   return `<div style="text-align:center">
     <div style="font-size:44px">${pending?"🕊":"🎉"}</div>
     <h3>${pending?"响应已提交，正在核验":"响应成功，感谢共同站出来"}</h3>
-    <div class="sen">${pending?"Submitted — verification in progress. Your logo joins the public wall once verified.":"Thank you for standing together. Your logo is now on the public wall."}</div>
+    <div class="sen">${pending
+      ?(indiv?"Submitted — verification in progress. Your photo joins the public wall once verified.":"Submitted — verification in progress. Your logo joins the public wall once verified.")
+      :(indiv?"Thank you for standing together. Your photo is now on the public wall.":"Thank you for standing together. Your logo is now on the public wall.")}</div>
     ${p.logo_url?`<img src="${esc(p.logo_url)}" alt="${esc(p.name)}" style="max-height:84px;max-width:240px;object-fit:contain">`:""}
     ${p.name?`<div style="font-weight:700;font-size:19px;margin-top:8px">${esc(p.name)}</div>`:""}
     <div class="mini">${esc(p.country)}</div>
   </div>
   <div class="success-acts">
-    <div class="poster-sizes">
-      <button data-poster="9:16">下载专属海报 9:16<small style="display:block;font-weight:500">Download Poster</small></button>
-      <button data-poster="16:9">16:9</button>
-      <button data-poster="1:1">1:1</button>
-    </div>
     <button class="btn btn-navy" data-share>分享我的响应<small>Share My Commitment</small></button>
     <button class="btn btn-line" data-invite>邀请更多企业<small>Invite More Companies</small></button>
     <a class="btn btn-line" href="#wall" data-close-link>查看联合倡议名单<small>View Participants</small></a>
   </div>
   <p class="mini" style="margin-top:14px;word-break:break-all">专属链接 / Your link: ${esc(link)}<br>
   管理链接（撤回/修改，请妥善保存）/ Manage link (keep private): ${esc(link+"&manage="+manageToken)}</p>
-  <img class="poster-preview" data-preview hidden alt="Poster preview">`;
+`; }
+const SHARE_TITLE="CES 2027全球倡议：拒绝白嫖劳动力，尊重劳动价值｜CES 2027 Global Initiative: No to Unpaid Labor, Respect the Value of Work";
+function shareText(p){
+  const name=p.name||"我们";
+  return `${name} 已响应 CES 2027 全球倡议：拒绝白嫖劳动力，尊重劳动价值。让创新走向世界，让劳动赢得尊严。上传 Logo/照片加入全球联合倡议墙。\n${name} joined the CES 2027 Global Initiative: No to Unpaid Labor, Respect the Value of Work. Let Innovation Go Global. Let Work Be Respected. Upload your logo or photo and join the Global Wall of Commitment.\n${SITE}?p=${p.slug}`;
+}
+async function copyShare(text){
+  try{ await navigator.clipboard.writeText(text); alert("分享文案与链接已复制，请粘贴发送 / Share text and link copied — paste to send"); }
+  catch{ alert(text); }
 }
 function bindSuccess(box,p,manageToken){
-  box.querySelectorAll("[data-poster]").forEach(b=>b.addEventListener("click",async()=>{
-    b.disabled=true;
-    try{ await downloadPoster(p,b.dataset.poster,box.querySelector("[data-preview]")); }
-    catch(e){ alert(e.message); }
-    b.disabled=false;
-  }));
+  /* 预生成带二维码的专属海报图，点分享时作为文件一并分享（分享面板带缩略图） */
+  let posterFileReady=null;
+  posterFile(p).then(f=>{posterFileReady=f;}).catch(()=>{});
   box.querySelector("[data-share]").addEventListener("click",async()=>{
-    const link=SITE+"?p="+p.slug;
-    const text=`我们共同响应 CES 2027 全球倡议：尊重劳动价值，捍卫 AI 时代的劳动尊严。We stand together for the dignity of work in the age of AI. ${link}`;
-    if(navigator.share){ try{await navigator.share({title:"CES 2027 Global Initiative",text,url:link});}catch{} }
-    else{ await navigator.clipboard.writeText(text); alert("分享文案已复制 / Share text copied"); }
+    const link=SITE+"?p="+p.slug, text=shareText(p);
+    if(navigator.share){
+      const withFile=posterFileReady&&navigator.canShare&&navigator.canShare({files:[posterFileReady]})
+        ?{title:SHARE_TITLE,text,url:link,files:[posterFileReady]}:null;
+      try{ await navigator.share(withFile||{title:SHARE_TITLE,text,url:link}); return; }
+      catch(e){
+        if(e&&e.name==="AbortError") return;
+        if(withFile){ try{ await navigator.share({title:SHARE_TITLE,text,url:link}); return; }
+          catch(e2){ if(e2&&e2.name==="AbortError") return; } }
+      }
+    }
+    await copyShare(text);
   });
   box.querySelector("[data-invite]").addEventListener("click",async()=>{
-    const text=`诚邀贵企业共同响应 CES 2027 全球倡议：尊重劳动价值，捍卫 AI 时代的劳动尊严。Join the CES 2027 Global Initiative: ${SITE}`;
-    if(navigator.share){ try{await navigator.share({title:"CES 2027 Global Initiative",text,url:SITE});}catch{} }
-    else{ await navigator.clipboard.writeText(text); alert("邀请文案已复制 / Invitation copied"); }
+    const text=`诚邀共同响应 CES 2027 全球倡议：拒绝白嫖劳动力，尊重劳动价值。让创新走向世界，让劳动赢得尊严。上传 Logo/照片加入全球联合倡议墙。\nJoin the CES 2027 Global Initiative: No to Unpaid Labor, Respect the Value of Work. Let Innovation Go Global. Let Work Be Respected. Upload your logo or photo and join the Global Wall of Commitment.\n${SITE}`;
+    if(navigator.share){ try{await navigator.share({title:SHARE_TITLE,text,url:SITE});return;}catch(e){ if(e&&e.name==="AbortError")return; } }
+    await copyShare(text);
   });
   const cl=box.querySelector("[data-close-link]");
   if(cl) cl.addEventListener("click",closeModals);
@@ -693,17 +704,12 @@ async function showParticipant(slug,manageToken){
       <p style="color:#86632b;font-weight:600;margin:16px 0 0">让创新走向世界，让劳动赢得尊严。<br><span class="mini">Let Innovation Go Global. Let Work Be Respected.</span></p>
     </div>
     <div class="success-acts">
-      <div class="poster-sizes">
-        <button data-poster="9:16">下载专属海报 9:16<small style="display:block;font-weight:500">Download Poster</small></button>
-        <button data-poster="16:9">16:9</button>
-        <button data-poster="1:1">1:1</button>
-      </div>
       <button class="btn btn-navy" data-share>分享我的响应<small>Share My Commitment</small></button>
       <button class="btn btn-line" data-invite>邀请更多企业<small>Invite More Companies</small></button>
       <a class="btn btn-line" href="#wall" data-close-link>查看联合倡议名单<small>View Participants</small></a>
       ${manageToken?'<button class="btn btn-line" data-withdraw style="color:#a33;border-color:#d9a7a7">撤回响应<small>Withdraw Participation</small></button>':""}
     </div>
-    <img class="poster-preview" data-preview hidden alt="Poster preview">`;
+`;
     bindSuccess(box,p,manageToken||"");
     const w=box.querySelector("[data-withdraw]");
     if(w) w.addEventListener("click",async()=>{
@@ -804,12 +810,11 @@ async function makePoster(p,ratio){
   ctx.fillText("扫码查看响应页 / Scan to view",cx,H-H*0.034);
   return cv;
 }
-async function downloadPoster(p,ratio,preview){
-  const cv=await makePoster(p,ratio);
-  const url=cv.toDataURL("image/png");
-  if(preview){preview.src=url;preview.hidden=false;}
-  const a=document.createElement("a");
-  a.href=url;a.download=`CES2027-Initiative-${p.slug}-${ratio.replace(":","x")}.png`;a.click();
+async function posterFile(p){
+  const cv=await makePoster(p,"9:16");
+  const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
+  if(!blob) throw new Error("海报生成失败 / Poster generation failed");
+  return new File([blob],`CES2027-Initiative-${p.slug}.png`,{type:"image/png"});
 }
 
 /* 入口参数 */
