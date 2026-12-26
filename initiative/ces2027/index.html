@@ -246,7 +246,7 @@ footer a{color:#7a5a22;font-weight:600}
         <label class="logo-pick logo-drop" id="logo-drop">
           <div id="logo-preview"><span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传，或将 Logo 图片拖到这里<br>Click to upload, or drag your logo here</span></div>
           <div class="logo-cands" id="logo-cands"></div>
-          <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          <input type="file" id="logo-file" accept="image/*,.heic,.heif,.svg" hidden>
         </label>
         <p class="mini" style="margin:8px 0 0">Logo 将按原样公开展示，不会被重新绘制或修改 / Your logo is displayed as provided, never redrawn or altered</p>
       </div>
@@ -292,11 +292,11 @@ footer a{color:#7a5a22;font-weight:600}
         <input type="email" name="email" required maxlength="160"></label>
       <label class="field"><span>微信（选填） <small>/ WeChat (optional)</small></span>
         <input type="text" name="wechat" maxlength="80"></label>
-      <label class="field"><span>个人照片 <small>/ Personal Photo *</small></span>
+      <div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">个人照片 <small style="color:var(--muted);font-weight:500">/ Personal Photo *</small></span>
         <span class="logo-drop" id="photo-drop" style="display:block;text-align:center;border-radius:10px">
           <span id="photo-preview"><span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传个人照片<br>Click to upload your photo</span></span>
         </span>
-        <input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp" hidden></label>
+        <input type="file" id="photo-file" accept="image/*,.heic,.heif" hidden></div>
       <label class="field"><span>所在国家或地区 <small>/ Country or Region *</small></span>
         <select name="country" class="country-select" required></select></label>
       <label class="field"><span>职业（选填） <small>/ Occupation (optional)</small></span>
@@ -439,6 +439,65 @@ document.addEventListener("visibilitychange",()=>{
   if(!document.hidden&&!document.querySelector(".modal.open")) loadData();
 });
 
+
+/* 图片统一处理：HEIC/HEIF 与大图前端转 JPEG/PNG，失败明确双语提示，绝不静默 */
+function fileExt(f){return (f.name.split(".").pop()||"").toLowerCase();}
+function isHeic(f){return /heic|heif/.test(f.type)||["heic","heif"].includes(fileExt(f));}
+let heicLibPromise=null;
+function loadHeicLib(){
+  if(window.heic2any) return Promise.resolve();
+  if(!heicLibPromise) heicLibPromise=new Promise((res,rej)=>{
+    const sc=document.createElement("script"); sc.src="heic2any.min.js";
+    sc.onload=()=>window.heic2any?res():rej(new Error("heic lib missing"));
+    sc.onerror=()=>{heicLibPromise=null;rej(new Error("heic lib load failed"));};
+    document.head.appendChild(sc);});
+  return heicLibPromise;
+}
+function decodeImage(blob){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(blob), img=new Image();
+    img.onload=()=>res({img,url});
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("decode failed"));};
+    img.src=url;});
+}
+async function normalizeImage(file,opts){
+  const maxDim=opts.maxDim, outType=opts.outType; // image/jpeg 照片 / image/png Logo
+  if(!file) throw new Error("未选择图片 / No image selected");
+  if(file.size>30*1024*1024) throw new Error("图片超过 30MB，请换一张较小的 / Image is over 30MB, please choose a smaller one");
+  const ext=fileExt(file);
+  if(opts.allowSvg&&(file.type==="image/svg+xml"||ext==="svg")) return file;
+  const looksImage=/^image\//.test(file.type)||isHeic(file)||["png","jpg","jpeg","webp","gif","bmp","avif"].includes(ext);
+  if(!looksImage) throw new Error("所选文件不是图片，请重新选择照片 / That file is not an image, please choose a photo");
+  let blob=file;
+  let decoded=null;
+  try{ decoded=await decodeImage(blob); }
+  catch(e){
+    if(!isHeic(file)) throw new Error("这张图片无法读取，请换一张照片重试 / This image could not be read, please try another photo");
+    await loadHeicLib();
+    let out=await window.heic2any({blob:file,toType:"image/jpeg",quality:0.9});
+    if(Array.isArray(out)) out=out[0];
+    blob=out;
+    decoded=await decodeImage(blob);
+  }
+  const {img,url}=decoded;
+  const scale=Math.min(1,maxDim/Math.max(img.naturalWidth,img.naturalHeight));
+  const needConvert=isHeic(file)||scale<1||file.size>2.5*1024*1024||blob!==file;
+  if(!needConvert){ URL.revokeObjectURL(url); return file; }
+  const cv=document.createElement("canvas");
+  cv.width=Math.max(1,Math.round(img.naturalWidth*scale));
+  cv.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);
+  const outBlob=await new Promise(r=>cv.toBlob(r,outType,0.88));
+  if(!outBlob) throw new Error("图片处理失败，请换一张照片重试 / Image processing failed, please try another photo");
+  const name=file.name.replace(/\.[^.]*$/,"")+(outType==="image/png"?".png":".jpg");
+  return new File([outBlob],name,{type:outType});
+}
+function showUploadError(statusId,msg){
+  const st=document.getElementById(statusId);
+  if(st){st.className="status error";st.textContent=msg;st.scrollIntoView({behavior:"smooth",block:"center"});}
+}
+
 /* Logo 识别与上传 */
 let logoFile=null, logoUrlChosen="";
 const logoPreview=document.getElementById("logo-preview");
@@ -446,12 +505,21 @@ function setLogoPreview(src){
   logoPreview.innerHTML=src?`<img src="${esc(src)}" alt="Logo">`:
    '<span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传，或将 Logo 图片拖到这里<br>Click to upload, or drag your logo here</span>';
 }
-function acceptLogoFile(file){
+async function acceptLogoFile(file){
   if(!file) return;
-  if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){alert("请上传 PNG、JPG、WebP 或 SVG 格式的 Logo / Please upload a PNG, JPG, WebP or SVG logo");return;}
-  logoFile=file; logoUrlChosen=""; setLogoPreview(URL.createObjectURL(logoFile));
+  logoPreview.innerHTML='<span class="mini">图片处理中… / Processing image…</span>';
+  try{
+    logoFile=await normalizeImage(file,{maxDim:1200,outType:"image/png",allowSvg:true});
+    logoUrlChosen=""; setLogoPreview(URL.createObjectURL(logoFile));
+  }catch(err){
+    logoFile=null; setLogoPreview("");
+    showUploadError("company-status",err.message);
+  }
 }
-document.getElementById("logo-file").addEventListener("change",e=>{const f=e.target.files[0]||null;if(f){acceptLogoFile(f);openModal("modal-company");}});
+document.getElementById("logo-file").addEventListener("change",e=>{
+  const f=e.target.files[0]||null; e.target.value="";
+  if(f){openModal("modal-company");acceptLogoFile(f);}
+});
 const logoDrop=document.getElementById("logo-drop");
 ["dragenter","dragover"].forEach(ev=>logoDrop.addEventListener(ev,e=>{e.preventDefault();logoDrop.classList.add("drag");}));
 ["dragleave","drop"].forEach(ev=>logoDrop.addEventListener(ev,e=>{e.preventDefault();logoDrop.classList.remove("drag");}));
@@ -466,7 +534,7 @@ document.getElementById("logo-detect").addEventListener("click",async()=>{
     box.innerHTML=(d.candidates||[]).map(u=>
       `<button type="button" data-logo="${esc(u)}"><img src="${esc(u)}" alt="Logo candidate" onerror="this.parentNode.remove()"></button>`).join("")
       ||'<span class="mini">未识别到 Logo，请手动上传 / No logo found, please upload manually</span>';
-    box.querySelectorAll("[data-logo]").forEach(b=>b.addEventListener("click",()=>{
+    box.querySelectorAll("[data-logo]").forEach(b=>b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();
       logoUrlChosen=b.dataset.logo; logoFile=null; setLogoPreview(logoUrlChosen);}));
   }catch(err){box.innerHTML=`<span class="mini">${esc(err.message)}</span>`;}
 });
@@ -556,11 +624,21 @@ document.getElementById("form-company").addEventListener("submit",async e=>{
 /* 个人照片 */
 let photoFile=null;
 document.getElementById("photo-drop").addEventListener("click",()=>document.getElementById("photo-file").click());
-document.getElementById("photo-file").addEventListener("change",e=>{
-  const f=e.target.files[0]||null; if(!f) return;
-  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert("请上传 PNG、JPG 或 WebP 格式的照片 / Please upload a PNG, JPG or WebP photo");return;}
-  photoFile=f;
-  document.getElementById("photo-preview").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Photo" style="max-height:180px;max-width:100%;object-fit:contain;border-radius:8px">`;
+document.getElementById("photo-file").addEventListener("change",async e=>{
+  const f=e.target.files[0]||null; e.target.value="";
+  if(!f) return;
+  const prev=document.getElementById("photo-preview");
+  prev.innerHTML='<span class="mini">照片处理中… / Processing photo…</span>';
+  try{
+    photoFile=await normalizeImage(f,{maxDim:1600,outType:"image/jpeg"});
+    prev.innerHTML=`<img src="${URL.createObjectURL(photoFile)}" alt="Photo" style="max-height:180px;max-width:100%;object-fit:contain;border-radius:8px">`;
+    const st=document.getElementById("individual-status");
+    if(st&&st.className.includes("error")){st.className="status";st.textContent="";}
+  }catch(err){
+    photoFile=null;
+    prev.innerHTML='<span class="logo-drop-icon">＋</span><span class="mini" style="display:block;margin-top:6px">点击上传个人照片<br>Click to upload your photo</span>';
+    showUploadError("individual-status",err.message);
+  }
 });
 /* 个人提交 */
 document.getElementById("form-individual").addEventListener("submit",async e=>{
