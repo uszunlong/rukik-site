@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T00:31:30Z",
+ "generated_at": "2026-12-26T16:21:59Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 37
+   "article_count": 38
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -258,6 +258,25 @@
   }
  ],
  "articles": [
+  {
+   "id": "ecdaec11-e938-4d79-a447-85fc153682c6",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "CES 2027联想门票攻略：走进拉斯维加斯Sphere，体验全球顶级视觉盛宴！",
+   "summary": "1月6日联想Tech World登陆Sphere，普通CES观众也能免费领票。领票时间地点、成功率技巧、当天行程与安检禁带清单，一篇讲清。",
+   "topics": [],
+   "date": "2026-12-26",
+   "cover": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/article-images/8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee/ecdaec11-e938-4d79-a447-85fc153682c6/hero-author-1798301942110.jpg",
+   "published_at": "2026-12-26 16:21:35.516029+00",
+   "url": "https://rukik.com/a/ecdaec11-e938-4d79-a447-85fc153682c6",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "e0093f63-47a5-4e55-8eab-09b3f40cd78b",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
