@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CES 2027 全球倡议后台｜Initiative Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--navy:#10294f;--gold:#b98f3e;--line:#dde4ee;--muted:#5b6b82}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#16263f;font:15px/1.6 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+header{background:#0a1a33;color:#fff;padding:20px 4%}header b{font-size:20px}header span{color:#e3c68e}
+main{max-width:1180px;margin:24px auto;padding:0 18px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px}
+input,select{padding:10px 12px;border:1px solid #bac5d3;border-radius:7px;font:inherit}
+.btn{border:1px solid var(--gold);background:#fff;color:#86632b;padding:9px 18px;border-radius:7px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--gold);color:#fff}.btn.danger{border-color:#d9a7a7;color:#a33}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+td img{max-height:44px;max-width:110px;object-fit:contain}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pending{background:#fff3d6;color:#86632b}.approved{background:#e2f4e5;color:#256b35}
+.rejected,.withdrawn{background:#f6e3e3;color:#a33}
+#status{margin:12px 0;color:#86632b;white-space:pre-wrap}#status.error{color:#a33}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><b>CES 2027 全球倡议后台</b> <span>Initiative Admin</span></header>
+<main>
+  <div class="card" id="login-card">
+    <h3 style="margin-top:0">管理员登录 / Admin Sign In</h3>
+    <div class="row">
+      <input id="email" type="email" placeholder="管理员邮箱 Admin email" style="min-width:260px">
+      <input id="password" type="password" placeholder="密码 Password" autocomplete="current-password">
+      <button class="btn primary" id="pw-login">密码登录</button>
+      <button class="btn" id="otp-login">邮箱验证码登录</button>
+    </div>
+    <p><small>仅 RUKIK 管理员账号可进入。Admin accounts only.</small></p>
+  </div>
+  <div id="status"></div>
+  <div id="panel" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <b id="summary">响应管理</b>
+        <span class="row">
+          <select id="filter"><option value="">全部状态</option><option value="pending">待核验 pending</option>
+          <option value="approved">已公开 approved</option><option value="rejected">已拒绝 rejected</option>
+          <option value="withdrawn">已撤回 withdrawn</option></select>
+          <button class="btn" id="refresh">刷新</button>
+          <button class="btn" id="logout">退出</button>
+        </span>
+      </div>
+      <div style="overflow-x:auto;margin-top:14px"><table>
+        <thead><tr><th>Logo</th><th>名称 / 类型</th><th>国家地区</th><th>官网 / 代表 / 邮箱</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">生成企业专属邀请链接 / Create Invitation Link</h3>
+      <div class="grid">
+        <input id="inv-name" placeholder="企业或机构名称 *">
+        <input id="inv-country" placeholder="国家或地区（如 China 中国）">
+        <input id="inv-website" placeholder="官方网站">
+        <input id="inv-logo" placeholder="Logo 图片 URL（可选）">
+        <input id="inv-rep" placeholder="授权代表（可选）">
+        <input id="inv-email" placeholder="联系邮箱（可选）">
+        <select id="inv-kind"><option value="company">企业 Company</option><option value="organization">机构 Organization</option></select>
+      </div>
+      <button class="btn primary" id="inv-create">生成邀请链接</button>
+      <div id="inv-result" style="margin-top:12px;word-break:break-all"></div>
+      <div id="inv-list" style="margin-top:14px"></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://yzgzgtrqrmarfjftgbwt.supabase.co';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z3pndHJxcm1hcmZqZnRnYnd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyOTkzNjksImV4cCI6MjEwNzg3NTM2OX0.SORkmMkYrorMPHdDBwgyG8bRIJRi7hhhLHKe5mvQCnc';
+const EF=SUPABASE_URL+'/functions/v1/initiative2027';
+const sb=createClient(SUPABASE_URL,ANON);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setStatus(t,err){$('status').textContent=t||"";$('status').className=err?"error":"";}
+async function api(body){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) throw new Error("未登录");
+  const r=await fetch(EF,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.ok===false) throw new Error(d.error||"请求失败");
+  return d;
+}
+let rows=[];
+async function load(){
+  setStatus("加载中…");
+  try{
+    const d=await api({action:"admin_list"});
+    rows=d.participants||[];
+    $('login-card').hidden=true;$('panel').hidden=false;
+    const c=s=>rows.filter(r=>r.status===s).length;
+    $('summary').textContent=`响应管理：共 ${rows.length}（待核验 ${c('pending')} · 已公开 ${c('approved')} · 已拒绝 ${c('rejected')} · 已撤回 ${c('withdrawn')}）`;
+    render();
+    $('inv-list').innerHTML=(d.invites||[]).map(i=>
+      `<div><small>${esc(i.name)} · ${i.used_at?"已确认":"待确认"} · </small>https://rukik.com/initiative/ces2027/?invite=${esc(i.token)}</div>`).join("");
+    setStatus("");
+  }catch(e){ setStatus(e.message,true); }
+}
+function render(){
+  const f=$('filter').value;
+  $('rows').innerHTML=rows.filter(r=>!f||r.status===f).map(r=>`<tr>
+    <td>${r.logo_url?`<img src="${esc(r.logo_url)}" alt="">`:"<small>无</small>"}</td>
+    <td><b>${esc(r.name)}</b>${r.is_test?' <span class="tag rejected">测试</span>':""}<br><small>${esc(r.kind)} · ${esc(r.slug)}${r.is_public?"":" · 不公开"}</small></td>
+    <td>${esc(r.country)}</td>
+    <td><small>${esc(r.website)}<br>${esc(r.representative)}<br>${esc(r.email)}${r.occupation?"<br>"+esc(r.occupation):""}</small></td>
+    <td><span class="tag ${esc(r.status)}">${esc(r.status)}</span></td>
+    <td><small>${new Date(r.created_at).toLocaleString()}</small></td>
+    <td><div class="row">
+      ${r.status!=="approved"?`<button class="btn primary" data-act="approved" data-id="${r.id}">通过公开</button>`:""}
+      ${r.status!=="rejected"?`<button class="btn" data-act="rejected" data-id="${r.id}">拒绝</button>`:""}
+      ${r.status==="approved"?`<button class="btn" data-act="withdrawn" data-id="${r.id}">下墙</button>`:""}
+      <button class="btn danger" data-del="${r.id}">删除</button>
+    </div></td></tr>`).join("")||'<tr><td colspan="7"><small>暂无记录</small></td></tr>';
+  document.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{
+    await api({action:"admin_set_status",id:b.dataset.id,status:b.dataset.act});load();});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("确认删除该记录？"))return;
+    await api({action:"admin_delete",id:b.dataset.del});load();});
+}
+$('filter').onchange=render;
+$('refresh').onclick=load;
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload();};
+$('pw-login').onclick=async()=>{
+  const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error){setStatus(error.message,true);return;} load();
+};
+$('otp-login').onclick=async()=>{
+  const {error}=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:false}});
+  setStatus(error?error.message:"登录链接已发送到邮箱，点开后回到本页。",!!error);
+};
+$('inv-create').onclick=async()=>{
+  try{
+    const d=await api({action:"admin_create_invite",name:$('inv-name').value.trim(),
+      country:$('inv-country').value.trim(),website:$('inv-website').value.trim(),
+      logo_url:$('inv-logo').value.trim(),representative:$('inv-rep').value.trim(),
+      email:$('inv-email').value.trim(),kind:$('inv-kind').value});
+    const link="https://rukik.com/initiative/ces2027/?invite="+d.invite.token;
+    $('inv-result').innerHTML=`邀请链接：<a href="${link}">${link}</a> <button class="btn" id="inv-copy">复制</button>`;
+    $('inv-copy').onclick=()=>navigator.clipboard.writeText(link);
+    load();
+  }catch(e){setStatus(e.message,true);}
+};
+sb.auth.getSession().then(({data:{session}})=>{if(session)load();});
+</script>
+</body>
+</html>
