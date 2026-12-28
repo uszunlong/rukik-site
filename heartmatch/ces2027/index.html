@@ -289,7 +289,8 @@ footer a{color:var(--muted)}
       <h2 style="margin:6px 0" data-i18n="successTitle">缘分已开启，接下来的故事由你们书写。</h2>
       <p class="muted" data-i18n="successSub">你们都点了「心动」，微信号已互显。加个微信，约定一起逛展的时间吧。</p>
       <div id="successWechat"></div>
-      <button class="cta" id="successGoBtn" type="button" data-i18n="goBuddies">查看我的心动搭子</button>
+      <button class="cta" id="successContinueBtn" type="button" data-i18n="continueOpen">继续摇一位（其他空闲时段）</button>
+      <button class="cta plain" id="successGoBtn" type="button" data-i18n="goBuddies">查看我的心动搭子</button>
       <button class="cta plain" id="successCloseBtn" type="button" data-i18n="close">关闭</button>
     </div>
   </div>
@@ -337,7 +338,7 @@ needLogin:'登录后即可参与（与 RUKIK App 同一账号）',loginOk:'登�
 errNickname:'请填写昵称',errAge:'年龄需为 18–99',errGender:'请选择性别',errWant:'请选择希望认识的对象',errSlots:'请至少选择一个可一起见面的时间',errAdult:'请确认已年满 18 周岁',errWechat:'请填写微信号（双向心动后才会展示给对方）',errWechatRequired:'开盒前请先补填微信号，双向心动后才会展示给对方。',
 errSave:'保存失败，请稍后再试',errNetwork:'网络连接失败，请检查网络后重试',errAgeRange:'期望年龄范围不对：下限和上限需在 18–120 之间，且下限不能大于上限',errSession:'登录已过期，请重新登录后再保存',errRate:'操作太频繁，请稍等一分钟再试',errPhotoPath:'照片状态异常，请重新选择照片后再保存',errIntent:'意向选择有误，请重新选择后再保存',errOpen:'开盒失败，请稍后再试',errGeneric:'操作失败，请稍后再试',dailyLimit:'今天的开启次数已用完，明天再来遇见缘分吧。',
 waitingBanner:'你正在等待缘分中。关闭网页后无法保证及时收到匹配通知，建议保持页面打开或用 RUKIK App 接收通知。',waitingCancelled:'已取消等待',
-heartSent:'已心动，等待对方确认。关闭网页后无法保证及时收到通知，建议保持页面打开或用 App 接收。',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
+heartSent:'已心动，等待对方确认。你可以继续摇下一位，等待中的心动会保留。关闭网页后无法保证及时收到通知，建议保持页面打开或用 App 接收。',slotsFull:'你的观展时段已全部有确认的约会，暂时不能再摇人。取消某个约会后即可继续。',continueOpen:'继续摇一位（其他空闲时段）',passed:'已跳过，正在为你再遇一次…',blocked:'已拉黑，你们不会再相互匹配',reported:'举报已提交，我们会尽快处理',
 reportPrompt:'请简单说明举报原因：',blockConfirm:'拉黑后你们不会再相互匹配，确定吗？',
 pause:'暂停匹配',resume:'恢复匹配',paused:'已暂停匹配，你不会再被抽中',resumed:'已恢复匹配',
 cardActive:'你的名片正在参与匹配。',cardPaused:'你的名片已暂停匹配。',cardWithdrawn:'你已退出本活动。',cardNone:'你还没有活动名片。',
@@ -371,7 +372,7 @@ needLogin:'Sign in to join (same account as the RUKIK app)',loginOk:'Signed in',
 errNickname:'Please enter a nickname',errAge:'Age must be 18–99',errGender:'Please select your gender',errWant:'Please select who you want to meet',errSlots:'Please pick at least one time',errAdult:'Please confirm you are 18+',errWechat:'Please enter your WeChat ID (revealed only after a mutual Heart)',errWechatRequired:'Please add your WeChat ID before opening — it is revealed only after a mutual Heart.',
 errSave:'Save failed. Please try again shortly.',errNetwork:'Network connection failed. Check your connection and retry.',errAgeRange:'Preferred age range looks off: both values must be 18–120, and “from” cannot be greater than “to”.',errSession:'Your session expired. Please sign in again, then save.',errRate:'Too many tries — please wait a minute and retry.',errPhotoPath:'Photo state looks off. Please re-pick your photo, then save.',errIntent:'Your intent selections look off. Please re-pick them, then save.',errOpen:'Opening failed. Please try again shortly.',errGeneric:'Something went wrong. Please try again.',dailyLimit:'You have used today’s opens. Come back tomorrow.',
 waitingBanner:'You are waiting for fate. After closing this page we cannot guarantee timely notifications — keep it open or use the RUKIK app.',waitingCancelled:'Waiting cancelled',
-heartSent:'Heart sent — waiting for their confirmation. After closing this page notifications may be delayed; keep it open or use the app.',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
+heartSent:'Heart sent — waiting for their confirmation. You can keep opening; pending hearts are kept. After closing this page notifications may be delayed; keep it open or use the app.',slotsFull:'All your viewing slots already have confirmed meetups, so opening is paused. Cancel a meetup to continue.',continueOpen:'Keep opening (other free slots)',passed:'Skipped — meeting another…',blocked:'Blocked. You will not be matched again.',reported:'Report submitted. We will review it soon.',
 reportPrompt:'Briefly describe the reason:',blockConfirm:'After blocking, you will never be matched again. Continue?',
 pause:'Pause matching',resume:'Resume matching',paused:'Paused — you will not be drawn',resumed:'Matching resumed',
 cardActive:'Your card is in the matching pool.',cardPaused:'Your card is paused.',cardWithdrawn:'You have left this event.',cardNone:'You do not have an event card yet.',
@@ -642,14 +643,13 @@ function renderSlotPicker(container,m){
   container.innerHTML='';
   if(common.length<2)return ()=>common.slice();
   const agreed=(m.agreed_slots&&m.agreed_slots.length)?m.agreed_slots:common;
-  const sel=new Set(agreed.filter(x=>common.includes(x)));
-  if(!sel.size)common.forEach(x=>sel.add(x));
+  const sel=new Set([agreed.find(x=>common.includes(x))||common[0]]);
   const label=document.createElement('p');label.className='muted';label.style.margin='14px 0 8px';label.textContent=t('pickSlots');
   const chips=document.createElement('div');chips.className='chips';chips.style.justifyContent='center';
   common.forEach(v=>{
     const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=slotLabel(v);
     b.classList.toggle('on',sel.has(v));
-    b.onclick=()=>{sel.has(v)?sel.delete(v):sel.add(v);b.classList.toggle('on',sel.has(v));};
+    b.onclick=()=>{sel.clear();sel.add(v);chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));};
     chips.appendChild(b);
   });
   container.appendChild(label);container.appendChild(chips);
@@ -688,7 +688,7 @@ async function startOpening(){
   if(!r.ok){
     ovHide();
     if(r.error==='wechat_required'){promptWechatFill();return;}
-    toast(r.error==='daily_limit'?t('dailyLimit'):(r.error==='event_not_open'||r.error==='event_closed')?t('closed'):t('errOpen'));
+    toast(r.error==='slots_full'?t('slotsFull'):r.error==='daily_limit'?t('dailyLimit'):(r.error==='event_not_open'||r.error==='event_closed')?t('closed'):t('errOpen'));
     return;
   }
   if(isMatched(r)){
@@ -739,6 +739,7 @@ $('passBtn').onclick=async()=>{
 };
 $('resultLater').onclick=()=>{ovHide();};
 $('successCloseBtn').onclick=()=>ovHide();
+$('successContinueBtn').onclick=()=>{startOpening();};
 $('successGoBtn').onclick=()=>{ovHide();show('buddies');loadBuddies();};
 $('keepWaitingBtn').onclick=()=>{ovHide();startPolling();};
 $('cancelWaitingBtn').onclick=async()=>{
