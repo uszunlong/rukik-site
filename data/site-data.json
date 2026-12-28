@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T13:55:50Z",
+ "generated_at": "2026-12-28T14:39:13Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -27,7 +27,7 @@
    ],
    "specialties": [],
    "tagline": "",
-   "article_count": 40
+   "article_count": 41
   },
   {
    "id": "69933229-f9df-4384-bf2e-86682f09fd30",
@@ -258,6 +258,25 @@
   }
  ],
  "articles": [
+  {
+   "id": "679eab59-436a-4b93-a750-8e3c22b67eab",
+   "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+   "expert_name": "黄梦奇",
+   "title": "CES媒体观察：六十年科技兴衰，那些曾经改变世界的企业如今在哪里？",
+   "summary": "2027年CES迎来六十周年。从1967年的一台电视机、一部收音机，到今天的人工智能与机器人，那些曾经改变世界的科技企业如今在哪里？RCA、柯达、诺基亚、英伟达的兴衰，藏着五条企业生存法则。",
+   "topics": [],
+   "date": "2026-12-28",
+   "cover": null,
+   "published_at": "2026-12-28 14:23:40.840601+00",
+   "url": "https://rukik.com/a/679eab59-436a-4b93-a750-8e3c22b67eab",
+   "author": {
+    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
+    "name": "黄梦奇",
+    "title": "律师",
+    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/306ba99b-c7d6-4a11-9628-a532fa300a25/21c0b740-f8be-44f7-9e8c-b971afc94d28.jpg",
+    "slug": "mengqi-huang"
+   }
+  },
   {
    "id": "8879ef2d-78c9-4627-b10e-cb354e572d59",
    "expert_id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
