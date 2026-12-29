@@ -2126,20 +2126,23 @@
  },
  {
   "type": "evening",
-  "name": "CES 2027 Afterparty & Demo Day (EPIC Connector)",
+  "name": "CES 2027 Afterparty & Demo Day",
   "cn": "AI创业者Afterparty与演示日",
-  "host": "EPIC Connector (FounderGro Events)",
+  "host": "EPIC Connector / Walnut AI（Partners：Biuty、LightHouse、TopTier League）",
   "cat": "AI演示日+Afterparty",
   "track": "AI/机器人/深科技",
   "date": "2027-01-08",
-  "start": "15:00:00",
-  "end": "17:30:00",
+  "start": "15:00",
+  "end": "17:30",
   "entry": "申请审核（优先投资人、有traction创始人、前沿研究者）",
-  "price": "普通票$50口径；Dapping口径为申请免费、Demo Pitch票$50（以Luma最新票种为准）",
-  "link": "https://luma.com/ces27",
+  "price": "普通票 $50（Luma实查）",
+  "link": "https://luma.com/CES27",
   "audience": "AI创始人、研究者、运营者、投资人（200+精选）",
-  "desc": "地点：Las Vegas Strip（审核后共享确切地点），Las Vegas Strip, Clark County, NV（确认后告知）（Strip）；CES 60周年Day3场：精选AI创业5分钟快速演示；三大前沿圆桌（Physical AI从演示到部署、Agents at Work、2027前沿融资）；演示后200+精选Networking。往届在场机构含Acorn Pacific Ventures、Ant Strategic Investment、Macquarie、Kingsoft Strategic Investment等（往届口径） 嘉宾/演示：演讲者待公布；演示创业项目精选 备注：票价两源口径不一（Luma $50 vs Dapping免费申请），购票前以Luma票种页为准",
-  "note": "Luma申请审核，名额有限；想上台演示需Demo Pitch票并提前申请"
+  "desc": "地点：Las Vegas, Clark County, NV（确切地址Luma未公开，审核/报名后以主办方通知为准）。CES 60周年Day 3场：Startup Demo Day精选AI创业公司5分钟快速演示（从stealth团队到前沿研究产品化）；Frontier Panels三场——Physical AI: From Demo to Deployment（机器人走出展台进入家庭与工厂）、Agents at Work（Agentic AI的真实价值与缺口）、Funding the Frontier in 2027（投资人布局AI、机器人与深科技）。提供轻食与饮品，演示后200+精选创始人、投资人、研究者Networking。嘉宾/演示：Bei Zhang（Stealth, ex-Shanda）、Ziqi（Biuty AI联合创始人）、Vincent（LightHouse创始人）、Aadeel Akhtar（PSYONIC创始人兼CEO）、Jack Walters（HapWare创始人兼CEO）、Ark Zhang（iSpiral AI创始人）、Jose Mier（IQ Pulse创始人）、Truman Lu（MOSS AI CMO）、D. Christopher Keil（Cognitum One CEO）、Isabelle Von（Oravita联合创始人）、Arthur Zhang（HSL Human Agency Technologies创始人）、Trey Hewell（E-Circuit Motors）、Weiwei Chen（EmbodyX CEO）、Qiwei Li（Rxlab Limited创始人）、Juho Alatalo（Burgstall Labs创始人）等。往届在场机构含Acorn Pacific Ventures、Ant Strategic Investment、Macquarie、Kingsoft Strategic Investment等（往届口径）。",
+  "note": "Luma申请审核，名额有限；赞助/商务合作 lois.sun@epicconnector.io",
+  "posters": [
+   "posters/ces27-afterparty-demo-day-2027.jpg"
+  ]
  },
  {
   "type": "evening",
