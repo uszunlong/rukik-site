@@ -3781,5 +3781,56 @@
   "posters": [
    "posters/us-listing-summit-2027.jpg"
   ]
+ },
+ {
+  "type": "daytime",
+  "name": "Before CES: New Year Innovation Brunch",
+  "cn": "CES 前新年创新早午餐",
+  "host": "Innovation Bay Area",
+  "cat": "CES 前交流早午餐",
+  "track": "创始人 · 投资者 · 科技人士",
+  "date": "2027-01-03",
+  "start": "09:30",
+  "end": "11:30",
+  "entry": "免费注册（Luma报名）",
+  "price": "免费",
+  "link": "https://luma.com/ax14duke",
+  "audience": "创始人、投资者、科技人士",
+  "desc": "地点：19600 Stevens Creek Blvd, Cupertino, CA 95014（硅谷 Cupertino，非拉斯维加斯）；CES 2027 开幕前的新年创新早午餐交流，聊 AI 趋势与 CES 观察。",
+  "note": ""
+ },
+ {
+  "type": "daytime",
+  "name": "CES Investment Breakfast",
+  "cn": "CES 投资早餐",
+  "host": "TechHub International",
+  "cat": "投资早餐 / Networking",
+  "track": "技术创新 · 资本 · 未来机遇",
+  "date": "2027-01-08",
+  "start": "08:00",
+  "end": "10:00",
+  "entry": "免费注册（Luma报名）",
+  "price": "免费",
+  "link": "https://luma.com/3l29ski0",
+  "audience": "投资者、创始人、科技人士",
+  "desc": "地点：2901 Tasman Dr, Santa Clara, CA 95054（硅谷 Santa Clara，非拉斯维加斯）；投资早餐交流，主题技术创新、资本与未来机遇。",
+  "note": ""
+ },
+ {
+  "type": "daytime",
+  "name": "Ulight Society Inaugural Salon | The World We Are Living Through",
+  "cn": "Ulight Society 首届思想沙龙",
+  "host": "ULight Society LLC",
+  "cat": "思想沙龙",
+  "track": "思想交流 · 跨界对话",
+  "date": "2027-01-16",
+  "start": "10:00",
+  "end": "13:00",
+  "entry": "审核制，限约30人（Luma报名）",
+  "price": "$200",
+  "link": "https://luma.com/6ltbd8iy",
+  "audience": "思想沙龙参与者（限约30人）",
+  "desc": "地点：Elliston Vineyards, Sunol, CA（具体街道未公开）；Ulight Society 首届沙龙，主旨演讲 Shesh S，限约30人。",
+  "note": ""
  }
 ]
