@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUKIK · CES 2027 活动与展商指南</title>
-<meta name="description" content="RUKIK 整理：CES 2027 晚间After Party 143场、白天活动76场、展商3833家，及2027年1月5日全球科技企业家系列活动。AI懂很多，Rukik更懂您。">
+<meta name="description" content="RUKIK 整理：CES 2027 晚间After Party 143场、白天活动76场、展商4536家，及2027年1月5日全球科技企业家系列活动。AI懂很多，Rukik更懂您。">
 <meta property="og:title" content="RUKIK · CES 2027 活动与展商指南">
-<meta property="og:description" content="143场晚间活动 · 76场白天活动 · 3833家展商 · 1月5日全球科技企业家系列活动">
+<meta property="og:description" content="143场晚间活动 · 76场白天活动 · 4536家展商 · 1月5日全球科技企业家系列活动">
 <meta property="og:image" content="https://rukik.com/ces2027/guide/posters/gala-cn-sponsor.jpg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#faf6ec;color:#14213d}
@@ -34,7 +34,7 @@ footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-he
 <header><img src="seal.png" alt="Rukik">
 <h1>RUKIK · CES 2027 <span class="gold">活动与展商指南</span></h1>
 <p class="slogan">AI懂很多，Rukik更懂您 · RUKIK 整理</p>
-<div class="stats"><span>晚间 After Party 143 场</span><span>白天活动 76 场</span><span>展商 3,833 家</span><span>2027-01-04 至 01-09 · 拉斯维加斯 · 另含1月11日硅谷沙龙、1月16日闭门沙龙</span></div>
+<div class="stats"><span>晚间 After Party 143 场</span><span>白天活动 76 场</span><span>展商 4,536 家</span><span>2027-01-04 至 01-09 · 拉斯维加斯 · 另含1月11日硅谷沙龙、1月16日闭门沙龙</span></div>
 </header>
 <main>
 <h2>★ RUKIK 自有活动 · 2027年1月5日全球科技企业家系列活动</h2>
@@ -75,15 +75,15 @@ footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-he
 <button class="more" id="emore" style="display:none">加载更多</button>
 
 <h2>CES 2027 展商大全</h2>
-<p class="sub">共 3,833 家展商（已合并自有统计名单补入 760 家）。可按公司名搜索，或按国家、展区筛选；官网与展商详情页可直达。</p>
-<div class="filters"><input id="xq" placeholder="搜索展商名称…">
+<p class="sub">共 4,536 家展商（2026-12-29 按 CES 官方展商目录全量核验，按官方 ID 去重）。可按公司名、国家地区、行业、展厅/展位搜索筛选；地址、官网与公开商务联系方式见每家详情。</p>
+<div class="filters"><input id="xq" placeholder="搜索展商名称 / 国家 / 行业 / 展厅 / 展位…">
 <select id="xcountry"><option value="">全部国家</option></select>
 <select id="xpav"><option value="">全部展区</option></select></div>
 <p class="count" id="xcount">加载中…</p><div id="xlist"></div>
 <button class="more" id="xmore" style="display:none">加载更多</button>
 </main>
 <footer>RUKIK 整理 · AI懂很多，Rukik更懂您<br>
-活动与展商信息来自公开渠道整理，展商名单已合并自有统计名单（补入 760 家，共 3,833 家），未逐条核实，时间、地点、票价与准入以各主办方及参展商官方信息为准，报名前请核对链接页面。<br>
+活动与展商信息来自公开渠道整理，展商名单于 2026-12-29 按 CES 官方展商目录全量核验（共 4,536 家，按官方 ID 去重），联系方式仅列官方公开的商务信息、未公开者标注待核验，时间、地点、票价与准入以各主办方及参展商官方信息为准，报名前请核对链接页面。<br>
 本页所列 RUKIK 系列活动为独立活动，非 CES/CTA 官方活动；CES® 为 CTA 注册商标，本页仅作时间与地点背景说明。<br>
 联系：hello@rukik.com</footer>
 <div id="lb" onclick="this.style.display='none'"><img id="lbi" alt=""></div>
@@ -110,10 +110,12 @@ const fill=(id,key)=>{const m={};d.forEach(x=>{if(x[key])m[x[key]]=(m[x[key]]||0
 Object.keys(m).sort((a,b)=>m[b]-m[a]).forEach(v=>document.getElementById(id).add(new Option(v+' ('+m[v]+')',v)));};
 fill('xcountry','country');fill('xpav','pavilion');filterX();});
 function filterX(){const qs=xq.value.toLowerCase().trim().split(/\s+/).filter(Boolean),c=xcountry.value,p=xpav.value;
-xf=XF.filter(x=>{const hay=[x.name,x.country,x.city,x.pavilion,x.venue,x.hall,x.booth,x.desc].filter(Boolean).join(' ').toLowerCase();return(!c||x.country==c)&&(!p||x.pavilion==p)&&qs.every(w=>hay.includes(w));});
+xf=XF.filter(x=>{const hay=[x.name,x.name_zh,x.country,x.country_raw,x.city,x.pavilion,x.venue,x.hall,x.booth,x.address,x.phone,x.email,x.exhid,(x.categories||[]).join(' '),(x.booths||[]).map(b=>[b.venue,b.hall,b.booth].join(' ')).join(' '),x.desc].filter(Boolean).join(' ').toLowerCase();return(!c||x.country==c)&&(!p||x.pavilion==p)&&qs.every(w=>hay.includes(w));});
 xs=0;xlist.innerHTML='';xcount.textContent='共 '+xf.length+' 家展商';moreX();}
 function moreX(){const s=xf.slice(xs,xs+PAGE);xs+=s.length;
-xlist.insertAdjacentHTML('beforeend',s.map(x=>'<div class="item"><h3>'+esc(x.name)+'</h3><div class="meta">'+[x.country,x.city,x.pavilion,x.venue,x.hall,x.booth?'展位 '+x.booth:''].filter(Boolean).map(esc).join(' · ')+link(x.web,'官网 →')+link(x.detail,'详情页 →')+'</div>'+(x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div>').join(''));
+xlist.insertAdjacentHTML('beforeend',s.map(x=>{const booths=(x.booths&&x.booths.length)?x.booths.map(b=>[b.venue,b.hall,b.booth?'展位 '+b.booth:''].filter(Boolean).join(' · ')).join('；'):[x.venue,x.hall,x.booth?'展位 '+x.booth:''].filter(Boolean).join(' · ');
+const contact=[x.phone?'电话 <a href="tel:'+esc(x.phone.replace(/[^+0-9]/g,''))+'">'+esc(x.phone)+'</a>':'',x.email?'邮箱 <a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':''].filter(Boolean).join(' · ');
+return '<div class="item"><h3>'+esc(x.name)+(x.name_zh?' <span style="color:#8a6d1a;font-size:14px">'+esc(x.name_zh)+'</span>':'')+'</h3><div class="meta">'+[x.country,x.city,x.pavilion,(x.categories||[]).join(' / ')].filter(Boolean).map(esc).join(' · ')+'</div><div class="meta">'+esc(booths)+link(x.web,'官网 →')+link(x.detail,'CES官方详情 →')+(x.contact_page?link(x.contact_page,'联系页 →'):'')+'</div>'+(x.address?'<div class="meta">'+esc(x.address)+'</div>':'')+(contact?'<div class="meta">'+contact+'</div>':'')+(x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div>';}).join(''));
 xmore.style.display=xs<xf.length?'block':'none';}
 ['xq','xcountry','xpav'].forEach(id=>document.getElementById(id).addEventListener('input',filterX));
 xmore.onclick=moreX;
