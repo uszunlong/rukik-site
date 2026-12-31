@@ -68,7 +68,7 @@ footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-he
 </div>
 
 <h2>CES 2027 活动指南</h2>
-<p class="sub">晚间 After Party 143 场 + 白天活动 79 场（2027-01-04 至 01-09，另含2027-01-03、01-11、01-16各一场及01-08硅谷投资早餐，时间为 PT）。可按目的（找钱/找客户渠道/找媒体曝光/找合伙人人才/纯社交）、门槛、赛道、日期、类型、主办方地区筛选或关键词搜索，报名链接直达主办方页面。</p>
+<p class="sub">晚间 After Party 143 场 + 白天活动 79 场（2027-01-04 至 01-09，另含2027-01-03、01-11、01-16各一场及01-08硅谷投资早餐，时间为 PT）。可按目的（找投资/找客户渠道/找媒体曝光/找合伙人人才/纯社交）、门槛、赛道、日期、类型、主办方地区筛选或关键词搜索，报名链接直达主办方页面。</p>
 <div class="filters"><input id="eq" placeholder="搜索活动名 / 主办方 / 赛道…">
 <select id="etype"><option value="">全部类型</option><option value="evening">晚间 After Party</option><option value="daytime">白天活动</option></select>
 <select id="edate"><option value="">全部日期</option></select>
@@ -106,7 +106,7 @@ fetch('events.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>
 const RO=['美国本土主办','中国大陆/华人社群主办','日本主办','韩国主办','中国香港主办','中国台湾主办','其他国家/国际组织','跨地区联合'];const rm={};d.forEach(e=>{if(e.region)rm[e.region]=(rm[e.region]||0)+1});RO.filter(v=>rm[v]).forEach(v=>eregion.add(new Option(v+' ('+rm[v]+')',v)));const _r=new URLSearchParams(location.search).get('region');if(_r&&rm[_r])eregion.value=_r;
 const fillArr=(id,key,order)=>{const m={};d.forEach(e=>(Array.isArray(e[key])?e[key]:[e[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1}));order.filter(v=>m[v]).forEach(v=>document.getElementById(id).add(new Option(v+' ('+m[v]+')',v)));return m;};
 const _sp=new URLSearchParams(location.search);
-const pm=fillArr('epurpose','purpose',['找钱','找客户渠道','找媒体曝光','找合伙人人才','纯社交']);if(pm[_sp.get('purpose')])epurpose.value=_sp.get('purpose');
+const pm=fillArr('epurpose','purpose',['找投资','找客户渠道','找媒体曝光','找合伙人人才','纯社交']);const _pp=_sp.get('purpose')=='找钱'?'找投资':_sp.get('purpose');if(pm[_pp])epurpose.value=_pp;
 const am=fillArr('eaccess','access',['免费RSVP','付费票','邀请审核制','媒体专属']);if(am[_sp.get('access')])eaccess.value=_sp.get('access');
 const tm=fillArr('etrack2','track2',['AI','机器人·具身智能','智能硬件','汽车出行','健康科技','Web3','创作者经济','广告营销','其他']);if(tm[_sp.get('track2')])etrack2.value=_sp.get('track2');
 const gm=fillArr('etag','tags',['华人圈','含金量★']);if(gm[_sp.get('tag')])etag.value=_sp.get('tag');
