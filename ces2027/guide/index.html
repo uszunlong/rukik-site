@@ -26,7 +26,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 14px 40px}h2{font-size:21px;mar
 .item{background:#fff;border-radius:12px;padding:13px 15px;margin:10px 0;box-shadow:0 1px 6px rgba(8,26,58,.07)}
 .item h3{margin:0 0 4px;font-size:16px}.meta{font-size:13px;color:#5a6577}.desc{font-size:13.5px;color:#3c4658;margin:7px 0 0;line-height:1.55}
 .tag{display:inline-block;background:#eef2fa;color:#12306b;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:5px}
-.tag.ev{background:#fdf3d8;color:#8a6d1a}.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.posters img{width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto;border-radius:10px;cursor:zoom-in}@media(max-width:560px){.posters{gap:6px}}.more{display:block;margin:16px auto;background:#12306b;color:#fff;border:0;border-radius:999px;padding:11px 30px;font-size:15px;cursor:pointer}
+.tag.ev{background:#fdf3d8;color:#8a6d1a}.tag.region{background:#e8f3ec;color:#1d5c38}.filters select{max-width:100%}.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.posters img{width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto;border-radius:10px;cursor:zoom-in}@media(max-width:560px){.posters{gap:6px}}.more{display:block;margin:16px auto;background:#12306b;color:#fff;border:0;border-radius:999px;padding:11px 30px;font-size:15px;cursor:pointer}
 footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-height:1.7;text-align:center}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9;overflow:auto;text-align:center}
 #lb img{max-width:100%;margin:10px auto}
@@ -68,10 +68,11 @@ footer{background:#081a3a;color:#cfd8ea;padding:24px 18px;font-size:13px;line-he
 </div>
 
 <h2>CES 2027 活动指南</h2>
-<p class="sub">晚间 After Party 143 场 + 白天活动 79 场（2027-01-04 至 01-09，另含2027-01-03、01-11、01-16各一场及01-08硅谷投资早餐，时间为 PT）。可按日期、类型筛选或关键词搜索，报名链接直达主办方页面。</p>
+<p class="sub">晚间 After Party 143 场 + 白天活动 79 场（2027-01-04 至 01-09，另含2027-01-03、01-11、01-16各一场及01-08硅谷投资早餐，时间为 PT）。可按日期、类型、主办方地区筛选或关键词搜索（地区按主办机构来源分类），报名链接直达主办方页面。</p>
 <div class="filters"><input id="eq" placeholder="搜索活动名 / 主办方 / 赛道…">
 <select id="etype"><option value="">全部类型</option><option value="evening">晚间 After Party</option><option value="daytime">白天活动</option></select>
-<select id="edate"><option value="">全部日期</option></select></div>
+<select id="edate"><option value="">全部日期</option></select>
+<select id="eregion"><option value="">全部地区</option></select></div>
 <p class="count" id="ecount">加载中…</p><div id="elist"></div>
 <button class="more" id="emore" style="display:none">加载更多</button>
 
@@ -97,14 +98,15 @@ const mailify=s=>esc(s).replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}
 const link=(u,t)=>u&&/^https?:\/\//.test(u)?' <a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';
 let EV=[],XF=[],ef=[],xf=[],es=0,xs=0;const PAGE=30;const _q=new URLSearchParams(location.search).get('q');if(_q)document.getElementById('eq').value=_q;
 fetch('events.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{EV=d;
-[...new Set(d.map(e=>e.date).filter(Boolean))].sort().forEach(v=>edate.add(new Option(v,v)));filterE();});
-function filterE(){const qs=eq.value.toLowerCase().trim().split(/\s+/).filter(Boolean),t=etype.value,dt=edate.value;
-ef=EV.filter(e=>{const hay=[e.name,e.cn,e.host,e.cat,e.track,e.desc,e.note,e.entry,e.price,e.date].filter(Boolean).join(' ').toLowerCase();return(!t||e.type==t)&&(!dt||e.date==dt)&&qs.every(w=>hay.includes(w));});
+[...new Set(d.map(e=>e.date).filter(Boolean))].sort().forEach(v=>edate.add(new Option(v,v)));
+const RO=['美国本土主办','中国大陆/华人社群主办','日本主办','韩国主办','中国香港主办','中国台湾主办','其他国家/国际组织','跨地区联合','无法确认'];const rm={};d.forEach(e=>{if(e.region)rm[e.region]=(rm[e.region]||0)+1});RO.filter(v=>rm[v]).forEach(v=>eregion.add(new Option(v+' ('+rm[v]+')',v)));const _r=new URLSearchParams(location.search).get('region');if(_r&&rm[_r])eregion.value=_r;filterE();});
+function filterE(){const qs=eq.value.toLowerCase().trim().split(/\s+/).filter(Boolean),t=etype.value,dt=edate.value,rg=eregion.value;
+ef=EV.filter(e=>{const hay=[e.name,e.cn,e.host,e.region,e.cat,e.track,e.desc,e.note,e.entry,e.price,e.date].filter(Boolean).join(' ').toLowerCase();return(!t||e.type==t)&&(!dt||e.date==dt)&&(!rg||e.region==rg)&&qs.every(w=>hay.includes(w));});
 es=0;elist.innerHTML='';ecount.textContent='共 '+ef.length+' 场活动';moreE();}
 function moreE(){const s=ef.slice(es,es+PAGE);es+=s.length;
-elist.insertAdjacentHTML('beforeend',s.map(e=>'<div class="item"><h3>'+esc(e.name)+(e.cn?' <span style="color:#8a6d1a;font-size:14px">'+esc(e.cn)+'</span>':'')+'</h3><div class="meta"><span class="tag ev">'+(e.type=='evening'?'晚间':'白天')+'</span>'+esc(e.date)+' '+esc(e.start)+(e.end?'–'+esc(e.end):'')+' PT · '+esc(e.host)+'</div><div class="meta">'+[e.cat,e.track,e.entry,e.price].filter(Boolean).map(esc).join(' · ')+link(e.link,'报名/RSVP →')+'</div>'+(e.desc?'<p class="desc">'+mailify(e.desc)+'</p>':'')+(e.note?'<p class="desc">提示：'+mailify(e.note)+'</p>':'')+((e.posters&&e.posters.length)?'<div class="posters">'+e.posters.map(u=>'<img src="'+esc(u)+'" alt="'+esc(e.name)+' 海报" loading="lazy" onclick="lbi.src=this.src;lb.style.display=\'block\'">').join('')+'</div>':'')+'</div>').join(''));
+elist.insertAdjacentHTML('beforeend',s.map(e=>'<div class="item"><h3>'+esc(e.name)+(e.cn?' <span style="color:#8a6d1a;font-size:14px">'+esc(e.cn)+'</span>':'')+'</h3><div class="meta"><span class="tag ev">'+(e.type=='evening'?'晚间':'白天')+'</span>'+(e.region?'<span class="tag region">'+esc(e.region)+'</span>':'')+esc(e.date)+' '+esc(e.start)+(e.end?'–'+esc(e.end):'')+' PT · '+esc(e.host)+'</div><div class="meta">'+[e.cat,e.track,e.entry,e.price].filter(Boolean).map(esc).join(' · ')+link(e.link,'报名/RSVP →')+'</div>'+(e.desc?'<p class="desc">'+mailify(e.desc)+'</p>':'')+(e.note?'<p class="desc">提示：'+mailify(e.note)+'</p>':'')+((e.posters&&e.posters.length)?'<div class="posters">'+e.posters.map(u=>'<img src="'+esc(u)+'" alt="'+esc(e.name)+' 海报" loading="lazy" onclick="lbi.src=this.src;lb.style.display=\'block\'">').join('')+'</div>':'')+'</div>').join(''));
 emore.style.display=es<ef.length?'block':'none';}
-['eq','etype','edate'].forEach(id=>document.getElementById(id).addEventListener('input',filterE));
+['eq','etype','edate','eregion'].forEach(id=>document.getElementById(id).addEventListener('input',filterE));
 emore.onclick=moreE;
 fetch('exhibitors.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{XF=d;
 const fill=(id,key)=>{const m={};d.forEach(x=>{if(x[key])m[x[key]]=(m[x[key]]||0)+1});
