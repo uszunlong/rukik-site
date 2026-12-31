@@ -99,7 +99,7 @@ const link=(u,t)=>u&&/^https?:\/\//.test(u)?' <a href="'+esc(u)+'" target="_blan
 let EV=[],XF=[],ef=[],xf=[],es=0,xs=0;const PAGE=30;const _q=new URLSearchParams(location.search).get('q');if(_q)document.getElementById('eq').value=_q;
 fetch('events.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(d=>{EV=d;
 [...new Set(d.map(e=>e.date).filter(Boolean))].sort().forEach(v=>edate.add(new Option(v,v)));
-const RO=['美国本土主办','中国大陆/华人社群主办','日本主办','韩国主办','中国香港主办','中国台湾主办','其他国家/国际组织','跨地区联合','无法确认'];const rm={};d.forEach(e=>{if(e.region)rm[e.region]=(rm[e.region]||0)+1});RO.filter(v=>rm[v]).forEach(v=>eregion.add(new Option(v+' ('+rm[v]+')',v)));const _r=new URLSearchParams(location.search).get('region');if(_r&&rm[_r])eregion.value=_r;filterE();});
+const RO=['美国本土主办','中国大陆/华人社群主办','日本主办','韩国主办','中国香港主办','中国台湾主办','其他国家/国际组织','跨地区联合'];const rm={};d.forEach(e=>{if(e.region)rm[e.region]=(rm[e.region]||0)+1});RO.filter(v=>rm[v]).forEach(v=>eregion.add(new Option(v+' ('+rm[v]+')',v)));const _r=new URLSearchParams(location.search).get('region');if(_r&&rm[_r])eregion.value=_r;filterE();});
 function filterE(){const qs=eq.value.toLowerCase().trim().split(/\s+/).filter(Boolean),t=etype.value,dt=edate.value,rg=eregion.value;
 ef=EV.filter(e=>{const hay=[e.name,e.cn,e.host,e.region,e.cat,e.track,e.desc,e.note,e.entry,e.price,e.date].filter(Boolean).join(' ').toLowerCase();return(!t||e.type==t)&&(!dt||e.date==dt)&&(!rg||e.region==rg)&&qs.every(w=>hay.includes(w));});
 es=0;elist.innerHTML='';ecount.textContent='共 '+ef.length+' 场活动';moreE();}
