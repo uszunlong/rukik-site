@@ -15,7 +15,17 @@
   "audience": "注册媒体、分析师、参展商PR",
   "desc": "地点：Mandalay Bay Convention Center，3950 S Las Vegas Blvd, Las Vegas, NV 89119（Strip南段）；CES 2027开幕前官方新品首秀：数百家参展商集中展示新品，是媒体抢首发报道的场次；含CTA Tech Trends to Watch发布 嘉宾/演示：参展品牌新品演示（名单以CES官方为准） 备注：与Samsung The First Look同晚19:00衔接，Mandalay Bay→Wynn约20分钟车程",
   "note": "媒体注册需提前审核，现场不受理普通观众",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "媒体专属",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -33,7 +43,15 @@
   "audience": "加密从业者、拉斯维加斯本地科技人群",
   "desc": "地点：Hop Nuts Brewing，1120 South Main Street, #150, Las Vegas, NV 89104（Downtown/Arts District）；CES周周一例行社区聚会：加密与本地科技人群轻松交流，无正式议程 备注：与CES Unveiled/Samsung同晚冲突，三选一即可",
   "note": "免费，名额有限建议提前RSVP",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "Web3"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -51,7 +69,17 @@
   "audience": "媒体、合作伙伴、行业嘉宾",
   "desc": "地点：Wynn and Encore Las Vegas，3131 Las Vegas Blvd S, Las Vegas, NV 89109（Strip北段/Wynn）；三星独立CES前发布：第二年举办，发布DX部门新愿景及电视、家电、移动设备整合体验；AI电视与互联家电为重点 嘉宾/演示：TM Roh（三星DX部门CEO/总裁）主旨演讲；电视与家电业务负责人后续分享 备注：直播渠道：Samsung Newsroom、YouTube、Samsung TV Plus；三星CES活动持续至1月7日",
   "note": "12月3日已发邀请函；无邀请可看直播",
-  "region": "韩国主办"
+  "region": "韩国主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -69,7 +97,15 @@
   "audience": "创始人、高管、媒体、创作者",
   "desc": "地点：Mandalay Bay，3950 S Las Vegas Blvd, Las Vegas, NV 89119（Strip南段）；CES Unveiled当晚的邀请制招待会：Mike Johns与Jonathan Frenkel主持，面向创始人、高管、媒体与创作者的开幕夜社交；Digital Mind State CES周系列活动之一（其1月5日另有Dinner and Dealflow） 嘉宾/演示：Mike Johns、Jonathan Frenkel主持 备注：Luma页结构化日期误设2026-12-09且显示已结束，与主办方官网（2027年1月4日周一）冲突，以官网为准",
   "note": "邀请制；Luma页面日期误设为2026年12月（已过期显示），以主办方官网1月4日为准，报名前向主办方确认",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -87,7 +123,18 @@
   "audience": "媒体、分析师、合作伙伴",
   "desc": "地点：The Venetian Hotel, 4th Floor Delfino Ballroom，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；英特尔高管主题演讲+技术展示区招待会：主题为Agentic AI时代的算力底座，覆盖数据中心、边缘与PC，含AI Agent与Physical AI/机器人交互展 嘉宾/演示：Intel高管（具体名单以Intel页面为准） 备注：Intel Media Lounge同期在Venetian Grand Canal Shoppes对媒体/分析师/创作者开放（邀请制）",
   "note": "邀请制；无邀请可看Intel.com/CES直播",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -105,7 +152,15 @@
   "audience": "剑桥校友及科技从业者",
   "desc": "地点：Vestra at UnCommons，8475 Michael Cherry Avenue, Las Vegas, NV 89113（西南拉斯维加斯）；CES周剑桥校友下午聚会，UnCommons社区餐厅酒吧 备注：（原待核实线索转正，CES Party List单场页核实）",
   "note": "尽早申请，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -123,7 +178,17 @@
   "audience": "科技创作者、品牌方、媒体、AI/机器人/智能家居从业者",
   "desc": "地点：Private outdoor venue（地址确认后告知），Las Vegas, NV（确认后共享）（待公布）；四段式：16:30创作者上手体验与内容共创；18:00智能生活秀（AI机器人/智能家居厨房/家庭娱乐/健康生活方式/户外BBQ）；品牌×创作者Networking；20:00 afterDark HUMAN×ROBOT人机互动夜秀；沉浸式拍照区。明确鼓励现场产出TikTok/Reels/Shorts内容 嘉宾/演示：KhanFlicks主持afterDark；创作者与品牌名单未公布 备注：户外场地，拉斯维加斯1月夜晚寒冷，带厚外套；地址只给确认嘉宾",
   "note": "限量席位，务必提前在Partiful RSVP并等确认",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -141,7 +206,15 @@
   "audience": "无障碍与AgeTech从业者、政策与公益人群",
   "desc": "地点：Venetian Expo, Level 1, Casanova 504，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；面向残障与老年人科技的晚间招待会：从业者交流与合作对接 备注：与同日17:00多场活动冲突",
   "note": "建议提前查CES日程确认准入",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "健康科技"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -159,7 +232,17 @@
   "audience": "AI与科技从业者",
   "desc": "地点：Urth Caffe, Wynn Las Vegas，3131 Las Vegas Blvd S, Las Vegas, NV 89109（Strip北段/Wynn）；第二届CES开幕Power Walk：约6000步的1小时健步Networking，准时出发，边走边聊 备注：1月9日同地点有Hangover Closing收官健步，可成对参加",
   "note": "Eventbrite注册；准时到，迟到跟不上队伍",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "健康科技"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -177,7 +260,17 @@
   "audience": "TD SYNNEX伙伴、渠道与行业同行",
   "desc": "地点：WAKUDA at The Venetian，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；渠道伙伴晚间招待：与TD SYNNEX团队及行业同行交流 备注：与NIQ Kickoff同在Venetian/ARIA一带，可串场",
   "note": "伙伴注册12月26日关闭，逾期难补",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -195,7 +288,15 @@
   "audience": "营销与代理公司高管",
   "desc": "地点：Ocean Prime（63 CityCenter），3716 S Las Vegas Blvd #401, Las Vegas, NV（Strip中段（ARIA/Cosmopolitan之间））；Stagwell旗下代理网络CES开幕鸡尾酒会，展会开幕前摸营销圈动态",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -213,7 +314,17 @@
   "audience": "科技、零售、媒体、出行与消费创新领袖",
   "desc": "地点：ALIBI Ultra Lounge, ARIA Resort & Casino，3730 S Las Vegas Blvd, Las Vegas, NV 89158（Strip中段/ARIA）；NIQ CES开幕鸡尾酒招待：汇聚科技/零售/媒体/出行/消费创新领域领袖 备注：与Brand Innovators Opening Night 18:30在Cosmopolitan时间重叠，需取舍或分段参加",
   "note": "尽早在NIQ页面申请邀请，写明公司与参会目的",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道",
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -231,7 +342,16 @@
   "audience": "广告媒体与营销从业者",
   "desc": "地点：ARIA East Convention Center, Orovada Ballrooms 1–3，3730 S Las Vegas Blvd, Las Vegas, NV 89158（C Space（ARIA））；ADWEEK House当日议程收尾的落日鸡尾酒会，adMarketplace联合主办",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -249,7 +369,16 @@
   "audience": "创始人与团队领导者",
   "desc": "地点：拉斯维加斯咖啡馆（审核后共享地址），未公布（未公布）；展会开幕前1小时咖啡小聚，主办方要求带联系方式、谢绝推销式pitch 备注：（原待核实线索转正，LBB单场页核实主办方Luma页）",
   "note": "尽早申请，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -267,7 +396,15 @@
   "audience": "科技从业者、创业者",
   "desc": "地点：Las Vegas（RSVP后共享地址），确认后告知（待公布）；CES开幕前夜无议程休闲Mixer：纯聊天认识人，地址只给审核通过者 备注：地址保密型，出发前务必确认收到地址邮件",
   "note": "免费但需审核，提前RSVP",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -285,7 +422,17 @@
   "audience": "企业高管、投资人、媒体",
   "desc": "地点：Oasis Room（酒店未公布），未公布（待公布）；Fortune Brainstorm系列CES晚宴：高管与投资人闭门交流（细节未公布） 备注：目前仅目录收录，出发前复核是否公布时间地点；2026-12-14更新：CES Party List与LBB均标1月5日18:00–21:00 Oasis Room，酒店未公布",
   "note": "邀请制，无公开申请通道；关注Fortune后续公布",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -303,7 +450,16 @@
   "audience": "创业者与Stripe生态从业者",
   "desc": "地点：Able Baker Brewing，1510 S Main St, Suite 120, Las Vegas, NV（Downtown/Arts District）；Stripe拉斯维加斯社区CES周Happy Hour，精酿酒吧社交 备注：（原待核实线索转正，LBB目录核实；主办方直达链接未公布）",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -321,7 +477,17 @@
   "audience": "资深品牌营销人、行业领袖、合作伙伴",
   "desc": "地点：The Chandelier Bar Level 1.5, The Cosmopolitan of Las Vegas，3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；Brand Innovators CES峰会开幕私人鸡尾酒会：约200位资深品牌营销人，峰会白天在ARIA Ironwood Terrace举行，晚间三场VIP活动连开三晚 嘉宾/演示：品牌营销领袖（名单以主办方为准） 备注：三晚VIP：1月5日Chandelier、1月6日Grand Prix、1月7日Carbone晚宴，规格递增",
   "note": "无公开报名通道，需通过合作伙伴/熟人引荐；尽早联系Brand Innovators伙伴团队",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -339,7 +505,15 @@
   "audience": "创始人、企业高管、投资人、技术伙伴",
   "desc": "地点：未公布（拉斯维加斯，确认后告知），Las Vegas, NV（场地待公布）（待公布）；CES周独立社交夜：围绕AI、新兴科技与商业创新交流，酒水+轻松Networking，无正式议程",
   "note": "Luma免费RSVP，名额有限；页面正文时间写待公布，Luma结构化时间为18:30-22:30",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -357,7 +531,16 @@
   "audience": "CTV/流媒体广告领袖、媒体与品牌高管",
   "desc": "地点：HaSalon Las Vegas，3325 S Las Vegas Blvd, Las Vegas, NV（Palazzo侧入口）（Strip北段/Palazzo）；Digiday与EX.CO联合的CTV领袖晚宴：连接电视广告与流媒体变现决策者；EX.CO CES周另有TWIPN女性领袖早餐（见白天附表） 备注：结束时间未公布",
   "note": "申请制，名额有限尽早申请",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -375,7 +558,16 @@
   "audience": "电视测量与广告买方",
   "desc": "地点：The Barbershop Cuts & Cocktails, The Cosmopolitan，3708 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段）；VideoAmp在Cosmopolitan理发店酒吧（speakeasy）的开幕前夜酒会",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -393,7 +585,17 @@
   "audience": "系统集成商、PC硬件渠道、东西方厂商",
   "desc": "地点：Rockhouse, Grand Canal Shoppes, The Venetian，3377 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；系统集成商主题Happy Hour：东西方厂商与渠道交流 备注：Rockhouse在Venetian运河购物区内，晚间人多，预留找店时间",
   "note": "提前查Eventbrite票种与准入",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -411,7 +613,15 @@
   "audience": "科技、文化与资本跨界人群",
   "desc": "地点：Las Vegas（以Partiful页为准），以主办方页为准（待公布）；Mike Johns主持的创新论坛，1月5日晚开场并持续至1月8日；其1月5日晚另有Dinner and Dealflow晚宴（见主表，2026-12-11主办方更正日期） 嘉宾/演示：Mike Johns等（议程以主办方为准） 备注：多日活动，每日议程以主办方更新为准；2026-12-11变更：Dinner and Dealflow已由1月6日更正至1月5日",
   "note": "Partiful RSVP",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -429,7 +639,15 @@
   "audience": "科技、文化与资本跨界人群",
   "desc": "地点：The Cosmopolitan of Las Vegas，3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；Cosmopolitan定制晚宴：科技、文化与资本连接，Dealflow导向；含会前参会名单、定制晚餐与VIP权益 嘉宾/演示：Mike Johns主持 备注：2026-12-11核实变更：目录站此前标1月6日19:00-22:00，主办方Eventbrite确认为1月5日（周二）19:00-21:00，以主办方为准；与CES & Tech With Soul论坛同主办方；2026-12-14复核：CES Party List仍标1月6日，与主办方/LBB的1月5日冲突，以主办方为准",
   "note": "Early Bird票价至12月21日；两步核验需提前提交LinkedIn与职衔",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -447,7 +665,17 @@
   "audience": "注册记者、分析师",
   "desc": "地点：Paris Las Vegas，3655 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段）；长青媒体专属展示：参展商向记者分析师集中演示新品，CES周媒体必去场次之一 嘉宾/演示：参展品牌演示（名单以Pepcom为准） 备注：与ShowStoppers同为媒体夜双璧，Pepcom在周二、ShowStoppers在周三；2026-12-14更新：LBB确认1月5日19:00–22:30 Paris Las Vegas（Digital Experience!）",
   "note": "媒体需提前在Pepcom注册审核",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "媒体专属",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -465,7 +693,16 @@
   "audience": "运营者、创始人、增长负责人、投资人",
   "desc": "地点：Carbone Riviera，Bellagio, 3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；AI客户智能平台Minerva的开幕夜小桌晚宴：围绕品牌如何理解客户、GTM与增长话题深聊；Minerva做AI-powered customer intelligence（营销与GTM团队） 嘉宾/演示：主办方团队（Jackson Engles等） 备注：与Brand Innovators Opening Night同在Cosmopolitan/Bellagio一带",
   "note": "Luma日历显示已售罄（sold out），建议加waitlist或联系主办方；名额极少",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -483,7 +720,15 @@
   "audience": "21+夜生活人群（非正式商务场合）",
   "desc": "地点：Spearmint Rhino Gentlemen's Club Las Vegas，3340 South Highland Drive, Las Vegas, NV 89109（Strip西侧/Highland）；CES周连开四晚的夜场活动：登记嘉宾免费VIP入场+免费饮品，含餐饮与表演；明确标注与CES官方无关。属拉斯维加斯夜生活场，非商务Networking定位 嘉宾/演示：夜场表演（以现场为准） 备注：四晚链接不同：1月5/6/7/8日各一；请从CES Party List当晚条目进入对应链接",
   "note": "每晚独立Eventbrite链接，需当晚RSVP上名单；酒店在Strip/Downtown的客人可享黑车/礼宾车服务（以主办方为准）",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -501,7 +746,18 @@
   "audience": "汽车、音频与内容从业者",
   "desc": "地点：Dolby Live, Park MGM，3770 S Las Vegas Blvd, Las Vegas, NV（Strip南段）；车载娱乐沉浸秀：体育/影视/音乐内容演示，20:00开门",
   "note": "尽早申请，名额有限",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行",
+   "创作者经济"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -519,7 +775,19 @@
   "audience": "华人AI创始人、产品与增长负责人、BD/渠道/本地化团队、投资人",
   "desc": "地点：2210 Red Rock St，2210 Red Rock St, Las Vegas, NV 89146（Strip西侧/Red Rock）；半天论坛：美国、日本、东南亚三市场对照（进入门槛、信任成本、渠道结构、付费能力、合规）；13:30签到，14:00美国市场主题+圆桌，15:00日本市场，16:00全球化增长，17:00-18:00六位华人AI创始人开放麦（每人10分钟） 嘉宾/演示：郎瀚威Will（AIwatch.ai创始人）、姜书君Victoria（SmallWOD联合创始人，东京）、齐薇Wei Qi（Rockbase创始人） 备注：中英双语页面",
   "note": "免费但需审核，尽早报名并填公司与LinkedIn；与1月7日AI MeetUp: Personal Agents同场地同主办方",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -537,7 +805,15 @@
   "audience": "体育卡收藏爱好者",
   "desc": "地点：Cafe Gelato, Bellagio，3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；第二届体育卡收藏聚会：CES周小众兴趣社交 嘉宾/演示：— 备注：在Bellagio内，可与当晚ShowStoppers同楼串场",
   "note": "免费RSVP",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -555,7 +831,17 @@
   "audience": "健康与养生科技高管、创始人、产品负责人",
   "desc": "地点：The Venetian Las Vegas，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；健康科技×硬件跨界Happy Hour：免费鸡尾酒、啤酒与葡萄酒，面向健康硬件产品与制造人群",
   "note": "免费RSVP+主办方审核",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件",
+   "健康科技"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -573,7 +859,16 @@
   "audience": "广告媒体与营销技术从业者、品牌方",
   "desc": "地点：UTA Penthouse @ Hard Shake, Waldorf Astoria Las Vegas，3752 S Las Vegas Blvd, Las Vegas, NV 89158（Strip中段（ARIA对面））；MediaMint与Databricks联办：庆祝其Agentic平台Mia一周年，open bar+小食；主办方另在ARIA套房与UTA Penthouse设1月6–7日会面点，1月7日晚另有Zero Bond邀请制小晚宴（见主表同名行）",
   "note": "尽早申请，名额有限",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -591,7 +886,16 @@
   "audience": "品牌与代理商高管、广告营销领袖",
   "desc": "地点：NIVO Ski Lodge, The Cosmopolitan（Level 2, Chelsea Tower, Superfrico旁），3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；Agentic AI如何接管媒体策划/购买/优化/测量等繁重工作、把人解放去做创意：Mediaocean与She Runs It联合的坦诚对话，聊AI转型的人性面与领导力 嘉宾/演示：主持Lynn Branigan（She Runs It总裁兼CEO）；Valerie Mercurio（WPP全球数据赋能负责人）、Liz Rutgersson（Stagwell Media CEO）、Stephanie Watson（Prisma by Mediaocean COO） 备注：与Mediaocean NIVO Ski Lodge白天预约制同场地",
   "note": "免费注册但先到先得，建议提前到场占位",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -609,7 +913,16 @@
   "audience": "媒体与广告高管",
   "desc": "地点：Bungalow Suite, The Cosmopolitan，3708 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段）；现场播客Panel+观众Q&A后接套房鸡尾酒会",
   "note": "尽早申请，名额有限",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -627,7 +940,18 @@
   "audience": "投资人、科技创业者、出行/机器人/AI从业者",
   "desc": "地点：Turnberry Towers East, Community Room，322 Karen Avenue, Las Vegas, NV 89109（Strip北段/LVCC西侧）；投资、出行、机器人与AI主题项目：科技演讲+投资Networking，硅谷龙品牌CES场 嘉宾/演示：议程以Eventbrite页为准 备注：CESPass曾标注时间待核，现以Eventbrite 17:00-19:15为准",
   "note": "Eventbrite购票，早鸟票种有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -645,7 +969,17 @@
   "audience": "媒体与广告领袖、广告科技从业者",
   "desc": "地点：Ghost Donkey, The Cosmopolitan（Level 2, Block 16后），3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；Agentic advertising主题鸡尾酒会：聊AdCP（agent-to-agent媒体购买协议）与AI Agent如何改变媒体交易，媒体/广告领袖Networking 嘉宾/演示：Boostr团队（以Luma页为准）",
   "note": "Luma免费注册，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -663,7 +997,17 @@
   "audience": "游戏平台、发行与创作者生态从业者",
   "desc": "地点：3CV Sky Club Villa, ARIA Resort & Casino，3730 S Las Vegas Blvd, Las Vegas, NV 89158（C Space（ARIA））；五大游戏平台/发行商联合晚间招待会，ARIA别墅场",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件",
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -681,7 +1025,20 @@
   "audience": "AI创业者、投资人、科技领袖（中文场）",
   "desc": "地点：Las Vegas（RSVP后共享地址），确认后告知（待公布）；中文论坛+闭门晚宴：聚焦AI硬件、具身AI与出海，计划约200位嘉宾；申请审核制 嘉宾/演示：嘉宾以主办方公布为准 备注：5小时长场，与同晚ShowStoppers/晚宴多重冲突，需整晚投入；地址保密，提前确认交通",
   "note": "申请审核+购票，尽早提交公司与参会目的",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -699,7 +1056,16 @@
   "audience": "匹兹堡科技公司、机器人/AI/先进制造从业者、寻求区域合作的企业",
   "desc": "地点：Rockhouse at The Venetian，3377 South Las Vegas Boulevard, Las Vegas, NV 89109（Venetian园区）；匹兹堡科技社区CES例行聚会：连接机器人、AI、先进制造人群，探讨合作、供应商与落户机会；食物+酒水",
   "note": "Eventbrite免费注册",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -717,7 +1083,17 @@
   "audience": "广告媒体与CTV从业者",
   "desc": "地点：ARIA East Convention Center, Orovada Ballrooms 1–3，3730 S Las Vegas Blvd, Las Vegas, NV 89158（C Space（ARIA））；ADWEEK House周三落日鸡尾酒会，Google TV联合主办",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -735,7 +1111,15 @@
   "audience": "TEAL客户、物联网与硬件从业者",
   "desc": "地点：Fontainebleau Las Vegas（套房），2777 S Las Vegas Blvd, Las Vegas, NV 89109（Strip北段/Fontainebleau）；TEAL在Fontainebleau的套房派对首日场：小规模品牌社交 备注：套房派对通常需登记姓名，勿直接闯入",
   "note": "免费但名额有限，提前RSVP",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -753,7 +1137,16 @@
   "audience": "快消品牌、零售媒体从业者",
   "desc": "地点：CATCH, ARIA Resort & Casino，3730 S Las Vegas Blvd, Las Vegas, NV 89158（Strip中段/ARIA）；CATCH餐厅小规模私宴：快消与零售媒体同行深度交流 嘉宾/演示：— 备注：与Media in Retail Dinner同晚同属零售媒体圈，二选一",
   "note": "免费但需审核，名额少尽早申请",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道",
+   "找媒体曝光"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -771,7 +1164,17 @@
   "audience": "注册记者、分析师、参展品牌PR",
   "desc": "地点：Bellagio, Grand Ballroom，3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；CES周标志性媒体夜：参展商向注册记者集中演示新品，Bellagio大宴会厅举行 嘉宾/演示：参展品牌演示（名单以ShowStoppers为准） 备注：与Pepcom（周二）为媒体夜双璧；Bellagio当晚人流大，预留安检时间",
   "note": "媒体提前注册；品牌方参展需向ShowStoppers订位",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "媒体专属",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -789,7 +1192,15 @@
   "audience": "投资人、消费/电商/创作者经济创业者",
   "desc": "地点：Las Vegas（注册嘉宾获知确切地点），确认后告知（待公布）；高端投资人晚宴：聚焦消费、电商、创作者经济与娱乐，投资人席位严格审核 备注：与Growlink同晚冲突：Growlink偏AI硬件出海，Synexis偏消费创作者，按当晚目标二选一",
   "note": "Luma申请，投资人席位审核；尽早提交背景",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -807,7 +1218,15 @@
   "audience": "广告科技行业女性从业者",
   "desc": "地点：Momofuku, The Cosmopolitan，3708 S Las Vegas Blvd, Las Vegas, NV 89109（细节确认后共享）（Strip中段/Cosmopolitan）；广告科技女性专场晚宴：Momofuku美食+鸡尾酒+交流，CES周女性营销人群高密度场",
   "note": "免费RSVP+审核，确切细节确认后共享",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -825,7 +1244,16 @@
   "audience": "流媒体生态高管、广告与内容合作伙伴",
   "desc": "地点：Carbone（Bellagio），Bellagio, 3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；Xumo CES 2027开幕招待会：连接每块屏幕背后的流媒体生态；Xumo在Bellagio设1月6-7日会面点（邀请制） 嘉宾/演示：Xumo团队 备注：来源为Xumo staging站，出发前以正式站为准",
   "note": "邀请制，无公开报名通道；可通过Xumo CES页面申请会面",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -843,7 +1271,16 @@
   "audience": "资深营销人、创作者",
   "desc": "地点：Carbone Riviera at Bellagio，Bellagio, 3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；#paid×TikTok Supper Club：精选资深营销人与创作者小桌晚宴，俯瞰Bellagio喷泉；每位嘉宾获$250赌场额度体验轮盘；名额极少 嘉宾/演示：#paid与TikTok团队",
   "note": "邀请制且不可转让，无公开通道；建议通过#paid/TikTok合作关系争取",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -861,7 +1298,17 @@
   "audience": "Web3/加密从业者、创作者、创业者",
   "desc": "地点：3545 S Decatur Blvd，3545 S Decatur Blvd, Las Vegas, NV（Strip西侧/Decatur）；New Friendship Tech与FR8QU8NCY的CES Afterparty VIP Mixer，Blockster生态活动，同步在Luma报名 嘉宾/演示：Eric Spivak（组织者）",
   "note": "Blockster或Luma RSVP；报名即共享姓名/邮箱/公司/职位给主办方",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "Web3",
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -879,7 +1326,16 @@
   "audience": "LinkedIn创作者、播客主、通讯（newsletter）作者、B2B营销人、创始人",
   "desc": "地点：ARIA Resort & Casino，3730 S Las Vegas Blvd, Las Vegas, NV 89158（Strip中段/ARIA）；非正式Happy Hour：B2B内容创作者与科技营销人面对面交流，LinkedIn/播客/通讯创作者与创始人混搭扩列 嘉宾/演示：未公布（社交局无正式议程）",
   "note": "免费但需审批，尽早RSVP",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -897,7 +1353,15 @@
   "audience": "物联网/硬件从业者、Sigma客户与伙伴",
   "desc": "地点：Harrah's Las Vegas，3475 Las Vegas Blvd S, Las Vegas, NV（Strip中段）；跨行业交流+客户案例分享+现场产品演示：Sigma Connectivity的CES例行Mixer，连接技术（Wi-Fi/蓝牙/Thread等）生态人群 嘉宾/演示：Sigma团队与客户案例（以主办方为准）",
   "note": "免费审批制，尽早RSVP；报名通道见CES Party List单场页",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -915,7 +1379,15 @@
   "audience": "创始人与投资人",
   "desc": "地点：Elara by Hilton（具体厅房向主办方确认），80 E Harmon Ave, Las Vegas, NV 89109（Strip中段东侧）；FREEDOM BELL: AI for Life Conference开幕招待会，创始人与投资人引荐社交",
   "note": "尽早申请，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -933,7 +1405,17 @@
   "audience": "机器人与硬件创始人",
   "desc": "地点：拉斯维加斯（审核后共享确切场地），未公布（未公布）；18:00开门、18:40机器人演示与引荐、19:15创始人路演 备注：（原待核实线索转正，LBB单场页核实主办方Luma页）",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -951,7 +1433,15 @@
   "audience": "零售媒体领袖、品牌与平台方",
   "desc": "地点：PISCES, Wynn Las Vegas，3131 Las Vegas Blvd S, Las Vegas, NV 89109（Strip北段/Wynn）；零售媒体领袖晚宴：Wynn高端餐厅PISCES举行，主办方审核入场 备注：与DGMN晚宴同晚，二选一；Wynn与ARIA车程约15分钟，难串场",
   "note": "Luma注册审核，尽早申请",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -969,7 +1459,16 @@
   "audience": "硬件创业者、工程师、产品人",
   "desc": "地点：The Punk Rock Museum（LBB口径；CES Party List为审核后共享），Las Vegas（以确认邮件为准）（Downtown一带（以确认邮件为准））；硬件人群开幕派对：驻场乐队+硬件演示，朋克摇滚博物馆氛围，周三最热闹夜晚之一 嘉宾/演示：驻场乐队、硬件演示（以Luma页为准） 备注：两源地点口径不一（博物馆 vs 审核后共享），务必以Luma确认邮件为准",
   "note": "Luma购票/申请免费档；地址以确认邮件为准",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "付费票",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -987,7 +1486,16 @@
   "audience": "资深品牌营销人、行业领袖、伙伴",
   "desc": "地点：Cooldown Room, Las Vegas Grand Prix Plaza，Las Vegas Grand Prix Plaza（以主办方地址为准）（Strip东侧/大奖赛广场）；大奖赛广场Cooldown Room私人招待：餐饮+开放式酒吧，与资深品牌营销人深度交流；F1 DRIVE卡丁车体验待场馆确认 嘉宾/演示：品牌营销领袖 备注：与ShowStoppers同晚：可先ShowStoppers 18:00-19:30再转场Grand Prix",
   "note": "邀请制，需伙伴引荐",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1005,7 +1513,20 @@
   "audience": "机器人与硬件出海创始人（中文场）",
   "desc": "地点：West Sahara Avenue（审核后发确切地址），West Sahara Ave, Las Vegas, NV（Strip西侧）；中文分享：机器人/硬件创始人进入美国市场，小食+市场进入Panel+3个参会者短路演+社交 备注：（原待核实线索转正，LBB单场页核实主办方Luma页）",
   "note": "名额极少（12月10日仅剩2位），立即申请",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1028,7 +1549,20 @@
    "posters/seamate-brands.jpg",
    "posters/seamate-beers.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1046,7 +1580,21 @@
   "audience": "硬件创始人、Agent团队、制造供应链伙伴、GTM伙伴、早期投资人",
   "desc": "地点：拉斯维加斯高空景观场地（地址确认后告知），Las Vegas, NV（确认后共享）（待公布）；极客公园/Founder Park CES之夜：18:40签到，19:20-21:00五十支团队2分钟快闪路演，21:00-22:00开放Networking+产品上手Demo；50+产品可实摸，中美生态一线交流 嘉宾/演示：50支路演团队（名单以主办方为准）",
   "note": "Luma申请审核（滚动审核）；19:00前签到保位，逾期名额放给waitlist；同行者须单独报名",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "智能硬件",
+   "广告营销"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1064,7 +1612,17 @@
   "audience": "国际参会者、展商、代表团",
   "desc": "地点：Venetian Expo，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；CES官方国际招待会：各国参会者与代表团交流 备注：时长短，可与20:00场次串联",
   "note": "查CES官方日程确认准入",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1082,7 +1640,15 @@
   "audience": "南亚科技社区高管、创始人、投资人",
   "desc": "地点：地址确认后告知，Las Vegas, NV（RSVP后共享）（待公布）；ASAN南亚科技社区CES聚会：高管、创始人、投资人交流夜",
   "note": "免费RSVP+审核",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1100,7 +1666,15 @@
   "audience": "广告/媒体/营销领袖（Unplugged Collective圈子）",
   "desc": "地点：Las Vegas（TBA），未公布（以主办方确认为准）（待公布）；Unplugged Collective CES周的邀请制晚餐俱乐部：小桌深度交流；其1月7日另有Block Party与全天议程（见白天附表） 备注：与「The Supper Club at Carbone with #paid x TikTok」为不同活动",
   "note": "邀请制，无公开通道；细节TBA，出发前复核议程页",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1118,7 +1692,16 @@
   "audience": "养老科技、可穿戴与远程监测从业者",
   "desc": "地点：Chica at The Venetian，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Strip北段（Venetian））；小型邀请制晚宴：连接照护的建设者、出资方、监管与交付方",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件",
+   "健康科技"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1136,7 +1719,16 @@
   "audience": "创始人与伙伴",
   "desc": "地点：Vesper Bar, The Cosmopolitan，3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；Cosmopolitan Vesper Bar创始人伙伴小聚 备注：注意与1月7日Founders+Friends大派对同名不同场，勿混淆",
   "note": "免费RSVP",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1154,7 +1746,15 @@
   "audience": "领袖与创新者",
   "desc": "地点：The Corner Store，3708 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Cosmopolitan一带）；Halo Community精选小晚宴：远离展馆深度对话，名额有限 嘉宾/演示：— 备注：Halo在1月7-8日另有Mingle与Connect晚宴，三晚同系列；2026-12-11核实：已满额候补（WhoGoes）",
   "note": "免费RSVP审核；自付晚餐预算需预留；WhoGoes标注已满（候补名单）",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1172,7 +1772,16 @@
   "audience": "边缘AI从业者、硬件与AI创业者",
   "desc": "地点：BrewDog Las Vegas，3767 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段）；边缘AI主题Afterparty：BrewDog精酿酒吧场，邀请制 备注：周三深夜场，可作第二场",
   "note": "Luma申请邀请，+1需主办方同意",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1190,7 +1799,15 @@
   "audience": "智能家居开发者与设备厂商",
   "desc": "地点：Rockhouse, Grand Canal Shoppes at The Venetian，3355 Las Vegas Blvd S, Suite 3200, Las Vegas, NV（Strip北段（Venetian））；开源智能家居社区晚间聚会，Venetian Expo步行可达",
   "note": "尽早申请，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1208,7 +1825,15 @@
   "audience": "媒体与广告高管",
   "desc": "地点：拉斯维加斯（TMA称STK at The Cosmopolitan，主办方表单仍标待定），未公布（Strip中段（待确认））；招待会后的独立高管晚宴 备注：餐厅口径冲突：TMA称STK，主办方表单标待定",
   "note": "尽早申请，名额有限",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1226,7 +1851,17 @@
   "audience": "媒体与广告行业领袖",
   "desc": "地点：The Chandelier, The Cosmopolitan (Level 1.5)，3708 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；第三届CES Nightfall：Odeeo（移动音频广告）、Mintegral（AI广告平台）、HUMAN（反欺诈安全）联办，Chandelier 1.5层包场区，酒水小食+广告圈交流，收官CES首日 嘉宾/演示：三家主办方团队",
   "note": "邀请制，Arclight页面申请；建议以AI营销从业者身份申请",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1244,7 +1879,15 @@
   "audience": "汽车软件与出行从业者",
   "desc": "地点：待公布，Las Vegas, NV（待公布）；车载软件联盟Networking招待+演示展示 嘉宾/演示：演示展示（以主办方为准） 备注：出发前复核时间地点",
   "note": "关注CES Party List更新",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1262,7 +1905,17 @@
   "audience": "具身智能与机器人从业者、投资人、开发者",
   "desc": "地点：1301 S. Main St, Suite 160，1301 S Main St Suite 160, Las Vegas, NV（Downtown/Arts District）；PaXini CES 2027系列活动（1月6-8日LVCC North Hall N103：具身AI论坛、传感器破坏性测试挑战、黑客松）的社交夜场；1月6日议程含晚宴，GEEN Networking Night具体日期时间未公布 嘉宾/演示：PaXini及生态伙伴团队 备注：日期为系列活动首日占位，以主办方更新为准",
   "note": "通过PaXini官方渠道确认社交夜日期与报名方式",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "机器人·具身智能"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1280,7 +1933,15 @@
   "audience": "品牌方与广告行业资深领袖",
   "desc": "地点：Las Vegas（未公布），未公布（待公布）；Marketecture Media的CES私密晚宴：品牌与行业资深领袖小桌交流；其CES周另有Cosmopolitan内容拍摄服务（见白天附表） 备注：原待核实线索「Marketecture at CES」经主办方页核实后收录",
   "note": "赞助/邀请制，无公开报名通道；可经Marketecture合作关系争取",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1301,7 +1962,16 @@
   "posters": [
    "posters/global-hardware-festival-2027.jpg"
   ],
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "付费票",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1319,7 +1989,16 @@
   "audience": "AI出行从业者、投资人",
   "desc": "地点：The Las Vegas Country Club，Las Vegas Country Club（以主办方地址为准）（LVCC东侧）；AI出行主题下午Lounge：轻松交流AI+Mobility 备注：下午场，可作晚间活动前热身",
   "note": "免费RSVP",
-  "region": "日本主办"
+  "region": "日本主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1337,7 +2016,18 @@
   "audience": "投资人、创业者（受邀）",
   "desc": "地点：Las Vegas（官方日程详情内），以CES官方日程为准（待公布）；CTA官方投资人Networking招待：投资人专场 嘉宾/演示：— 备注：与Investors and Innovators同为16:00，二选一",
   "note": "邀请来自CTA投资团队，无公开通道",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1355,7 +2045,15 @@
   "audience": "全球科技社区、女性科技从业者",
   "desc": "地点：Westgate Las Vegas Resort & Casino, International Bar，3000 Paradise Rd, Las Vegas, NV 89109（LVCC旁/Westgate）；年度国际Networking Happy Hour：Westgate International Bar举行，开放注册 嘉宾/演示：— 备注：票种变化快，购票前复核Luma页；2026-12-11核实：标准票12月10日售罄（LBB），活动名新增主办方Brain Juice",
   "note": "Luma购票；标准票已售罄，关注happy-hour-only票与候补",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1373,7 +2071,16 @@
   "audience": "PE、家办、VC、天使与创新者",
   "desc": "地点：Las Vegas（RSVP后共享地址），确认后告知（待公布）；Black Dog Venture Partners主办：PE/家办/VC/天使与创新者Networking，含酒水小食；WhoGoes评为周四最对口投资人场 嘉宾/演示：Scott Kelly等（以主办方为准） 备注：时间冲突提示：Luma列表16:00-19:00，正文18:00-21:00，出发前必须确认",
   "note": "免费RSVP审核；时间口径冲突，务必向主办方确认最终时间",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1391,7 +2098,15 @@
   "audience": "LGBTQ+科技从业者与盟友",
   "desc": "地点：Las Vegas（以官方为准），以CES官方为准（待公布）；CTA与LGBT Tech联合招待会 嘉宾/演示：— 备注：—",
   "note": "邀请制",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1409,7 +2124,16 @@
   "audience": "品牌与代理商领袖、媒体高管、科技创新者",
   "desc": "地点：Peacock Alley, Waldorf Astoria Las Vegas (23F)，3752 S Las Vegas Blvd, Las Vegas, NV 89158（Strip中段/Waldorf Astoria）；DPAA×OUTFRONT数字户外（DOOH）鸡尾酒会：Waldorf Astoria 23层Peacock Alley俯瞰Strip，手工鸡尾酒+广告媒体圈交流，展望DOOH新一年 嘉宾/演示：DPAA与OUTFRONT团队",
   "note": "Accelevents RSVP，名额有限建议尽早",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1427,7 +2151,17 @@
   "audience": "中国消费品牌、全球零售商与渠道负责人、AI与零售科技创新者",
   "desc": "地点：Las Vegas Convention Center，3150 Paradise Rd, Las Vegas, NV 89109（LVCC园区）；BrandTech Connect第4届：150+中国消费品牌×北美零售商/渠道领袖×AI零售科技，行业洞察+精选商务对接+产品展示+高管Networking；2026届议程含CTA董事、Stripe大中华区等分享 嘉宾/演示：以2027届议程公布为准（2026届嘉宾含Skip West、Stripe Mike Chang等） 备注：时间与票价为镜像站口径",
   "note": "购票$99起；时间口径来自镜像站（16:00-22:00），出发前以主办方Luma/官网为准",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1445,7 +2179,16 @@
   "audience": "广告科技与媒体从业者",
   "desc": "地点：Superfrico, The Cosmopolitan，3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；90年代主题街区派对+卡拉OK：InMobi与Mediaocean联办的CES周广告圈派对，Superfrico餐厅空间",
   "note": "申请制，提前申请加入",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1463,7 +2206,18 @@
   "audience": "AI创始人、运营者、创新者（中英双语人群）",
   "desc": "地点：2210 Red Rock St, Las Vegas, NV 89146，2210 Red Rock St, Las Vegas, NV 89146（西侧/Red Rock）；CES周最对口的AI Agent夜沙龙：16:30签到鸡尾酒；17:00开场演讲；18:00 Networking自助晚宴；19:00软件×个人Agent沙龙；19:40硬件×个人Agent沙龙；20:20 AI Open Mic；21:00战略Networking。Wapitee为出海营销伙伴，与子峰业务直接相关 嘉宾/演示：Delta 吴畏（Unique Research创始人）、Jason（Master Concept GM）、Kelly Chan 陈霈霖（Busabase创始人CEO）、章磊（Stardust AI）、翁柔莹（Ateve CEO）、莫子皓（Ambi CEO）、王凯（Looki销售负责人）、邓旭东（Gyges Labs/Vocci联合创始人COO）、卢丽雯（Memoket联合创始人COO）等，更多待公布 备注：与Founders+Friends同晚冲突：AI MeetUp到22:00，Founders到次日01:00，可22:00后转场赶后半场",
   "note": "免费但必须申请审核，确认邮件为入场凭证；联系 delta.wu@ffcap.cn（参会/演讲/赞助）",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1481,7 +2235,15 @@
   "audience": "首次参会者",
   "desc": "地点：LVCC, Central Plaza, The Garden，3150 Paradise Rd, Las Vegas, NV 89109（LVCC）；CES新人官方聚会：认识同行、交换参会攻略 嘉宾/演示：— 备注：LVCC内场，散场后步行转晚间活动方便",
   "note": "免费参加",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1499,7 +2261,16 @@
   "audience": "媒体公司、广播机构、内容工作室、娱乐科技与AI公司、投资人",
   "desc": "地点：UNLV Lied Library 2F, Goldfield Room，4505 S. Maryland Pkwy., Las Vegas, NV 89154（UNLV校区）；AI如何改变媒体内容商业模式：16:30 UNLV沉浸学习体验，18:00自助晚宴，18:10 Adobe影视负责人主题演讲，18:45全球市场内容营销策略，19:05韩国创业公司路演与展示，19:25 K-Culture区Networking；报名送CES娱乐科技全攻略PDF 嘉宾/演示：Darren Frankel（Adobe影视负责人）、Stephen McDowell（FSU）、Prof. Jaejin Lee（FSU）、Kim Spurgeon（Film Nevada）、Sweetndata",
   "note": "免费预注册；企业路演/展位申请截止12月15日",
-  "region": "韩国主办"
+  "region": "韩国主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1517,7 +2288,15 @@
   "audience": "智能家居从业者",
   "desc": "地点：Venetian Expo，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；智能家居行业Mixer（Vivint赞助） 备注：与Wireless Mixer同在Venetian，可串场",
   "note": "邀请制",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1535,7 +2314,15 @@
   "audience": "无线行业从业者",
   "desc": "地点：Venetian Expo, Level 1, Marco Polo 705，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；无线行业Mixer（Fairphone呈现） 备注：—",
   "note": "邀请制",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1553,7 +2340,15 @@
   "audience": "广告与营销从业者",
   "desc": "地点：Clique Bar & Lounge, The Cosmopolitan，3708 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段/Cosmopolitan）；广告营销行业Happy Hour（复古主题） 备注：与AI MeetUp时间重叠，需按目标二选一",
   "note": "向主办方确认RSVP与嘉宾准入",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1571,7 +2366,15 @@
   "audience": "拉斯维加斯本地创始人、科技与社区建设者",
   "desc": "地点：WeWork Las Vegas，6543 S Las Vegas Blvd, Las Vegas, NV 89119（Strip南段）；StartUp Vegas本地创业夜：非CES官方活动，恰逢CES周；本地创业生态交流 备注：地点偏南，与Strip中段活动串场需预留车程",
   "note": "Meetup免费RSVP",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1589,7 +2392,15 @@
   "audience": "创业者、VC、企业高管",
   "desc": "地点：Planet Hollywood Resort & Casino, Celebrity Ballroom 6-8，3667 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段）；Startup World Cup区域赛：创业项目向VC与企业高管路演，争夺全球总决赛席位，含Networking招待 嘉宾/演示：参赛创业项目路演（名单以主办方为准） 备注：与AI MeetUp/Investors同晚冲突，按融资节奏取舍",
   "note": "Eventbrite购票；参赛需另行申请",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1610,7 +2421,18 @@
   "posters": [
    "posters/cast-connect-2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道"
+  ],
+  "access": "付费票",
+  "track2": [
+   "AI"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1628,7 +2450,15 @@
   "audience": "TRIUM/NYU Stern/LSE/HEC Paris校友",
   "desc": "地点：拉斯维加斯酒吧（12月内公布），未公布（未公布）；无议程的校友酒聚",
   "note": "尽早申请，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1646,7 +2476,17 @@
   "audience": "工业与制造业领袖",
   "desc": "地点：The Terrace at La Cave, Wynn Las Vegas，3131 Las Vegas Blvd, Las Vegas, NV 89109（Strip北段/Wynn）；Aras联合Microsoft、TCS的独家Networking招待：行业挑战与机遇简短分享+鸡尾酒小食交流；电话 1.978.806.9400（主办方页） 嘉宾/演示：Aras/Microsoft/TCS行业领袖 备注：Wynn当晚另有Media in Retail（周三）等场，注意日期勿混",
   "note": "主办方页注册",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1664,7 +2504,18 @@
   "audience": "媒体、VC、国际展团创业者",
   "desc": "地点：Caesars Palace, Emperors Ballroom，3570 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Caesars）；连接9+全球展团、50+投资人与国际媒体的创业论坛；免费但仅限媒体与VC 嘉宾/演示：全球展团与投资人（以主办方为准） 备注：准入严格，勿抱侥幸现场闯入",
   "note": "Eventbrite注册并证明媒体/VC身份",
-  "region": "韩国主办"
+  "region": "韩国主办",
+  "purpose": [
+   "找钱",
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1682,7 +2533,17 @@
   "audience": "广告媒体从业者",
   "desc": "地点：ARIA East Convention Center, Orovada Ballrooms 1–3，3730 S Las Vegas Blvd, Las Vegas, NV 89158（C Space（ARIA））；ADWEEK House周四落日鸡尾酒会，Napster联合主办",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1700,7 +2561,18 @@
   "audience": "游戏行业嘉宾、媒体、创作者",
   "desc": "地点：HyperX Arena Las Vegas (Luxor)，Luxor Drive, Las Vegas, NV 89119（Strip南段/Luxor）；HyperX Cafe沉浸世界发布：游戏新品展示+餐饮+Diplo现场表演，HyperX Arena主场 备注：搜索摘要曾误标1月9日，已按主办方页更正为1月7日18:00-22:00",
   "note": "Eventbrite RSVP确认，名额有限尽早",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件",
+   "创作者经济"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1718,7 +2590,17 @@
   "audience": "C级高管、企业领袖",
   "desc": "地点：Grand Prix Plaza，Las Vegas Grand Prix Plaza（以主办方为准）（Strip东侧）；大奖赛广场赛车+Networking；C级领袖可进入Decision Arena（迈凯伦灵感赛车策略模拟）；申请邮箱 ces@deloitte.com 嘉宾/演示：企业领袖 备注：与Brand Innovators 1月6日Grand Prix派对同场地，日期不同",
   "note": "邮件 ces@deloitte.com 申请信息",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1736,7 +2618,15 @@
   "audience": "CBS校友、CES参会者",
   "desc": "地点：Flight Club Las Vegas，3327 Las Vegas Boulevard South, Suite 2720, Las Vegas, NV 89109（Palazzo Grand Canal Shoppes Level 2）（Venetian园区）；哥伦比亚商学院CES校友Mixer：Flight Club飞镖吧Networking，含茶点与葡萄酒/啤酒/软饮",
   "note": "Eventbrite免费注册；议程页显示Networking Reception至20:30，与标题20:00结束口径冲突",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1754,7 +2644,16 @@
   "audience": "机器人与具身AI建造者、研究者、投资人、行业领袖",
   "desc": "地点：地址确认后告知，Las Vegas, NV（RSVP后共享）（待公布）；ASAN主题夜：AI进入机器、车辆、工厂与基础设施，机器人与具身AI人群交流",
   "note": "免费RSVP+审核",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1775,7 +2674,16 @@
   "posters": [
    "posters/physical-ai-top-chains-2027.jpg"
   ],
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1793,7 +2701,17 @@
   "audience": "CMO与品牌领袖",
   "desc": "地点：地点确认后告知（Speakeasy），Las Vegas, NV（审核通过后共享）（待公布）；Profound闭门Speakeasy：无议程、好酒、随到随走；主题为AI Agent如何替用户选品牌（ChatGPT/Gemini/Perplexity引用），现场可做品牌AI可见度审计；Josh Blyskal（Head of Insights）驻场答疑",
   "note": "官网申请审核，地点审核后告知；小场名额少，建议尽早申请并写明品牌/营销背景",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1811,7 +2729,16 @@
   "audience": "媒体与广告高管",
   "desc": "地点：Bungalow Suite, The Cosmopolitan，3708 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段）；托管扑克局+轻食酒水，高管社交",
   "note": "尽早申请，名额有限",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找媒体曝光",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1829,7 +2756,15 @@
   "audience": "广告高管与CMO",
   "desc": "地点：Carbone White Room, ARIA Resort & Casino，3730 S Las Vegas Blvd, Las Vegas, NV 89158（C Space（ARIA））；与Trade Desk领导层的小型CMO晚宴（ARIA Carbone White Room，非Bellagio Carbone Riviera）",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1847,7 +2782,19 @@
   "audience": "中国出海品牌创始人/海外营销负责人、北美创作者与MCN、零售买家与渠道决策者",
   "desc": "地点：Top of the World（Level 104, Horizon Room）, The STRAT，2000 Las Vegas Boulevard South, Las Vegas, NV（Strip北端（STRAT））；30人闭门工作晚宴：中国品牌与北美创作者侧决策者同桌，三场拆解（不可替代品牌公式、买家隐藏清单、创作者复用规则）；报名填红/蓝/绿三卡；VIP含晚宴+Open Table社交与产品评审",
   "note": "立即申请，仅30位",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "付费票",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": [
+   "华人圈",
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1865,7 +2812,17 @@
   "audience": "硬件品牌（多为华人创办）、零售买家与渠道伙伴",
   "desc": "地点：拉斯维加斯（审核后邮件发地址），未公布（未公布）；面向北美零售与亚马逊分销的晚间论坛+招待会：18:00签到、19:00议程、结尾社交 备注：2026-12-17日期变更（原1月8日18:00，主办方Luma页现为1月7日18:00–22:00）",
   "note": "已开候补，立即申请",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1883,7 +2840,18 @@
   "audience": "健康与出行辅助行业嘉宾",
   "desc": "地点：Top of the World (Level 104, Horizon Room), The STRAT，2000 Las Vegas Blvd S, Las Vegas, NV 89104（Strip北端/STRAT）；高端电动轮椅发布+晚宴：STRAT 104层高空餐厅举行 嘉宾/演示：产品发布（以主办方为准） 备注：STRAT离LVCC近，但与AI MeetUp冲突",
   "note": "Luma注册审核",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行",
+   "健康科技"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -1901,7 +2869,17 @@
   "audience": "资深品牌营销人、行业领袖、精选伙伴",
   "desc": "地点：Carbone Riviera, Fountain Deck, Bellagio，3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；喷泉景观露台私密晚宴：约60位资深品牌营销人，三晚VIP中规格最高 嘉宾/演示：品牌营销领袖 备注：与Connect @ Carbone（1月8日Halo晚宴）同餐厅不同主办方，勿混",
   "note": "邀请制，需强引荐",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1919,7 +2897,15 @@
   "audience": "CES参会者",
   "desc": "地点：Breeze Bar, Treasure Island Level 1，3300 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段）；CES官方Meetup系列三场同开之一：酒吧小聚扩列 嘉宾/演示：— 备注：三场同开：Treasure Island / Venetian Close Company / Bellagio Harvest",
   "note": "免费参加",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1937,7 +2923,15 @@
   "audience": "CES参会者",
   "desc": "地点：Close Company, Via Via Food Hall, Venetian Level 1，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；CES官方Meetup系列：Venetian美食广场酒吧小聚 嘉宾/演示：— 备注：—",
   "note": "免费参加",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1955,7 +2949,15 @@
   "audience": "CES参会者",
   "desc": "地点：Harvest, Bellagio，3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；CES官方Meetup系列：Bellagio Harvest餐厅小聚 嘉宾/演示：— 备注：—",
   "note": "免费参加",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -1973,7 +2975,17 @@
   "audience": "工程与科技高管",
   "desc": "地点：Allē Lounge on 66, Conrad Las Vegas at Resorts World，3000 S Las Vegas Blvd, Las Vegas, NV（Strip北段）；Synopsys领导层高管晚间招待：鸡尾酒、小食与现场音乐，Resorts World 66层",
   "note": "尽早申请，名额有限",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -1994,7 +3006,17 @@
   "posters": [
    "posters/hardware-geeks-night.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -2012,7 +3034,18 @@
   "audience": "行业领袖、合作伙伴、媒体",
   "desc": "地点：Heart of Omnia, OMNIA Nightclub (Caesars Palace)，3570 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Caesars）；华硕CES VIP之夜：Omnia夜店Heart of Omnia包场，音乐酒水+行业Networking，庆祝创新与科技未来 嘉宾/演示：DJ音乐（以现场为准） 备注：主办方页星期标注有误（写Wednesday Jan 7），实际1月7日为周四，以日期为准",
   "note": "Eventbrite尽早RSVP，名额有限",
-  "region": "中国台湾主办"
+  "region": "中国台湾主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈",
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -2030,7 +3063,16 @@
   "audience": "硬件行业领袖、创新者、建造者",
   "desc": "地点：The Doyle，418 W Mesquite Ave, Las Vegas, NV（LBB口径）（Arts District）；十周年一夜孵化式Networking：多房间体验激活、室内外酒吧与多款餐饮、现场演示（Exyn/Miru/Si-Ware/IDUN/Bia等）+Mark Woodyard现场音乐（第9年演出）；2016年源于Nobu顶层派对 嘉宾/演示：演示：Exyn Technologies, Miru Corp, Si-Ware Systems, IDUN Technologies, Bia Neuroscience等；音乐：Mark Woodyard 备注：The Doyle在Arts District，晚间打车需预留时间；票面$9为象征价，核心门槛是邀请码；2026-12-11核实：去年近2,000人申请、900人入场（MistyWest口径）；Global Hardware Festival 20:00有班车直达本场",
   "note": "必须有邀请码注册（向2027伙伴索取：Fictiv/Arduino/Nordic/Solidworks/TEAL/SuNPe/Whipsaw/Nextflex/Hubble/SEACOMP/Intent/Third Sphere/Cofactr/Haply/Edge AI Foundation/Tandem等）；无码选Request an Invite，无码填码票将被拒",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2048,7 +3090,15 @@
   "audience": "科技从业者、AR/数字孪生人群",
   "desc": "地点：Gilley's Saloon, Dance Hall & Bar-B-Que (Treasure Island)，3300 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段）；牛仔主题Networking：数字孪生与AR话题+啤酒+机械牛骑乘，主持人Akio/Jon/David发放免费机械牛票与啤酒 嘉宾/演示：Akio, Jon & David（主办方） 备注：机械牛体验需排队，热门时段早到",
   "note": "Luma免费开放注册",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2066,7 +3116,15 @@
   "audience": "创业者、投资人、网红/创作者、商业人士",
   "desc": "地点：The Stirling Club，2827 Paradise Road, Las Vegas, NV 89109（LVCC东侧/Paradise Rd）；Powerteam International Vegas Influencers Night：73,000平方英尺私人俱乐部高层Networking，连接创作者与创业者；非CES专属活动，恰逢CES周 嘉宾/演示：Bill Walsh（Global Business Strategist）",
   "note": "Eventbrite购票$532起；短信发送INFLUENCERS至26786可申请免费票",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "付费票",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2084,7 +3142,15 @@
   "audience": "创业者与投资人（30位特邀投资人免费席）",
   "desc": "地点：Grand Event Hall, Las Vegas（确切地址以主办方为准），未公布（未公布）；19:00开门社交、20:00 60秒现场路演、21:00晚宴；票含整周活动（Pre-Mixer/Fremont夜/创始人早餐/周五Afterparty）",
   "note": "Early Bird至12月18日，常规票至1月1日",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2102,7 +3168,16 @@
   "audience": "机器人/具身AI创始人、工程师、研究者、投资人",
   "desc": "地点：The Hidden Crave，RSVP后公布（Las Vegas）（待公布）；机器人与具身AI专场Mixer：创始人、工程师、研究者与投资人交流，Physical AI赛道人群聚集 备注：原待核实线索经Party List单场页核实三要素后转入主表",
   "note": "免费审批制，尽早RSVP；地址RSVP后公布",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2120,7 +3195,15 @@
   "audience": "领袖与创新者",
   "desc": "地点：Mastro's Ocean Club，3720 S Las Vegas Blvd, Las Vegas, NV 89158（Strip中段）；Halo精选晚宴：Mastro's Ocean Club深度对话，名额有限 嘉宾/演示：— 备注：Halo三晚系列之一",
   "note": "免费RSVP审核；预留自付晚餐预算",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2138,7 +3221,17 @@
   "audience": "PC硬件与电竞人群、合作伙伴",
   "desc": "地点：Nowhere Lounge，2777 Las Vegas Boulevard South, Las Vegas, NV 89109（Strip北段/Fontainebleau一带）；整夜DJ派对：20:00迎宾酒；20:30开场致辞；21:30 LED舞者；21:45饮酒游戏1；22:30 LED鼓队；23:30机器人舞者；23:45游戏2+颁奖；00:30终章；00:45舞池开放；01:45结束。DJ整夜演出+游戏奖品 嘉宾/演示：DJ、LED舞者、LED鼓队、机器人舞者 备注：Nowhere Lounge在Fontainebleau一带，与CES Foundry同区",
   "note": "Eventbrite登记；深夜场注意返程交通",
-  "region": "中国台湾主办"
+  "region": "中国台湾主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -2156,7 +3249,17 @@
   "audience": "华人创业者、创始人",
   "desc": "地点：Topgolf Las Vegas，4627 Koval Ln, Las Vegas, NV 89109（Strip东侧/Koval Ln）；脱口秀（Roast）+华人创业者交流：Topgolf场地，中文社区氛围，轻松扩列华人创始人圈子 嘉宾/演示：未公布（脱口秀嘉宾以主办方为准）",
   "note": "Luma免费注册",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -2174,7 +3277,15 @@
   "audience": "CES设计社区、工业设计师、3D渲染从业者",
   "desc": "地点：We All Scream，517 Fremont Street, Las Vegas, NV（Downtown/Fremont）；KeyShot设计师之夜：Fremont街We All Scream冰淇淋店包场，CES设计社区老友重聚，免费但名额有限",
   "note": "官网免费注册，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2192,7 +3303,15 @@
   "audience": "MediaMint客户与伙伴",
   "desc": "地点：Zero Bond at the Wynn，3131 S Las Vegas Blvd, Las Vegas, NV 89109（Strip北段（Wynn））；MediaMint CES周客户伙伴小晚宴，Zero Bond会员俱乐部空间；时间未公布",
   "note": "邀请制，无公开报名",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2210,7 +3329,18 @@
   "audience": "政策制定者、科技高管、创业者、媒体",
   "desc": "地点：未公布（拉斯维加斯），Las Vegas, NV（邀请函为准）（待公布）；CTA官方Leaders in Technology（LIT）晚宴：Agility Robotics CEO Peggy Johnson主题演讲，CNBC Julia Boorstin访谈，谈人形机器人商业化、劳动力融合与Physical AI供应链影响；CTA 12月1日发布",
   "note": "邀请制，无公开报名通道；关注CTA发布获取细节",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -2228,7 +3358,18 @@
   "audience": "营销、科技与AI领袖",
   "desc": "地点：Neon Museum，未公布（以主办方确认为准）（Downtown）；DEPT与Google在Neon Museum的Future Club之夜：营销/科技/AI领袖深度对话+晚餐；DEPT同日上午在ARIA C Space有Beyond AI半日会（见白天附表） 嘉宾/演示：未公布（以主办方公布为准）",
   "note": "以主办方页申请通道为准，尽早申请",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -2246,7 +3387,17 @@
   "audience": "创始人、投资人、品牌代表、国际商务人士",
   "desc": "地点：Renaissance Las Vegas Hotel, Ballroom A，3400 Paradise Road, Las Vegas, NV 89169（LVCC旁）；下午商务论坛（美国市场进入、战略伙伴、分销与品牌增长；融资/消费科技/无人机/供应链/IP授权议题）+晚间创新晚会Networking；可退票至活动前7天 嘉宾/演示：嘉宾议程以主办方公布为准（媒体证需提前审核） 备注：与Afterparty Demo Day下午重叠：可Demo Day 15:00-17:30后转场晚会（同在LVCC一带，车程短）",
   "note": "Eventbrite购票，全天票含晚会性价比高；赞助咨询见主办方页；13:30–14:30 Networking 商务交流会专场（NOACC×UCEA×风雷集团 ThunderEx 联合主办，扫海报码报名）见白天条目",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -2267,7 +3418,17 @@
   "posters": [
    "posters/ces27-afterparty-demo-day-2027.jpg"
   ],
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2285,7 +3446,15 @@
   "audience": "数字健康生态从业者",
   "desc": "地点：Venetian Expo, Level 1, Casanova 504，3355 S Las Vegas Blvd, Las Vegas, NV 89109（Venetian园区）；数字健康生态Networking招待 嘉宾/演示：— 备注：与Accessibility Reception同房间（Casanova 504）不同日期",
   "note": "凭徽章参加（以官方为准）",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "健康科技"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2303,7 +3472,15 @@
   "audience": "黑人与棕色科技领袖及盟友",
   "desc": "地点：Las Vegas（以官方为准），以CES官方为准（待公布）；庆祝黑人与棕色科技领袖的招待会 备注：—",
   "note": "查CES官方日程",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2321,7 +3498,17 @@
   "audience": "创始人、投资人、运营者、生态领袖",
   "desc": "地点：地址确认后告知，Las Vegas, NV（RSVP后共享）（待公布）；ASAN投资人-创始人对接夜：围绕创业、融资与规模化的坦诚交流",
   "note": "免费RSVP+审核",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2339,7 +3526,15 @@
   "audience": "日语参会者及科技人群",
   "desc": "地点：Gilley's Saloon, Dance Hall & Bar-B-Que，3300 Las Vegas Blvd S, Las Vegas, NV 89109（Strip中段）；Tech+Rodeo日语专场：面向日本参会者的牛仔主题Networking 嘉宾/演示：Visionaries777团队 备注：与1月7日英文场同场地",
   "note": "免费开放注册",
-  "region": "日本主办"
+  "region": "日本主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2357,7 +3552,16 @@
   "audience": "消费科技创始人、投资人、分销与品牌合作负责人",
   "desc": "地点：拉斯维加斯（审核后共享场地），未公布（未公布）；周五晚社交+数场2分钟现场演示",
   "note": "尽早申请，名额有限",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找钱",
+   "找媒体曝光"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2375,7 +3579,21 @@
   "audience": "机器人/具身AI/智能硬件Deep Tech创始人",
   "desc": "地点：地点邮件告知（审核通过后），Las Vegas, NV（邮件共享）（待公布）；Deep Tech出海之夜：全球化基础设施与AI、香港跳板（HKSTP生态）、硬件全球获客实战（物流/合规/品牌）、Eminence Ventures投资人视角；美食酒水+创始人深聊，中英双语",
   "note": "Luma免费申请审核，场地邮件告知；咨询邮箱见主办方页",
-  "region": "中国香港主办"
+  "region": "中国香港主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -2393,7 +3611,15 @@
   "audience": "领袖与创新者",
   "desc": "地点：Carbone Riviera (Bellagio)，3600 S Las Vegas Blvd, Las Vegas, NV 89109（Strip中段/Bellagio）；喷泉景观Carbone Riviera精选晚宴：深度连接，名额有限 嘉宾/演示：— 备注：与Brand Innovators VVIP晚宴同餐厅不同日期",
   "note": "免费RSVP审核；预留自付晚餐预算",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2411,7 +3637,15 @@
   "audience": "夜生活人群",
   "desc": "地点：Fontainebleau Las Vegas，2777 South Las Vegas Boulevard, Las Vegas, NV 89109（Strip北段/Fontainebleau）；Fontainebleau免费深夜CES After Party：嘻哈与雷鬼主题 嘉宾/演示：DJ/音乐（以现场为准） 备注：结束时间未公布",
   "note": "Eventbrite免费RSVP",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2429,7 +3663,16 @@
   "audience": "AI与科技从业者",
   "desc": "地点：Urth Caffe, Wynn Las Vegas，3131 Las Vegas Blvd S, Las Vegas, NV 89109（Strip北段/Wynn）；CES收官健步：展会最后一天傍晚轻松Networking，与开幕健步成对 嘉宾/演示：— 备注：CES展馆1月9日16:00闭馆，健步17:00无缝衔接",
   "note": "提前注册，准时出发",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "健康科技"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -2447,7 +3690,16 @@
   "audience": "CES周参会者、投资人、媒体",
   "desc": "地点：Las Vegas Sunset Park一带（地址当天短信发送），确认后告知（机场东侧Sunset Park一带）（东南侧/Sunset Park）；CES Party List 21周年收官派对：免费审核入场，VIP招待17:00开始，媒体晚些入场；地址当天短信发送 嘉宾/演示：BitAngels/Michael Terpin/Joyce Chow主持 备注：Sunset Park在机场东侧，离Strip较远，提前约车；务必确认最终时间；2026-12-11核实：LBB标18:00-22:00、17:00 VIP招待会单独付费，WhoGoes指出页面曾出现18:00与19:00两个开始时间，出发前确认；2026-12-14复核：Luma页结构化票价显示GA $75、文案19:00–22:00，与目录18:00–21:00口径不一，报名时以Luma为准",
   "note": "Luma免费RSVP审核；时间口径冲突（18:00开始，结束21:00/22:00两说；LBB标18:00-22:00），出发前确认；地址当天短信，手机保持畅通",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "Web3"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2465,7 +3717,15 @@
   "audience": "",
   "desc": "International Innovation Center@Vegas, 300 S 4th St Suite 180, Downtown（2026-12-07 LBB核实：已由Tuscany Suites变更）；投资人路演峰会：创业项目Pitch+午餐+鸡尾酒Mixer；1月6-8日12:00-14:00投资人带队Eureka Park巡展；场地已变更至Downtown（LBB 12月7日核实）；Eventbrite正文仍写Tuscany Suites，与新场地冲突，出发前向主办方确认（2026-12-11核实）",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2483,7 +3743,15 @@
   "audience": "",
   "desc": "ARIA Resort & Casino Level 1 Joshua 8/9；娱乐、科技与品牌跨界会议，CES官方会议伙伴",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2501,7 +3769,15 @@
   "audience": "",
   "desc": "Suite 108, 3160 S Valley View Blvd；影视金融大师课",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2519,7 +3795,15 @@
   "audience": "",
   "desc": "Topgolf Las Vegas, 4627 Koval Ln；高尔夫社交Networking，年轻工程师人群",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2537,7 +3821,15 @@
   "audience": "",
   "desc": "The Cosmopolitan of Las Vegas；汽车供应商展前简报：出行、技术与车厂趋势",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2555,7 +3847,16 @@
   "audience": "",
   "desc": "ARIA East Convention Center Orovada Ballrooms 1-3；广告媒体领袖Lounge：AI驱动发现、商业演进、媒体科技融合；17位已公布演讲者含Gary Vaynerchuk、Home Depot CMO Molly Battin、Google TV/TikTok/Criteo/VideoAmp等；Google TV晚间招待；赞助含TikTok/Walmart Connect/Runway等",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2573,7 +3874,15 @@
   "audience": "",
   "desc": "Ironwood Terrace, ARIA；资深品牌营销人峰会：创新、AI与媒体私密讨论；晚间三场VIP见主表",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2591,7 +3900,15 @@
   "audience": "",
   "desc": "ARIA Sky Suite / Mastercard Lounge Primrose Lobby 3F；套房会议预约制；1月6日08:00-10:00邀请制早餐（3CV Sky Club）；1月7日11:00-11:30 FQ Lounge Wynn圆桌（RSVP）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2609,7 +3926,15 @@
   "audience": "",
   "desc": "Salt & Ivy, ARIA Resort & Casino；女性领导力早餐：TWIPN全球女性媒体网络与EX.CO、Intent IQ联合，媒体/广告女性领袖交流",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2627,7 +3952,20 @@
   "audience": "",
   "desc": "拉斯维加斯Strip附近私人别墅（地址以确认邮件为准）；第五届GCS CES媒体展示日：中国科技品牌×100+国际媒体/创作者/投资人/渠道伙伴，品牌路演+上手演示+Best of GCS颁奖；主题「AI comes to life」；约400位嘉宾",
   "note": "",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找媒体曝光",
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI",
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -2645,7 +3983,15 @@
   "audience": "",
   "desc": "The Cosmopolitan of Las Vegas；访谈拍摄系列：Stefanie Beach与Mike Richter联合主持，CES周行业领袖访谈",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2663,7 +4009,15 @@
   "audience": "",
   "desc": "Bungalow Suite, The Cosmopolitan of Las Vegas；TMA套房：战略伙伴含Adweek、Signal & Noise、Brand Innovators、Unplugged Collective；含Signal & Noise面板+鸡尾酒招待、Executive VIP晚宴、扑克之夜（日期时间未公布）",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2681,7 +4035,16 @@
   "audience": "",
   "desc": "Boulevard Penthouse Suite Tower, The Cosmopolitan of Las Vegas；程序化广告套房：sell-side决策与Index Cloud，流媒体TV到移动端；CEO、CRO、CMO等高管在场，含独家面板+鸡尾酒招待",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2699,7 +4062,16 @@
   "audience": "",
   "desc": "Westgate Resort Hotel, Las Vegas；Living Experience Systems：人与AI Agent、物理环境持续互动的体验系统演示（智能家居/响应式场馆/感知身体三维度）",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2717,7 +4089,15 @@
   "audience": "",
   "desc": "3CV Sky Club Villa, ARIA Resort & Casino；面向AI搜索可见度营销人的早餐会（GEO相关）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2735,7 +4115,15 @@
   "audience": "",
   "desc": "拉斯维加斯私人住宅（地址申请后通知）；女性科技领袖住宿型Strategy House：四晚住宿+每日策略会+晚间复盘+媒体可见度，含早餐与接待；CES徽章另购",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2753,7 +4141,15 @@
   "audience": "",
   "desc": "Resorts World Las Vegas Blossom ABC；第4届汽车高管早餐：AI如何变革汽车体验、决策与结果",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2771,7 +4167,15 @@
   "audience": "",
   "desc": "Elara by Hilton, 80 E Harmon Ave；创始人与投资人AI大会，跨CES全周",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2789,7 +4193,15 @@
   "audience": "",
   "desc": "Wynn Las Vegas；女性与盟友科技Lounge：全天开放交流",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2807,7 +4219,15 @@
   "audience": "",
   "desc": "Moneyline Pizza & Bar, ARIA；广告科技OpenHouse：预约交流",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2825,7 +4245,18 @@
   "audience": "",
   "desc": "Las Vegas Marriott 17F Lake Mead Room；产品演示预约制",
   "note": "",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件",
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -2843,7 +4274,15 @@
   "audience": "",
   "desc": "The Cosmopolitan内私人Speakeasy；滑雪小屋主题Speakeasy体验：Mediaocean直接预约会议；1月6日16:30另有She Runs It×Mediaocean沙龙（见主表）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2861,7 +4300,16 @@
   "audience": "",
   "desc": "Las Vegas（场馆未公布）；媒体营销领袖系列活动与每日简报；1月5日18:30另有Digiday CTV领袖晚宴（见主表）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2879,7 +4327,18 @@
   "audience": "",
   "desc": "LVCC；中国消费电子品牌PISEN产品展示与Networking",
   "note": "",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -2897,7 +4356,15 @@
   "audience": "",
   "desc": "The Venetian（201 Sands Ave）；企业领袖与战略伙伴专场：设计引擎、创意智能与企业AI部署演示",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2915,7 +4382,15 @@
   "audience": "",
   "desc": "Caesars Palace；《经济学人》企业版半日会：AI在实体经济的落地（开场+面板+分组讨论含午餐）；嘉宾含Microsoft、Yanmar、3M高管",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2933,7 +4408,16 @@
   "audience": "",
   "desc": "ARIA C Space；半日会：CMO、产品领袖与技术专家聊AI驱动增长；嘉宾含PwC/Snap/Intuit CMO、Google DeepMind、OpenAI、Unilever等（DEPT全项目名单）",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2951,7 +4435,15 @@
   "audience": "",
   "desc": "LVCC West Hall；自动驾驶/交通领袖峰会：美国交通部官员多场面板，公共教育与政策视角",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2969,7 +4461,16 @@
   "audience": "",
   "desc": "The Cosmopolitan of Las Vegas（或客户场地）；内容拍摄服务：Sweet Suites套房访谈与Couch Conversations沙发对话；1月5日16:00-18:00另有Fabulous Hot Takes内容环节",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -2987,7 +4488,15 @@
   "audience": "",
   "desc": "Venetian Expo, Titian 2205；Z-Wave生态展览+40+产品互操作墙；两场炉边面板（专业安防渠道、AI与开放标准）后接招待会",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3005,7 +4514,15 @@
   "audience": "",
   "desc": "Javier's, ARIA Resort & Casino；Stagwell客户/潜客白天会议据点（含餐），非派对",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3023,7 +4540,15 @@
   "audience": "",
   "desc": "Ballroom B, Waldorf Astoria Las Vegas；Shelly Palmer主持：AI在媒体中的应用高管对话、演示与案例",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3041,7 +4566,20 @@
   "audience": "",
   "desc": "3CV Sky Club Villa, ARIA Resort & Casino；AI信任主题高管早餐；两主办方开始时间口径不一，出发前确认",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "广告营销"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "daytime",
@@ -3059,7 +4597,16 @@
   "audience": "",
   "desc": "3CV Sky Club Villa, ARIA Resort & Casino；媒体投资机构与ADWEEK的坐席午餐",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3077,7 +4624,16 @@
   "audience": "",
   "desc": "拉斯维加斯（场地待公布）；创始人与私募投资人早餐，含现场播客录制（什么演示值得投）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3095,7 +4651,15 @@
   "audience": "",
   "desc": "LVCC West Hall Level 3 Suite W-309；西馆汽车科技会员团队据点套房",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3113,7 +4677,16 @@
   "audience": "",
   "desc": "Taiwan Mobility Pavilion, LVCC West Hall Booth 4577；台湾汽车与机器人供应商展位下午酒会（8家供应商）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3131,7 +4704,15 @@
   "audience": "",
   "desc": "LVCC Meeting Room N120；基督徒科技从业者晨间聚会",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3149,7 +4730,17 @@
   "audience": "",
   "desc": "未公布（邀请制）；投资人与创业者官方早餐",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "daytime",
@@ -3167,7 +4758,15 @@
   "audience": "",
   "desc": "Vickie's Diner（RSVP后地址）；硬件创始人与产品/设计领袖早餐",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3185,7 +4784,15 @@
   "audience": "",
   "desc": "Las Vegas（官方详情内）；出行高管早餐",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "汽车出行"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3203,7 +4810,15 @@
   "audience": "",
   "desc": "早餐购票；招聘会免费；STEM女性早餐（Wynn）+招聘会（LVCC West Hall）两段式，CES Party List分列两条（2026-12-11核实）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3221,7 +4836,15 @@
   "audience": "",
   "desc": "SAHARA Las Vegas；流媒体与视频行业早餐",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3239,7 +4862,17 @@
   "audience": "",
   "desc": "Las Vegas Convention Center；全天高管AI项目：KPMG呈现",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "daytime",
@@ -3257,7 +4890,15 @@
   "audience": "",
   "desc": "待公布；女性科技大会西部分会（日期已确认，时间场馆未公布）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3275,7 +4916,15 @@
   "audience": "",
   "desc": "拉斯维加斯餐厅（审核后告知；WhoGoes/Harvey提及Vickie's Diner，未经主办方确认）；硬件创始人、产品领袖与资深工程师小桌早餐，无演讲纯交流；2026-12-11核实：已满额候补（LBB）",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3293,7 +4942,15 @@
   "audience": "",
   "desc": "Las Vegas（邀请函为准）；CES周老牌媒体/营销高管早餐，创新趋势简报+Networking",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3311,7 +4968,16 @@
   "audience": "",
   "desc": "LVCC North/West/Central Hall；机器人与具身AI高管导览：50+机器人公司策展路线（宇树、智元、Agility等）+私人晚宴（细节另行公布）",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3329,7 +4995,15 @@
   "audience": "",
   "desc": "Salt & Ivy, ARIA Resort & Casino；电商品牌早餐：Alexa for Shopping、Muse、ChatGPT如何选品推荐，品牌如何优化AI购物发现",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3347,7 +5021,15 @@
   "audience": "",
   "desc": "P1 Padel Las Vegas；板式网球晨间社交：硬件圈人群运动+早餐，新手友好；MistyWest即Founders+Friends主办方",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3365,7 +5047,15 @@
   "audience": "",
   "desc": "Las Vegas（具体场地未公布）；CTA传播委员会Networking早餐：委员会成员、展商、记者与部分内容创作者",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3383,7 +5073,15 @@
   "audience": "",
   "desc": "The Blue Room at Superfrico, The Cosmopolitan；女性领导力早餐：广告/媒体女性领袖交流，Unplugged Collective CES周议程之一",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3401,7 +5099,15 @@
   "audience": "",
   "desc": "Veer Towers, Las Vegas；Unplugged全天工作室：内容拍摄与交流空间，细节待公布",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3419,7 +5125,15 @@
   "audience": "",
   "desc": "The Blue Room at Superfrico, The Cosmopolitan；四场短议程：AI时代真人到场的溢价、媒体计划到底为谁、AI购物时代品牌价值、测量的温度",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3437,7 +5151,17 @@
   "audience": "",
   "desc": "ARIA Convention Center East, Joshua 9-10；Variety娱乐峰会12场：五大媒体集团广告负责人同台（NBCUniversal/Disney/Netflix/Skydance/Fox）、创作者营销、AI议题与CMO圆桌（Chipotle/Waymo/Slack/Marriott/Liquid Death）；议程据Variety已发布议程（12月4日版）经K-EnterTech Hub报道核实，主办方events.variety.com本次未能打开",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件",
+   "创作者经济",
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3455,7 +5179,15 @@
   "audience": "",
   "desc": "ARIA Spa and Salon私人休息室；电商/代理人群小型早餐社交，ARIA水疗私人休息室",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3473,7 +5205,16 @@
   "audience": "",
   "desc": "3CV Sky Club Villa, ARIA Resort & Casino；零售媒体早餐会",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "广告营销"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3491,7 +5232,17 @@
   "audience": "",
   "desc": "Joshua 8, C Space, ARIA Resort & Casino；三场Panel：品牌发现、AI搜索与购物Agent；讲者含Marriott/Mars/Unilever/Pinterest/Reddit/PayPal Ads",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "智能硬件",
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3512,7 +5263,20 @@
   "posters": [
    "posters/naief-breakfast-2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "AI",
+   "汽车出行"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3530,7 +5294,18 @@
   "audience": "",
   "desc": "Las Vegas；游戏无障碍领袖早餐",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "智能硬件",
+   "健康科技",
+   "创作者经济"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3548,7 +5323,17 @@
   "audience": "",
   "desc": "ARIA Level 1 Joshua 8；应用型AI个性化：从试点到生产",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": [
+   "含金量★"
+  ]
  },
  {
   "type": "daytime",
@@ -3566,7 +5351,15 @@
   "audience": "",
   "desc": "未公布（邀请制）；女性科技Networking Brunch",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3584,7 +5377,15 @@
   "audience": "",
   "desc": "Renaissance Las Vegas Hotel；韩国华城创业公司预排1:1私密会议",
   "note": "",
-  "region": "韩国主办"
+  "region": "韩国主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3602,7 +5403,15 @@
   "audience": "",
   "desc": "2800 W Sahara Ave Building 6D；演讲系列活动",
   "note": "",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "付费票",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3620,7 +5429,15 @@
   "audience": "",
   "desc": "地址确认后告知；互联设备建造者早餐：硬件与数字产品团队交流",
   "note": "",
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "智能硬件"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3638,7 +5455,15 @@
   "audience": "",
   "desc": "University of Nevada, Las Vegas (UNLV)；韩国科技全球论坛：韩国企业与全球伙伴对接",
   "note": "",
-  "region": "韩国主办"
+  "region": "韩国主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3656,7 +5481,16 @@
   "audience": "",
   "desc": "Las Vegas（官方详情内）；零售商理事会Networking早餐",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -3677,7 +5511,17 @@
    "posters/xcotton-bagel.jpg"
   ],
   "date": "2027-01-06",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3698,7 +5542,17 @@
    "posters/xcotton-bagel.jpg"
   ],
   "date": "2027-01-07",
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3716,7 +5570,15 @@
   "audience": "技术创新与商业合作相关人士（限15人）",
   "desc": "地点：拉斯维加斯（文案未公布具体地点与确切时间）。小规模、高质量线下交流，轻松交流，探索技术创新与商业合作机会，仅限15人。组织者 Josie（Griting AI & Ulight Society Founder，硅谷）；Griting AI 做企业人才招聘与培养、AI 智能化转型、算力部署与技术开发，Ulight Society 做独立媒体、品牌广告、高质量商业社群与跨界交流。",
   "note": "参与申请：https://www.ulight.ai/#participation ；也可发邮件 josie@ulight.ai，附 intro 及 proposal 或参加目的",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -3737,7 +5599,18 @@
   "posters": [
    "posters/sv-vip-ai-leaders-2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "AI"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3758,7 +5631,18 @@
   "posters": [
    "posters/silicogent-2027.jpg"
   ],
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "AI"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -3779,7 +5663,22 @@
   "posters": [
    "posters/tipsee-we-are-here-2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "机器人·具身智能",
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈",
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -3800,7 +5699,18 @@
   "posters": [
    "posters/brands-capital-2027.jpg"
   ],
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找钱",
+   "找客户渠道"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -3818,7 +5728,15 @@
   "audience": "单身且认真的科技/创投/艺术圈朋友（创始人、VC、AI/科技从业者、设计师、作家、制片人等）",
   "desc": "地点：Las Vegas（具体场地 TBA）。CES 期间约会主题限定小局，拒绝推销、名单保密。主办方做轻松破冰互动和定向引荐，一个人来也自在；结束后支持私密双向匹配，互相有好感才牵线。已确认神秘嘉宾包括上过纽约时代广场的艺术家、作家、去过南极的纪录片制片人、环球旅居独立媒体人、走过 100+ 国家的连续创业者等。",
   "note": "具体时段与场地 TBA，出发前以 Luma 报名页/主办方通知为准；审核通过后再确认餐饮与付款",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "付费票",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -3836,7 +5754,19 @@
   "audience": "AI 创始人、投资人、产业领袖",
   "desc": "地点：Las Vegas Private Room（具体场地未公布）。Finch CES 2027 系列活动之一：高端私人晚宴，与 AI 创始人、投资人及产业领袖深度交流；名额有限，仅限受邀嘉宾。",
   "note": "邀请制，无公开报名链接；以 Finch 邀请为准",
-  "region": "中国香港主办"
+  "region": "中国香港主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": [
+   "华人圈",
+   "含金量★"
+  ]
  },
  {
   "type": "evening",
@@ -3854,7 +5784,15 @@
   "audience": "Agent 开发者、AI 创业者、投资人",
   "desc": "地点：Private Luxury Mansion, Las Vegas（具体地址审核通过后通知）。Finch × XENIA HOUSE：现场演示、networking 与泳池之夜，与 Agent 开发者共度；名额有限，报名需审核。",
   "note": "报名 https://luma.com/finch-ces27pl ；具体地址审核通过后通知",
-  "region": "其他国家/国际组织"
+  "region": "其他国家/国际组织",
+  "purpose": [
+   "纯社交"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "evening",
@@ -3876,7 +5814,19 @@
    "posters/not-just-ces-2027.jpg",
    "posters/shineglobal-ces2027-overview.jpg"
   ],
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找钱",
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3897,7 +5847,17 @@
   "posters": [
    "posters/shineglobal-ces2027-overview.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找媒体曝光"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "evening",
@@ -3918,7 +5878,18 @@
   "posters": [
    "posters/shineglobal-ces2027-overview.jpg"
   ],
-  "region": "跨地区联合"
+  "region": "跨地区联合",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "AI",
+   "智能硬件"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3939,7 +5910,18 @@
   "posters": [
    "posters/ces-asia-night-networking-2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找客户渠道",
+   "找合伙人人才"
+  ],
+  "access": "邀请审核制",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3960,7 +5942,19 @@
   "posters": [
    "posters/ascentiz-ces2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "机器人·具身智能",
+   "智能硬件",
+   "创作者经济"
+  ],
+  "tags": [
+   "华人圈"
+  ]
  },
  {
   "type": "daytime",
@@ -3981,7 +5975,18 @@
   "posters": [
    "posters/us-listing-summit-2027.jpg"
   ],
-  "region": "中国大陆/华人社群主办"
+  "region": "中国大陆/华人社群主办",
+  "purpose": [
+   "找钱"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": [
+   "华人圈",
+   "含金量★"
+  ]
  },
  {
   "type": "daytime",
@@ -3999,7 +6004,16 @@
   "audience": "创始人、投资者、科技人士",
   "desc": "地点：19600 Stevens Creek Blvd, Cupertino, CA 95014（硅谷 Cupertino，非拉斯维加斯）；CES 2027 开幕前的新年创新早午餐交流，聊 AI 趋势与 CES 观察。",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -4017,7 +6031,16 @@
   "audience": "投资者、创始人、科技人士",
   "desc": "地点：2901 Tasman Dr, Santa Clara, CA 95054（硅谷 Santa Clara，非拉斯维加斯）；投资早餐交流，主题技术创新、资本与未来机遇。",
   "note": "",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找合伙人人才"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "其他"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -4035,7 +6058,15 @@
   "audience": "投资人、LP、初创企业 Founder、投行及私募人士、教授学者等思想沙龙参与者（限约30人）",
   "desc": "地点：Elliston Vineyards, Sunol, CA（具体街道未公开）；Ulight Society 首届沙龙，主旨演讲 Shesh S，闭门沙龙限约30人。已确认嘉宾包括：头部 CVC 投资人（曾领投 Anthropic，投资金额达1亿）、上市公司董事长（已投资数十家硅谷企业）、Family Office 合伙人、多位 LP、高潜力初创企业 Founder、投行及私募投资人士、Stanford 与 UC Berkeley 教授等，嘉宾名单持续更新。组织者 Josie（Griting AI & Ulight Society Founder，硅谷）；Griting AI 做企业人才招聘与培养、AI 智能化转型、算力部署与技术开发，Ulight Society 做独立媒体、品牌广告、高质量商业社群与跨界交流。",
   "note": "Luma 审核制报名；也可发邮件 josie@ulight.ai，附 intro 及 proposal 或参加目的",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找合伙人人才"
+  ],
+  "access": "付费票",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  },
  {
   "type": "daytime",
@@ -4053,6 +6084,15 @@
   "audience": "企业家、投资人、科技与资本市场从业者",
   "desc": "地点：ATIF 总部金融大楼 25391 Commercentre Dr #120, Lake Forest, CA。CES 2027 落幕之后，如何把展会上看到的趋势变成资本与市场的机会——Steven Liu（刘军）年度演讲《CES之后：科技、资本与未来十年》——CES展示未来，资本推动未来，认知决定未来。解读全球科技趋势，洞察资本流向，把握AI时代的商业机遇与人生发展方向。现场举行，同时全球直播（洛杉矶1月16日14:00／北京1月17日06:00）。",
   "note": "报名：https://luma.com/vgw80esu ；免费，限200人，满额自动关闭",
-  "region": "美国本土主办"
+  "region": "美国本土主办",
+  "purpose": [
+   "找钱",
+   "找媒体曝光"
+  ],
+  "access": "免费RSVP",
+  "track2": [
+   "AI"
+  ],
+  "tags": []
  }
 ]
