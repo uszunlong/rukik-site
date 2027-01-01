@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T11:31:19Z",
+ "generated_at": "2027-01-01T04:40:47Z",
  "experts": [
   {
    "id": "8e03ae15-7dd2-4d58-b22c-5f24ef2e9bee",
@@ -142,7 +142,7 @@
    "title_en": "Professional",
    "avatar": "https://yzgzgtrqrmarfjftgbwt.supabase.co/storage/v1/object/public/avatars/pro/a181564d-524d-497c-a8ba-4a03c34dcd42.jpg?v=20261120040815",
    "slug": "expert-a181564d",
-   "follow_count": 0,
+   "follow_count": 1,
    "pro_chat": true,
    "public_contact": null,
    "profession": "other",
